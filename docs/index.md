@@ -144,8 +144,8 @@ Asgaya builds on proven open standards and Bitcoin Cash innovations:
 Asgaya is at **Phase 0**: a working Android reference implementation, validated on testnet3 with real devices, preparing for a first pilot.
 
 **Working today**
-- **Transfers between Android devices** — a sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
-- **Merchant cash-out** — a recipient can sell BCH to a merchant and receive fiat (in person or via a payment method).
+- **Transfers between Android devices** *(testnet)* — a sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
+- **Merchant cash-out** *(testnet)* — a recipient can sell BCH to a merchant and receive fiat (in person or via a payment method).
 - **Coordination over Nostr** — encrypted, serverless messages replace the earlier copy-paste/manual steps, with offline QR as a fallback.
 - **Bulletin board** — sellers and buyers publish signed listings (NIP-99) that clients cache and filter; the on-chain anchor (censorship-resistance) is live.
 

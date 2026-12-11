@@ -35,6 +35,12 @@ Parameters that determine protocol viability:
 - [Remittance Fee Levels](economic/remittance-fee-levels.md) — Free-market fees; can they go sub-1 % / 0 / negative? (bootstrap)
 - [Fiat Chargeback Risk](economic/fiat-chargeback-risk.md) — How often do Bizum payments reverse?
 
+- [7% Drop Trigger Frequency](economic/7-percent-drop-frequency.md) — How often does the market move enough to abort?
+- [Bull Pool Capital Sufficiency](economic/bull-pool-capital.md) — Is there enough long-side capital?
+- [Contract Period Duration](economic/contract-period-duration.md) — How long should a remittance covenant live?
+- [Overcollateralization Rate](economic/overcollateralization-rate.md) — Is the 107% buffer enough?
+- [Variable Buffer Rate](variable-buffer-rate.md) — Should the buffer change by hour/volatility?
+
 ### 🧠 Behavioral Unknowns
 Human behavior that affects protocol operation:
 - [Claim Timing](behavioral/claim-timing.md) — How fast do recipients claim remittances?
@@ -53,11 +59,22 @@ Infrastructure assumptions that need validation:
 - [DolarAPI Accuracy](technical/dolarapi-accuracy.md) — Rate feed accuracy and uptime
 - [Payment Timing (per method)](technical/payment-timing-per-method.md) — Sender pay time + bank notification latency, per method (the fund-request pay-by window)
 
+- [AnyHedge Claim Compatibility](technical/anyhedge-claim-compatibility.md) — Can the claim path use AnyHedge?
+- [Auto-Renewal Reliability](technical/auto-renewal-reliability.md) — Can covenants renew themselves safely?
+- [Bank Notification Parsing Validation](technical/bank-notification-parsing-validation.md) — How reliable is the real-world parser?
+- [Oracle Feed Accuracy](technical/oracle-accuracy.md) — How accurate is the signed oracle?
+- [Payment Info Exchange](payment-info-exchange.md) — What is the best private transport for payment details?
+
 ### 🌍 Market Unknowns
 Demand and adoption signals:
 - [Seller Capital Recycling](market/seller-capital-recycling.md) — Real vs. modeled throughput
 - [Recipient Smartphone Access](market/recipient-smartphone-access.md) — What devices do recipients have?
 - [Corridor Demand Signals](market/corridor-demand-signals.md) — Which corridors show strongest demand?
+
+- [Bull Pool Demand](market/bull-pool-demand.md) — Who provides the long capital, and why?
+- [Seller Ranking Fairness](market/seller-ranking-fairness.md) — Is the local ranking fair and unstuffable?
+
+- [Bulletin Board Anti-Spam](bulletin-board-anti-spam.md) — How do we keep the discovery board spam-resistant?
 
 ### 🚀 Strategic Unknowns
 Long-term effects and expansion strategy:
