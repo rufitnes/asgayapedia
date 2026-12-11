@@ -9,9 +9,9 @@
 
 ## Current Status
 
-**Phase:** Phase 0 - Seller Auto-Funding + 4-Device E2E Complete 🏆  
-**Last Update:** October 7, 2026  
-**Historic Milestone:** First inter-device covenant claim successful!
+**Phase:** Phase 0 — the board and the direct sale on mainnet; the covenant on testnet3.  
+**Last Update:** December 11, 2026  
+**Current milestone:** the Mercar board, the on-chain identity and a direct €5 Bizum → BCH sale on mainnet (21 Nov). The covenant remittance is the research rail; the next focus is the sender experience.
 
 **Production-Proven Capabilities:**
 - ✅ **Covenant v2.7.1** - 5 paths; atomic single-input spends + abort escape (offline 6/6); validated on testnet3
@@ -29,6 +29,7 @@
   - Create covenant → Fund → Share parameters → Refund safety net
   - Share mechanism (Nostr NIP-17; QR offline fallback)
   - Connection management (5-second TCP cooldown, WebSocket cleanup)
+- ✅ **Mercar board + direct sale (mainnet)** — signed ads, the on-chain identity, the payment chat and a direct fiat → BCH settlement; the three WizardConnect wallets (Cashonize, Paytaca, Selene).
 - ✅ **Multi-Wallet Management** - Complete (sender/recipient/seller wallet matching)
 - ✅ **v0.2 Hybrid Architecture** - Kotlin owns network, WebView does compute (Aug 20-21)
   - CREATE/REFUND/CLAIM/ABORT all on hybrid (build() + Kotlin broadcast)

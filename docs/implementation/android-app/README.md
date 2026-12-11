@@ -4,7 +4,7 @@
 
 **Purpose:** Index of Asgaya client implementation docs (Android-first, platform-agnostic architecture)
 
-**Status:** Phase 0 in progress — Core covenant flow production-proven (all paths validated on Pi-chan July-Aug 2026; first inter-device claim August 10, 2026)
+**Status:** Phase 0 — the covenant is production-proven on testnet3; the board and the direct sale run on mainnet; the app's sender experience is the current focus.
 
 ---
 

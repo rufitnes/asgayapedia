@@ -90,7 +90,7 @@ Mercar is live on Bitcoin Cash **mainnet**: the **web board**, the **identity an
 - 📋 **The sender experience (AsgayaHusk)** — the current focus: the lowest friction for the people who send money.
 - 📋 **Stability layer** — *planned*.
 
-The honest limits: the **covenant remittance** is testnet research; the board's direct sale is the mainnet product. The stability layer is not built; some research questions are open (36 structured unknowns).
+The honest limits: the **covenant remittance** is testnet research; the board's direct sale is the mainnet product. The stability layer is not built; some research questions are open (26 structured unknowns).
 
 ## The documentation
 

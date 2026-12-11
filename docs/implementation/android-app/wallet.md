@@ -12,7 +12,7 @@
 ✅ Balance queries per wallet (Electrum scripthash)  
 ✅ Test wallet seeding (development mode)  
 ✅ WIF private key import (July 28)  
-⏳ Send transaction flow (August 3, 2026 - in progress)  
+✅ Send flow (the remittance; shipped)  
 ⏳ Receive screen (placeholder UI for now - QR code generation deferred to Phase 1+)
 ⏳ Transaction history list  
 ⏳ HD wallet / BIP39 seed phrases (Phase 0 - needed for production)  
@@ -28,7 +28,7 @@ The Wallet component is the foundation of Asgaya's 3-tab architecture (Wallet, R
 - **Multi-wallet management:** ✅ Switch between multiple wallets on-demand. Role labels (SENDER/RECIPIENT/MERCHANT) are testing convenience only - production users can label wallets however they want ("Merchant hot wallet", "BCH seller funding wallet", "Personal savings", etc.)
 - **Key management:** ✅ WIF import (done) | ⏳ HD wallets with seed phrase backup (Phase 0) | 📋 RFID tags for private key storage (Phase 1+)
 - **Balance tracking:** ✅ Per-wallet balance queries via Electrum scripthash protocol
-- **Transaction building:** ⏳ Send flow (in progress) | ⏳ Receive screen (planned)
+- **Transaction building:** ✅ Send flow | ✅ Receive screen
 - **Covenant integration:** ✅ WebView bridge for covenant claim/refund operations
 - **Cash Accounts:** 📋 Register `name#number` on-chain, resolve to BCH address (Phase 0 - MVP REQUIRED). Purpose: interface to the legacy payment system (Bizum concept field is the seller auto-funding match key). Human readability (`Elena#142` vs `bchtest:qq...`) is a bonus, not the reason.
 
@@ -383,7 +383,7 @@ suspend fun queryBalance(address: String): Double {
 
 **Implementation:** BottomNavigationView with 3 fragments (TabLayout pattern)
 
-**Note:** Tab 2 (Remittances) and Tab 3 (Marketplace) are not yet documented in separate files. They are planned for Phase 0+ but UI/UX design is still in progress.
+**Note:** Tabs 2 (Remittances) and 3 (Marketplace) ship; their screens are documented separately.
 
 ---
 
@@ -1266,7 +1266,7 @@ if covenant.expiry - now() < 1_hour:
 
 **Used by:**
 - [Asgaya Trinity](./asgaya-trinity.md) - 3-part covenant architecture (create, send, claim)
-- [bulletin-board.md](bulletin-board.md) - Listing discovery for seller/merchant matching (Phase 0 — in progress; discovery mechanism under review)
+- [bulletin-board.md](bulletin-board.md) - Listing discovery for seller/merchant matching (live on mainnet)
 - [nostr.md](nostr.md) - Coordinated delivery over Nostr (NIP-17; Phase 0 — implemented)
 - [notification-bot.md](notification-bot.md) - Auto-fund covenants (Phase 0 — implemented)
 

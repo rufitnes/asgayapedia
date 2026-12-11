@@ -123,7 +123,7 @@ respect.
 ## Status: Phase 0 (Pre‑Launch)
 
 **Launch corridor:** Spain → Venezuela (EUR → VES) — Phase 0 pre-launch (testnet validation ongoing).  
-**Current:** Documentation in progress; stability tokens (H€/HAu) design validated.  
+**Current:** Documentation complete for the live gears; the stability tokens (H€/HAu) remain planned (Phase 1+).  
 **Validating:** Does the 7% buffer hold? Will merchants adopt stability tokens? Can bull pool scale?
 
 ---
