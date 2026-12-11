@@ -67,9 +67,9 @@ A Bitcoin Cash wallet and a peer-to-peer network, with no company, no custodian 
 - buyers find them, compare, and settle peer-to-peer;
 - the ranking is computed locally, with no paid placement and no central recommendation.
 
-For **BCH BLAZE 2026** we are building the slice that makes it visible: the **web board**, the **identity anchor**, and a **direct checkout**. The demo is deliberately small and labelled honestly — the product flow runs on testnet3, the anchor is the real artefact on mainnet, and the demo payment runs on chipnet.
+Mercar is live on Bitcoin Cash **mainnet**: the **web board**, the **identity anchor** that verifies each merchant on-chain, a **private payment chat**, and a **direct settlement**. The board is an index; the app is the sender's wallet and the merchant's device. The **covenant remittance** (the three-device flow) remains testnet research, and the demo ads are labelled as such.
 
-## What to inspect (for judges and newcomers)
+## What to inspect (for newcomers)
 
 1. **[docs/index.md](docs/index.md)** — the five gears in one page.
 2. **[the-mechanism/bulletin-board/](docs/the-mechanism/bulletin-board/README.md)** — Mercar and how discovery works.
@@ -79,17 +79,18 @@ For **BCH BLAZE 2026** we are building the slice that makes it visible: the **we
 
 ## Current status
 
-**Phase 0 — active implementation and testnet3 validation.** Last update: **November 11, 2026.**
+**Phase 0 — the board and the app, live on mainnet.** Last update: **December 11, 2026.**
 
-- ✅ **Covenant v2.7.1** — five spending paths; atomic single-input spends with exact-output checks, and `abort` also opens when the input cannot cover the face at the current price (offline 6/6 and e2e on testnet3).
+- ✅ **Mercar Asgaya (the board)** — a public index of signed NIP-99 ads, an on-chain identity anchor per merchant, a private payment chat and a direct settlement; live on mainnet.
+- ✅ **The first mainnet sale** — €5 by Bizum became 0.02759381 BCH in the buyer's wallet (21 Nov 2026); the flow is on [mercar.asgaya.org/flow.html](https://mercar.asgaya.org/flow.html).
+- ✅ **Wallets** — Cashonize, Paytaca and Selene over WizardConnect.
+- ✅ **Covenant v2.7.1** — five spending paths; testnet3 (the remittance research).
 - ✅ **Identity** — the same key for Nostr and BCH; the merchant keeps the key.
-- ✅ **Discovery over Nostr** — signed listings (NIP-99); the anchor adds censorship resistance.
-- 🧩 **BLAZE slice** — the web board, the identity anchor and a direct checkout (in preparation).
-- ✅ **Signed oracle** — a 16-byte price and time message, verified on-chain.
-- ✅ **Notification bot** — the seller's bank app is parsed locally; no credentials or sensitive data leaves the device.
-- 📋 **Stability layer** — *planned, Phase 1+*.
+- ✅ **Signed oracle / notification bot** — the price feed and the seller's bank app parsed locally.
+- 📋 **The sender experience (AsgayaHusk)** — the current focus: the lowest friction for the people who send money.
+- 📋 **Stability layer** — *planned*.
 
-The honest limits: Phase 0 is a small, trusted test; the stability layer is not built; some of the research questions are still open. We publish the questions as **36 structured unknowns**.
+The honest limits: the **covenant remittance** is testnet research; the board's direct sale is the mainnet product. The stability layer is not built; some research questions are open (36 structured unknowns).
 
 ## The documentation
 
@@ -104,7 +105,7 @@ The honest limits: Phase 0 is a small, trusted test; the stability layer is not 
 
 ## Research code
 
-The reference implementation and the proof-of-concept spikes live in [`code/`](code/README.md). They are research artifacts, not a production release. The pre-BLAZE baseline is tagged `v0-prehackathon-baseline` (2026-11-11); the BCH BLAZE 2026 slice is built from 14 Nov.
+The reference implementation and the proof-of-concept spikes live in [`code/`](code/README.md). They are research artifacts, not a production release. The tagged baseline is `v0-prehackathon-baseline` (2026-11-11); the current code is the board and the app.
 
 - [`asgayahusk/`](code/asgayahusk/) — the Android reference implementation (covenant v2.7.1, Nostr coordination, signed oracle).
 - [`anchor-mint-spike/`](code/anchor-mint-spike/) — WizardConnect and the genesis anchor NFT, verified on chipnet.

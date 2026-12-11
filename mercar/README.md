@@ -4,9 +4,9 @@
 on-chain identity is bound to its Nostr ads, and the payment instructions come
 from the merchant's own device.
 
-[**Open the board**](https://mercar.asgaya.org) · [**Docs**](https://docs.asgaya.org) · [**Design**](./DESIGN.md) · [**Repo**](https://github.com/rufitnes/asgayapedia) · [**Demo video**](#demo-video) · [**Deck**](https://docs.google.com/presentation/d/1foh7Md6xj5F2xlk6AvZ8awtLSaG3CmxJNlKJKoPnSvE/edit?usp=sharing) · [**How it meets BLAZE**](#how-it-meets-bch-blaze-2026)
+[**Open the board**](https://mercar.asgaya.org) · [**Docs**](https://docs.asgaya.org) · [**Design**](./DESIGN.md) · [**Repo**](https://github.com/rufitnes/asgayapedia) · [**Demo video**](#demo-video) · [**Deck**](https://docs.google.com/presentation/d/1foh7Md6xj5F2xlk6AvZ8awtLSaG3CmxJNlKJKoPnSvE/edit?usp=sharing) · [**What it does**](#what-it-does)
 
-**BCH BLAZE 2026** (14–22 Nov). **Submission:** 22 Nov 14:00 UTC.
+**Live on Bitcoin Cash mainnet.** The board, the on-chain identity and the direct settlement.
 
 ## What it is, in 60 seconds
 
@@ -49,13 +49,13 @@ merchant app ── genesis CashToken NFT (anchor) ──▶ chain
 
 A short walk through the board: publish a listing, the identity badge verifying the
 anchor, and a buyer asking for and receiving payment instructions from the merchant's
-device. *(Link to be added.)*
+device. ([75-second overview](https://youtu.be/ghSi2tEXGDM).)
 
-## What works (18 Nov 2026)
+## What works (11 Dec 2026)
 
-- **The board** (Vite): the three categories (exchange, goods, services),
-  product cards, the ad detail, and the on-chain identity badge (chipnet, testnet3,
-  mainnet).
+- **The board** (Vite): the three categories (exchange, goods, services), product cards, the ad detail, the on-chain identity badge, the reference price and the quote in the chat.
+- **The direct sale on mainnet**: a real Bizum → BCH to the buyer's wallet, with the receipt in the chat.
+- **The primary receive**: the connected address matches the wallet's home (the first receive with no history).
 - **Publish from the web**: connect with WizardConnect, mint or reuse the anchor,
   sign the NIP-99 listing. The browser never holds the private key.
 - **The product flow**: a buyer sends `[PRODUCT_ORDER]`; the merchant answers
@@ -66,23 +66,18 @@ device. *(Link to be added.)*
 - **The companion app** (AsgayaHusk): mints the anchor **on the device**, reuses it per
   tuple, and answers the payment chat with the merchant's instructions.
 
-## How it meets BCH BLAZE 2026
+## What it does
 
-The Mainnet Track, requirement by requirement:
-
-| Requirement | How Mercar meets it | Check it |
-|---|---|---|
-| A live, usable **web demo** | [`mercar.asgaya.org`](https://mercar.asgaya.org) is the board: publish, discover, verify | [open the board](https://mercar.asgaya.org) |
-| ≥1 **mainnet transaction** | publishing an ad mints the identity anchor (a genesis CashToken NFT); the BLAZE artefact is live on mainnet | [`d7b1468f…`](https://explorer.salemkode.com/tx/d7b1468f1fd65295eebb4785489614eb58adde1f480c5cecabffcb78109c9ad4) |
-| **WizardConnect** | the web connects the merchant's BCH wallet to mint/reuse the anchor and sign the listing | [`wizardconnect.js`](./wizardconnect.js) |
-| **Presentation** ("Widget Factory" deck) | [the BLAZE deck](https://docs.google.com/presentation/d/1foh7Md6xj5F2xlk6AvZ8awtLSaG3CmxJNlKJKoPnSvE/edit?usp=sharing) | Google Slides (read-only) |
-| **Original / improved in the hackathon** | the baseline is tagged `v0-prehackathon-baseline`; the board, the identity badge, the categories and the product flow land during BLAZE | git history |
+- **Publish**: connect a WizardConnect wallet, mint or reuse the identity anchor, sign the NIP-99 listing.
+- **Find and verify**: the badge fetches the anchor's genesis and checks the signer against the ad's key.
+- **Ask and settle**: the merchant's own device answers the payment chat; the buyer pays fiat (e.g. a Bizum) and receives BCH directly.
 
 ## Proof on mainnet
 
 | Artefact | Where | Notes |
 |---|---|---|
-| The identity anchor | [`d7b1468f…`](https://explorer.salemkode.com/tx/d7b1468f1fd65295eebb4785489614eb58adde1f480c5cecabffcb78109c9ad4) | the BLAZE artefact: the genesis CashToken NFT |
+| The first identity anchor | [`d7b1468f…`](https://explorer.salemkode.com/tx/d7b1468f1fd65295eebb4785489614eb58adde1f480c5cecabffcb78109c9ad4) | the genesis CashToken NFT (16 Nov) |
+| The first direct sale | [`fa70405d…`](https://explorer.salemkode.com/tx/fa70405df39321b6cd5f03e8dab3ffbd848e85c512212d2edb929fc75938958d) | €5 by Bizum → 0.02759381 BCH in the buyer's Selene (21 Nov) |
 | The category | `29e3168c…` | the anchor's token category (named after the funding input) |
 | The commitment | `0101455552023200` | type · asset · method · fee, < 128 B |
 | The ad | NIP-99 on `relay.asgaya.org` | references the anchor; the badge verifies it on-chain |
@@ -104,9 +99,8 @@ not real reputation.
 
 | Network | What runs there |
 |---|---|
-| **testnet3** | the app and the on-device anchors (the demo) |
-| **chipnet** | the web canary and its anchor |
-| **mainnet** | the BLAZE artefact: the identity anchor (live) |
+| **testnet3** | the covenant remittance (research) |
+| **mainnet** | the board, the identity anchors and the direct sale (live) |
 
 ## Run the web
 
@@ -167,7 +161,6 @@ on-chain notary escrow, the graph score, the tracking-hash scheme.
 
 ## Links
 
-- **BLAZE 2026:** [DoraHacks (BUIDL 51216)](https://dorahacks.io/buidl/51216)
 - **Public docs:** [docs.asgaya.org](https://docs.asgaya.org)
 - **Baseline:** tag `v0-prehackathon-baseline`
-- **Pre-BLAZE demo:** [`media/`](./media)
+- **Three-device recording (testnet research, 2026-11):** [`media/`](./media)

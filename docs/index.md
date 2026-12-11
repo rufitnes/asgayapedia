@@ -29,7 +29,7 @@ Asgaya is the **testbed** for that thesis: a **Bitcoin Cash wallet** and a peer-
 | Gear | What it does | Documentation |
 |------|--------------|---------------|
 | **⚙️ Wallet** | Hold BCH + establish identity via Cash Accounts | [the-mechanism/wallet](the-mechanism/wallet/README.md) |
-| **⚙️ Mercar Asgaya** | The discovery board: buyers and sellers find each other (signed Nostr listings; on-chain anchor in progress — BLAZE slice) | [the-mechanism/bulletin-board](the-mechanism/bulletin-board/README.md) |
+| **⚙️ Mercar Asgaya** | The discovery board: buyers and sellers find each other (signed Nostr listings; on-chain anchor, live) | [the-mechanism/bulletin-board](the-mechanism/bulletin-board/README.md) |
 | **⚙️ Nostr** | Coordinate payment details privately + blacklist warnings | [the-mechanism/nostr-coordination](the-mechanism/nostr-coordination/README.md) |
 | **⚙️ Notification Bot** | Automate everything (passive income, 24/7 operation) | [the-mechanism/notification-bot](the-mechanism/notification-bot/README.md) |
 | **⚙️ Stability Layer** | Protect from volatility via H€/HAu tokens *(planned, Phase 1+)* | [the-mechanism/stability-layer](the-mechanism/stability-layer/README.md) |
@@ -80,8 +80,8 @@ Formal research sessions and summaries:
 
 **Choose your path:**
 
-### I'm a judge, or new to Asgaya
-→ Read the [repository README](https://github.com/rufitnes/asgayapedia/blob/main/README.md), then this map, then [the-mechanism/bulletin-board](the-mechanism/bulletin-board/README.md) (Mercar), [implementation/covenants/](implementation/covenants/) and the BLAZE slice.
+### I'm new to Asgaya
+→ Read the [repository README](https://github.com/rufitnes/asgayapedia/blob/main/README.md), then this map, then [the-mechanism/bulletin-board](the-mechanism/bulletin-board/README.md) (Mercar), [implementation/covenants/](implementation/covenants/) and the board.
 
 ### I'm sending money to family
 → Read [user-journeys/remittance/sender/](user-journeys/remittance/sender/README.md)
@@ -147,10 +147,10 @@ Asgaya is at **Phase 0**: a working Android reference implementation, validated 
 - **Transfers between Android devices** — a sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
 - **Merchant cash-out** — a recipient can sell BCH to a merchant and receive fiat (in person or via a payment method).
 - **Coordination over Nostr** — encrypted, serverless messages replace the earlier copy-paste/manual steps, with offline QR as a fallback.
-- **Bulletin board** — sellers and buyers publish signed listings (NIP-99) that clients cache and filter; the on-chain anchor (censorship-resistance) is in progress (BLAZE slice).
+- **Bulletin board** — sellers and buyers publish signed listings (NIP-99) that clients cache and filter; the on-chain anchor (censorship-resistance) is live.
 
 **Next**
-- **BCH BLAZE 2026 slice**: the web board, the identity anchor and a direct checkout (in preparation). The product runs on testnet3; the anchor is the real artefact on mainnet; the demo payment runs on chipnet.
+- **The board and the app on mainnet**: the web board, the on-chain identity and a direct settlement are live; the covenant remittance stays testnet research. The next focus is the sender experience in AsgayaHusk and the first pilot.
 - **Covenant v2.7.1** — atomic single-input spends with exact-output checks; `abort` also opens when the input cannot cover the face at the current price. Built and offline-tested (6/6) and exercised end-to-end on testnet3; the formal on-chain attack matrix is pending.
 - Run a small pilot with real users.
 
