@@ -2,7 +2,7 @@
 
 **These are research artifacts, not a production release.**
 
-The reference implementation and the proof-of-concept spikes that back the public docs. The snapshot is the **pre-BLAZE baseline**, tagged `v0-prehackathon-baseline` (2026-11-11). The BCH BLAZE 2026 slice (Mercar Asgaya: the web board, the identity anchor, the direct checkout) is built from 14 Nov.
+The reference implementation and the proof-of-concept spikes that back the public docs. The snapshot is the **baseline** of 2026-11-11, tagged `v0-prehackathon-baseline`. The web board, the identity anchor and the direct checkout live in [`mercar/`](../mercar/).
 
 ## Contents
 

@@ -4,7 +4,7 @@
 on-chain identity is bound to its Nostr ads, and the payment instructions come
 from the merchant's own device.
 
-[**Open the board**](https://mercar.asgaya.org) · [**Docs**](https://docs.asgaya.org) · [**Design**](./DESIGN.md) · [**Repo**](https://github.com/rufitnes/asgayapedia) · [**Demo video**](#demo-video) · [**Deck**](https://docs.google.com/presentation/d/1foh7Md6xj5F2xlk6AvZ8awtLSaG3CmxJNlKJKoPnSvE/edit?usp=sharing) · [**What it does**](#what-it-does)
+[**Open the board**](https://mercar.asgaya.org) · [**Docs**](https://docs.asgaya.org) · [**Design**](./DESIGN.md) · [**Repo**](https://github.com/rufitnes/asgayapedia) · [**What it does**](#what-it-does)
 
 **Live on Bitcoin Cash mainnet.** The board, the on-chain identity and the direct settlement.
 
@@ -42,14 +42,6 @@ merchant app ── genesis CashToken NFT (anchor) ──▶ chain
                           merchant app ◀────┘
                               └── [PAY_INSTRUCTIONS] ──▶ buyer
 ```
-
-## Demo video
-
-[**Watch the overview on YouTube**](https://youtu.be/ghSi2tEXGDM) — 75 s.
-
-A short walk through the board: publish a listing, the identity badge verifying the
-anchor, and a buyer asking for and receiving payment instructions from the merchant's
-device. ([75-second overview](https://youtu.be/ghSi2tEXGDM).)
 
 ## What works (11 Dec 2026)
 
@@ -140,21 +132,19 @@ shows the WizardConnect + anchor path.
    compliance notes.
 3. Run the web (above). The companion app is not needed for the board; the anchor-mint spike shows the WizardConnect path.
 4. Keep the public/private split: no keys, no secrets, no real identity data in the repo.
-5. Where to help: the UI, the partner integration, the deployment (VPS + relay), the
-   tests, the docs.
+5. Where to help: the UI, the deployment (VPS + relay), the tests, the docs.
 
-## For partners
+## For builders
 
 Mercar is the **discovery layer** for BCH builders. Its first client was the
-**remittance flow** (it needed a neutral, peer-to-peer place to exchange fiat and BCH);
-**Nomos** (the marketplace) is the second. If you build on BCH and need discovery, on-chain
-identity and access to the merchants, the board gives you all three. For early partners we
-also host the demo.
+**remittance flow** (it needed a neutral, peer-to-peer place to exchange fiat and BCH).
+If you build on BCH and need discovery, on-chain identity and access to the merchants,
+the board gives you all three.
 
 ## Status and next
 
 The board, the identity badge, the on-device anchor, the product flow and the payment
-chat work. Next: the **video**, and the **NIP-04 → NIP-17** convergence.
+chat work. Next: the **NIP-04 → NIP-17** convergence.
 
 **Not in the web demo:** the covenant's on-chain flow (testnet research), the
 on-chain notary escrow, the graph score, the tracking-hash scheme.

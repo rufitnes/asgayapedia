@@ -1,7 +1,7 @@
-// Asgaya identity anchor (BLAZE): a genesis CashToken NFT whose category is the
+// Asgaya identity anchor: a genesis CashToken NFT whose category is the
 // funding input's txid; the commitment carries the discovery fields. The
 // identity is the key that signs the genesis (the npub derives from it).
-// Ported from the pre-BLAZE anchor-mint spike.
+// Ported from the anchor-mint spike.
 import {
   encodeTransaction, hexToBin, binToHex, NonFungibleTokenCapability, verifyTransactionTokens,
 } from '@bitauth/libauth';

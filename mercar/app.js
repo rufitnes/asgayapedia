@@ -47,7 +47,7 @@ const sats = (cents, rate) => Math.round((cents / 100 / rate) * 100_000_000);
 const $ = (id) => document.getElementById(id);
 const cleanConcept = (s) => String(s || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 40);
 
-// The anchor page can target chipnet (the canary) or mainnet (the BLAZE artefact).
+// The anchor page can target chipnet (the canary) or mainnet (the production anchor).
 function selectedNetwork() {
   return 'mainnet';
 }
