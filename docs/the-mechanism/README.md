@@ -71,7 +71,7 @@ is traceable.
 typical daily swings. Unused buffer returns to the seller. Post-Phase 0, this evolves
 to a dynamic buffer that scales with 30-day downside volatility (see RS074).
 
-**Permissionless Bulletin Board.** Listings are signed **Nostr** events (NIP‑99). No central server to shut down. Anyone can read, anyone can post. *(An on-chain anchor — a censorship-resistant copy — is planned for Phase 0+.)*
+**Permissionless Bulletin Board.** Listings are signed **Nostr** events (NIP‑99). No central server to shut down. Anyone can read, anyone can post. *(Each merchant's identity anchor is live on-chain; listing discovery is Nostr.)*
 
 **Notification Bot.** Once the seller posts a listing, the bot watches the blockchain
 and bank notifications. No manual intervention needed — scale without effort.

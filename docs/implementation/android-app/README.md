@@ -92,7 +92,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 | **Seller auto-funding (cash-in-person)** | ✅ **E2E-proven** | Sender creates unfunded (funderPubkey=seller) → seller verifies funderPubkey → confirms cash in Trade tab → funds. 4-device E2E Sep 8 |
 | **Refund (funder≠sender)** | ✅ **E2E-proven** | Sender refunds seller-funded covenant; buffer → seller automatically (Sep 8) |
 | **Nostr coordination (DM)** | ✅ Done | NIP-17 gift-wrapped DMs (NIP-44) via OkHttp; works on cell data. Telegram is now fallback only |
-| **Bulletin board** | ✅ Working (Phase 0) | Nostr (NIP-99) discovery — signed listings cached locally; on-chain anchor = Phase 0+ |
+| **Bulletin board** | ✅ Working (Phase 0) | Nostr (NIP-99) discovery — signed listings cached locally; the per-merchant identity anchor is live on mainnet (on-chain listing enumeration is not supported by Fulcrum) |
 | **Cash Accounts** | ✅ Registered (testnet) | Real `name#number` as the **payment reference** (the bank-notification match key); registered on testnet |
 | **Merchant cash-out flow** | ✅ DONE on-chain | Merchant-first, TXID `05301369...` (Sep 1, 2026); merchant role needs no Telegram (QR/paste, tablet-tested) |
 | **Market tab** (the board) | ✅ Working | The bulletin board as a **first-class tab**: **Buy/Sell**, filter by **asset · payment method**, sort by **fee**; a seller posts and re-prices an ad (Oct 10) |

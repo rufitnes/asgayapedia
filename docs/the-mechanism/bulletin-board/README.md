@@ -3,13 +3,13 @@
 
 **The core innovation.** No company, no servers, no permission needed.
 
-> **✅ Updated (2026-09-21) — Phase-0 discovery is Nostr.** The "query all listings on-chain" step assumed below is **not supported** by our Electrum/Fulcrum server (no category enumeration). So Phase 0 finds listings via **Nostr (NIP-99 — signed events, cached locally)**. The on-chain anchor is **planned (Phase 0+)**: it makes listings censorship-resistant and enumerable on-chain, but is **not required** to discover them today.
+> **✅ Updated — discovery is Nostr; the identity anchor is live.** Listings are found via **Nostr (NIP-99 — signed events, cached locally)** because our Electrum/Fulcrum server cannot enumerate listings by token category. The **per-merchant identity anchor is live on mainnet** (a CashToken NFT that verifies the merchant's claim on-chain), but on-chain enumeration of listings is still not supported: **Nostr remains the discovery layer**.
 
 ---
 
 ## What It Is
 
-The Asgaya Bulletin Board is open discovery data. Not a website. Not a database. In Phase 0 it is **signed Nostr listings** — anyone can post, anyone can read, no one needs permission. *(A censorship-resistant on-chain copy — the anchor — is planned for Phase 0+.)*
+The Asgaya Bulletin Board is open discovery data. Not a website. Not a database. In Phase 0 it is **signed Nostr listings** — anyone can post, anyone can read, no one needs permission. *(Each merchant's identity anchor is live on-chain on mainnet; listing discovery stays on Nostr.)*
 
 Anyone can post. Anyone can read. No one can censor it.
 
@@ -43,7 +43,7 @@ When a recipient visits the merchant, they hand over the claim, receive cash, an
 
 | Feature | LocalBitcoins / Binance P2P | Asgaya Bulletin Board |
 |---------|----------------------------|----------------------|
-| **Storage** | Central database (company servers) | Signed Nostr listings — no server; on-chain anchor (Phase 0+) |
+| **Storage** | Central database (company servers) | Signed Nostr listings — no server; per-merchant identity anchor on-chain (live) |
 | **Discovery** | Website API (single point of failure) | Any client reads the same open listings (any relay/index) |
 | **Censorship** | Platform can ban you | Permissionless |
 | **Trust** | Platform escrow (custody risk) | Covenants (non-custodial) |
@@ -70,13 +70,13 @@ Each device keeps a **local cache** of the listings it sees on its relays (one s
 
 Republish the same listing id with new details → relays replace the old version. Set the listing's status to *paused* to hide it; delete to remove it.
 
-> **On-chain anchor (planned, Phase 0+):** the *discovery-critical* fields (identity, asset, payment method) will also live in a per-seller BCH NFT, so a listing survives relay censorship and can one day be enumerated directly on-chain. Until then, **Nostr is the Phase-0 discovery layer**.
+> **On-chain identity anchor (live on mainnet):** each merchant's identity carries a BCH CashToken NFT whose commitment binds the identity and its offer (seller, asset, payment method, fee), so anyone can verify the claim on-chain. The listing itself is still published on **Nostr**; on-chain *enumeration* of listings is not supported by our Fulcrum, so **Nostr remains the discovery layer**.
 
 ---
 
 ## Anti-Spam: An Unknown We're Testing
 
-**Phase 0 (Nostr):** listings are free to publish, so spam is handled **client-side** (validity checks + pruning) and by relay policy. The **on-chain 0.001 BCH deposit** (~€0.50) returns with the **Phase-0+ anchor**, where faking a listing at scale gets expensive.
+**Phase 0 (Nostr):** listings are free to publish, so spam is handled **client-side** (validity checks + pruning) and by relay policy. An on-chain listing deposit (~€0.50) is a **Phase 0+** idea; the live identity anchor does not by itself charge for listings, so faking a listing at scale is still tested.
 
 **This is an unknown.** We don't yet know whether the deposit (or relay policy / listing limits) is enough. Phase 0/0+ will test it.
 
@@ -125,13 +125,13 @@ Pseudonymous by default. Merchants reveal location because cash pickup requires 
 
 ## Reputation
 
-Reputation is **derived from the identity's settlement history** on-chain — the **settled covenants** that touch the identity address: number of trades, completion, average value, recency. It is a **continuity** signal (not self-reported truth). Phase 0 runs on **trusted participants** (weak signal); the full model and **local ranking** arrive with the anchor (Phase 0+). Physical merchants get priority because their location is reputation at stake—they can't disappear overnight.
+Reputation is **derived from the identity's settlement history** on-chain — the **settled covenants** that touch the identity address: number of trades, completion, average value, recency. It is a **continuity** signal (not self-reported truth). The per-merchant identity anchor is live on mainnet; the full reputation model and local ranking remain future work. Physical merchants get priority because their location is reputation at stake—they can't disappear overnight.
 
 ---
 
 ## Key Takeaways
 
-1. **Permissionless bulletin board** — Listings are signed **Nostr** events (NIP‑99); no central server. *(On-chain anchor planned, Phase 0+.)*
+1. **Permissionless bulletin board** — Listings are signed **Nostr** events (NIP‑99); no central server. *(The identity anchor is on-chain and live; discovery is Nostr.)*
 2. **Two listing types** — BCH Sellers and BCH Buyers. That's it.
 3. **Merchants are BCH buyers** — Payment method "cash" plus location. Nothing special.
 4. **Permissionless** — Anyone can post, anyone can read. No gatekeeper.
@@ -139,7 +139,7 @@ Reputation is **derived from the identity's settlement history** on-chain — th
 6. **Censorship-resistant** — No company to shut down. Just open data.
 7. **Works with covenants** — Bulletin board discovers; covenants execute.
 
-The bulletin board isn't a product. It's infrastructure. When regulators shut down LocalBitcoins, users lost their marketplace. When they come for Asgaya, there's nothing to shut down. The listings are already published (Nostr today; a censorship-resistant on-chain anchor is planned).
+The bulletin board isn't a product. It's infrastructure. When regulators shut down LocalBitcoins, users lost their marketplace. When they come for Asgaya, there's nothing to shut down. The listings are already published on Nostr, and each merchant's identity anchor is on-chain.
 
 That's the point.
 ---

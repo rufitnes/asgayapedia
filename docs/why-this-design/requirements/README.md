@@ -27,7 +27,7 @@
 **Design choices driven by this:**
 - Payment-first covenants (no funds locked by intermediary)
 - Nostr for coordination (encrypted P2P messaging)
-- Signed Nostr listings as bulletin board (no central database; on-chain anchor planned)
+- Signed Nostr listings as bulletin board (no central database; per-merchant identity anchor live on-chain)
 - Cash Accounts as universal identifier (no phone number registry)
 
 ---

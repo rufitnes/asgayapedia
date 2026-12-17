@@ -15,9 +15,9 @@
 >
 > **Without this component:** Mainnet launch impossible. Users can't find counterparties.
 >
-> **Implementation status (2026-09-20):** 🟢 **Phase-0 board shipped.** Discovery is **Nostr** — signed, self-published listings (**NIP-99, `kind:30402`**) cached locally. A mock source ships for development; the on-chain anchor is **Phase 0+ (planned)**.
+> **Implementation status:** 🟢 **Phase-0 board shipped.** Discovery is **Nostr** — signed, self-published listings (**NIP-99, `kind:30402`**) cached locally. A mock source ships for development. The **per-merchant identity anchor is live on mainnet** (Mercar Asgaya).
 >
-> **Known limitation (2026-09-16) — discovery:** our Electrum/Fulcrum server **cannot enumerate listings by token category** (verified: `blockchain.nft.list_category` unsupported; only scripthash-scoped queries work). That is **why Phase-0 discovery is Nostr** — the on-chain query arrives with the planned anchor/explorer (Phase 0+).
+> **Known limitation — discovery:** our Electrum/Fulcrum server **cannot enumerate listings by token category** (verified: `blockchain.nft.list_category` unsupported; only scripthash-scoped queries work). That is **why discovery is Nostr** — on-chain *enumeration* of listings remains unsupported, even though each merchant's identity anchor is live on-chain.
 
 ---
 
@@ -30,7 +30,7 @@ The Bulletin Board is how users discover counterparties:
 
 Every listing carries the poster's **BCH pubkey** (builds the funding covenant) and their **Nostr pubkey (`npub`)** — the coordination address — so a counterparty can open the encrypted channel ([Nostr](nostr.md)) without any other contact information.
 
-**No centralized server:** listings are **signed Nostr events** (NIP-99, `kind:30402`); each device stores the ones it sees and filters locally. *(The on-chain anchor — a censorship-resistant copy of the essential fields — is Phase 0+; see below.)*
+**No centralized server:** listings are **signed Nostr events** (NIP-99, `kind:30402`); each device stores the ones it sees and filters locally. *(The per-merchant identity anchor is live on-chain on mainnet; listing discovery stays on Nostr — see below.)*
 
 ---
 
@@ -46,7 +46,7 @@ Every listing carries the poster's **BCH pubkey** (builds the funding covenant) 
 
 - `bchpub` — the poster's **BCH pubkey** (the covenant funder).
 - The event is **signed by the poster's `npub`** (the coordination key).
-- The planned **on-chain anchor** (Phase 0+) will bind the two cryptographically: the `npub` is the **x-coordinate of the BCH identity key**, so a client can verify the binding offline.
+- The **on-chain identity anchor** (live on mainnet) binds the two: the `npub` is the **x-coordinate of the BCH identity key**, so a client can verify the binding offline.
 
 ### Updating or Removing
 
@@ -166,11 +166,11 @@ The **ranking** then orders the survivors — see [Seller Ranking Algorithm](../
 
 ---
 
-## The On-Chain Anchor (Phase 0+, planned)
+## The On-Chain Identity Anchor (live on mainnet)
 
-Nostr relays are **censorable**. Phase 0+ adds a **per-seller NFT** on Bitcoin Cash carrying the *discovery-critical* fields (identity, `asset`, `payment_methods`, fee), so listings survive relay censorship and can one day be enumerated directly on-chain.
+Each merchant's **identity anchor** is a **per-merchant NFT** on Bitcoin Cash carrying the *discovery-critical* commitment (identity, `asset`, `payment_methods`, fee), so the merchant's claim can be verified on-chain by anyone, including the Mercar board.
 
-Then the model is: **find** a listing via any index (Nostr or on-chain), **verify** it against the anchor — *"index = find, chain = trust."* This is **not required for Phase 0** and is tracked as Phase-0+ work.
+The model is: **find** a listing via Nostr (or any index), **verify** it against the anchor — *"index = find, chain = trust."* The anchor is **live on mainnet**; **enumerating listings directly on-chain** is still not supported by our Fulcrum, so Nostr remains the discovery layer.
 
 ---
 
@@ -200,8 +200,8 @@ Then the model is: **find** a listing via any index (Nostr or on-chain), **verif
 
 ---
 
-**Status:** ✅ Phase 0 shipped (Nostr discovery); on-chain anchor = Phase 0+ (planned)
-**Updated:** 2026-09-21
+**Status:** ✅ Phase 0 shipped (Nostr discovery); per-merchant identity anchor live on mainnet; on-chain listing enumeration not supported by Fulcrum
+**Updated:** 2026-12-17
 **Complexity:** Low (relay publish + local cache + client-side filtering)
 **Priority:** Essential for discovery layer (sender → seller, recipient → merchant)
 **Compliance:** Proves Asgaya is discovery tool, not intermediary

@@ -141,18 +141,18 @@ Asgaya builds on proven open standards and Bitcoin Cash innovations:
 
 ## Status
 
-Asgaya is at **Phase 0**: a working Android reference implementation, validated on testnet3 with real devices, preparing for a first pilot.
+Asgaya is at **Phase 0**: the discovery board and the direct sale are live on Bitcoin Cash **mainnet**; the covenant remittance is validated on **testnet3** with real devices and remains research. The next focus is the sender experience in AsgayaHusk and a first pilot with real users.
 
 **Working today**
-- **Transfers between Android devices** *(testnet)* — a sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
-- **Merchant cash-out** *(testnet)* — a recipient can sell BCH to a merchant and receive fiat (in person or via a payment method).
+- **The board and the app on mainnet** — the web board (Mercar Asgaya), the per-merchant identity anchor, the private payment chat and a direct fiat → BCH settlement are live; the first sale (€5 by Bizum → 0.02759381 BCH) is recorded on the [flow page](https://mercar.asgaya.org/flow.html).
+- **Transfers between Android devices** *(testnet research)* — a sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
+- **Merchant cash-out** *(testnet research)* — a recipient can sell BCH to a merchant and receive fiat (in person or via a payment method).
 - **Coordination over Nostr** — encrypted, serverless messages replace the earlier copy-paste/manual steps, with offline QR as a fallback.
-- **Bulletin board** — sellers and buyers publish signed listings (NIP-99) that clients cache and filter; the on-chain anchor (censorship-resistance) is live.
+- **Bulletin board** — sellers and buyers publish signed listings (NIP-99) that clients cache and filter; the per-merchant identity anchor is verified on-chain. Listing discovery stays on Nostr (on-chain enumeration is not supported by our Fulcrum).
 
 **Next**
-- **The board and the app on mainnet**: the web board, the on-chain identity and a direct settlement are live; the covenant remittance stays testnet research. The next focus is the sender experience in AsgayaHusk and the first pilot.
+- **The sender experience in AsgayaHusk** — the lowest friction for the people who send money; then a small pilot with real users.
 - **Covenant v2.7.1** — atomic single-input spends with exact-output checks; `abort` also opens when the input cannot cover the face at the current price. Built and offline-tested (6/6) and exercised end-to-end on testnet3; the formal on-chain attack matrix is pending.
-- Run a small pilot with real users.
 
 *This page describes what has been built. Older design notes and research are kept for transparency; where they differ, this page reflects the current state.*
 
@@ -164,7 +164,7 @@ Asgaya is at **Phase 0**: a working Android reference implementation, validated 
 
 **Research:** See [unknowns/](unknowns/README.md) for structured investigation briefs - no permission needed to turn unknowns into knowns.
 
-**Implementation:** The reference implementation will be published under MIT; contributions welcome once it is.
+**Implementation:** The reference implementation is published under MIT in [`code/`](../code/README.md); contributions are welcome.
 
 ---
 

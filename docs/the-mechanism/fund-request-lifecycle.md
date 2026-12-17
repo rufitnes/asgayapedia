@@ -75,7 +75,7 @@ Honest scope, so the guarantees are not overstated:
 - The seller checks above are **client-side**, not covenant-enforced, in this slice.
 - **v0 covenant (before Phase 0):** an explicit **`floor`** constructor param, and an **on-chain collateral check** (`V ≥ eurCents × 1e8 / floor`) so the funded collateral always covers the euro amount down to the floor.
 - **All three `[COVENANT_RESOLVED]` directions are emitted** — refund/abort → funder; claim and `sellerRecoverBuffer` → sender. The **npub sources are best-effort** (the listing board, contacts, DMs), and the receiver **always verifies on-chain** — the message is a hint, never the truth.
-- The app is **Phase 0 / testnet**; the price oracle is currently LAN-bound.
+- The app is **Phase 0 / testnet**; our signed price oracle is live at `oracle.asgaya.org`.
 
 ---
 

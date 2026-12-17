@@ -18,7 +18,7 @@ The name is the promise: a fiat ↔ BCH market **in abundance** — enough selle
 A permissionless peer-to-peer protocol built on Bitcoin Cash, delivered as a wallet designed to make remittances simple and affordable. Its mission is to promote merchant Bitcoin Cash adoption by turning every remittance into an opportunity for circular economy growth. It uses a decentralised bulletin board and covenant smart contracts to connect BCH sellers with senders and merchants with recipients, without any central server or custodian.
 
 ### Bulletin Board
-The decentralised marketplace where BCH sellers and buyers discover each other. In Phase 0, listings are **signed Nostr events** (NIP-99) that any client can read and cache; anyone can post without permission. A small **on-chain anchor** (a per-seller NFT carrying the essential fields) is **planned for Phase 0+** — it makes listings censorship-resistant and enumerable on-chain, still with no central server.
+The decentralised marketplace where BCH sellers and buyers discover each other. Listings are **signed Nostr events** (NIP-99) that any client can read and cache; anyone can post without permission. Each merchant's **on-chain identity anchor** (a per-merchant NFT carrying the essential commitment) is **live on mainnet** and verifies the claim on-chain; listing discovery stays on Nostr because our Fulcrum cannot enumerate listings by category, still with no central server.
 
 ### Covenant
 A Bitcoin Cash smart contract that locks BCH and releases it only when specific conditions are met. In Asgaya, covenants are used to coordinate multi‑party remittances: a seller funds a covenant after receiving fiat, and the BCH is released when the recipient (and optionally a merchant) co‑signs. The current contract (**v2.7.1**) requires **single-input spends** with exact-output checks; the emergency `abort` also opens when the input cannot cover the face at the current price.
@@ -169,7 +169,7 @@ The mechanism by which permissionless access accelerates adoption: anyone can jo
 A lightweight Bitcoin Cash server that provides blockchain data (UTXOs, transaction history, covenant state) via a JSON‑RPC interface. Asgaya apps use public Electrum servers to monitor covenants and verify on‑chain state; bulletin-board discovery is **Nostr** in Phase 0.
 
 ### NFT UTXO
-A Bitcoin Cash unspent transaction output that carries a non‑fungible token (CashTokens NFT). In Asgaya, the planned **Phase-0+ on-chain anchor** is an NFT UTXO whose commitment holds the listing's essential fields (identity, asset, payment methods, fee); covenants also use NFTs.
+A Bitcoin Cash unspent transaction output that carries a non‑fungible token (CashTokens NFT). In Asgaya, the **on-chain identity anchor** (live on mainnet) is an NFT UTXO whose commitment holds the merchant's essential fields (identity, asset, payment methods, fee); covenants also use NFTs.
 
 ### OP_RETURN
 A Bitcoin Cash script opcode that allows embedding arbitrary data (up to 223 bytes) in a transaction. Used for Cash Account registrations, payment‑info exchange (encrypted), and on‑chain fallback for Nostr messages.

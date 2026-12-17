@@ -47,7 +47,7 @@
 
 **In Progress:**
 - ✅ **Nostr coordination** - Encrypted DM transport (NIP-17) is now the **primary** coordination channel (Telegram = test, QR = offline fallback); implemented — see [nostr.md](android-app/nostr.md)
-- ✅ **Bulletin board** — listing discovery **shipped** over **Nostr** (NIP-99 `kind:30402`); the on-chain anchor is **Phase 0+** (the current Fulcrum can't enumerate on-chain listings)
+- ✅ **Bulletin board** — listing discovery **shipped** over **Nostr** (NIP-99 `kind:30402`); the per-merchant **identity anchor is live on mainnet**; on-chain enumeration of listings is not supported by Fulcrum, so discovery stays Nostr
 - ⏳ **Multi-Covenant Batching** - Claim multiple covenants in one transaction
 - ⏳ **Move covenant UTXO fetch to Kotlin** - REFUND/CLAIM/ABORT still use brief WebSocket for `contract.getUtxos()`; moving to Kotlin makes WebView 100% network-free (Phase 1 enhancement)
 
@@ -67,7 +67,7 @@
 - Wallet balance fixes: connect timeout for unreachable servers; stale-result guard; refresh on resume
 - Complete documentation (funder principle, claim flow, version history, merchant cashout flow)
 
-**Next Milestone:** a **public oracle** (the app is LAN-bound today) → **Phase-0 beta** (the board shipped; our own signed oracle is live).
+**Next Milestone:** the **sender experience in AsgayaHusk** (the lowest friction for the people who send money) → the **first pilot** (the board and the direct sale are live on mainnet; our own signed oracle is live).
 
 ---
 
