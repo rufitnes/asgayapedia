@@ -75,7 +75,7 @@ The covenant doesn't care. It's just BCH with programmable spending conditions.
 - **BCH stays in covenant** (Elena doesn't claim it to her wallet)
 - App queries bulletin board for local BCH buyers in Caracas
 - Shows list of merchants accepting BCH for VES cash
-- **Why covenant stays active:** Preserves on-chain provenance so merchant can mint H€/HAu tokens (core retention incentive)
+- **Why covenant stays active:** Preserves on-chain provenance so the merchant can mint HAu (conditional Phase 0+ pilot; H€ is Phase 1+) — the core retention incentive
 
 ### 3. Find Merchant on Bulletin Board (If Cashing Out)
 - App filters by:
@@ -150,8 +150,8 @@ If Elena receives remittances regularly, she can become passive:
 
 **Elena's dual role (Phase 0+):**
 - **Passive BCH seller:** Sells incoming remittances for VES (via PagoMóvil or cash)
-- **Passive H€/HAu buyer:** Buys stability tokens to preserve purchasing power
-- **Active H€/HAu seller:** Cashes out when she needs VES for groceries
+- **Passive HAu/H€ buyer:** Would buy stability tokens (HAu conditional Phase 0+ pilot; H€ Phase 1+) to preserve purchasing power
+- **Active HAu/H€ seller:** Cashes out when she needs VES for groceries
 
 This creates a self-sustaining liquidity cycle where recipients graduate into traders, eliminating dependency on external liquidity providers. 
 
@@ -238,7 +238,7 @@ This creates a self-sustaining liquidity cycle where recipients graduate into tr
 - Reputation system (on-chain ratings track behavior)
 - Both have recourse (community enforcement + legal if needed)
 
-**Critical architectural detail:** The direct covenant cash-out (Elena never claims BCH to her wallet) preserves on-chain provenance. This allows Carlos to mint H€/HAu tokens from remittance-sourced BCH, which is the core merchant incentive. If Elena claimed first, then sold to Carlos, the provenance would be lost and Carlos couldn't mint. This is a deliberate architectural trade-off: merchant incentive > two-transaction compliance separation.
+**Critical architectural detail:** The direct covenant cash-out (Elena never claims BCH to her wallet) preserves on-chain provenance. This allows Carlos to mint HAu (conditional Phase 0+ pilot; H€ Phase 1+) from remittance-sourced BCH — the core merchant incentive. If Elena claimed first, then sold to Carlos, the provenance would be lost and Carlos couldn't mint. This is a deliberate architectural trade-off: merchant incentive > two-transaction compliance separation.
 
 ---
 
@@ -255,7 +255,7 @@ This creates a self-sustaining liquidity cycle where recipients graduate into tr
 
 **Long-term:** As Asgaya grows, more merchants post listings → rural coverage improves
 
-**Phase 0+ priority:** Encourage at least one passive BCH buyer/seller with PagoMóvil payment option. Ideal candidate: Venezuelan with VES income (e.g., landlord collecting rent) who wants to preserve purchasing power via H€/HAu. They're highly motivated to provide liquidity and serve rural recipients remotely.
+**Phase 0+ priority:** Encourage at least one passive BCH buyer/seller with PagoMóvil payment option. Ideal candidate: Venezuelan with VES income (e.g., landlord collecting rent) who wants to preserve purchasing power via HAu (conditional Phase 0+ pilot; H€ Phase 1+). They're highly motivated to provide liquidity and serve rural recipients remotely.
 
 ### What if BCH price crashes before cash-out?
 
@@ -264,7 +264,7 @@ This creates a self-sustaining liquidity cycle where recipients graduate into tr
 **Stage 1: María → Elena covenant (protected by 7% buffer)**
 - Seller (Isabel) locks €107 worth of BCH into covenant
 - If BCH drops <7%: Buffer absorbs volatility, Elena still gets €100 worth
-- If BCH drops ≥6.5%: Covenant aborts, María gets BCH back (can mint H€ if pool available — *planned, Phase 1+*)
+- If BCH drops ≥6.5%: Covenant aborts, María gets BCH back (*abort protection is deferred; HAu is a conditional Phase 0+ merchant cash-out pilot; H€ is Phase 1+*)
 
 **Stage 2: After Elena claims (Elena's choice)**
 - Elena claims €100 worth of BCH to her wallet

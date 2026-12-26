@@ -5,11 +5,13 @@
 **Last Updated:** 2026-06-18  
 **Contributors Welcome:** Yes
 
+> **Phase note (2026-12-26):** Phase 0 is BCH-only. The stability layer is design-only: **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs from remittance covenants; **H€** and other H-tokens are **Phase 1+**. This brief's H€/HAu and "Phase 0" references are research hypotheses, not current scope.
+
 ---
 
 ## What We Don't Know
 
-**When covenant aborts (BCH drops >7%), what % of senders will accept H€ tokens vs preferring BCH?**
+**When covenant aborts (BCH drops ≥ 6.5%), what % of senders will accept H-token protection vs preferring BCH?** *(Abort protection is deferred; HAu is a Phase 0+ merchant cash-out pilot; H€ is Phase 1+.)*
 
 Scenario:
 - María sends €100 remittance

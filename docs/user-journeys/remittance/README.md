@@ -41,7 +41,7 @@ Remittances involve two parties in different locations:
 **Remittances are the Phase 0 priority** because:
 - High fees in traditional market (5-8%)
 - Clear value proposition (1% vs 5-8%)
-- Natural use case for volatility protection (H€/HAu tokens)
+- Natural use case for volatility protection (HAu conditional Phase 0+ pilot; H€ Phase 1+)
 - Builds merchant network (recipients cash out → merchants accumulate BCH)
 
 **Customer/commerce flows are Phase 1+** (natural extension once infrastructure exists).

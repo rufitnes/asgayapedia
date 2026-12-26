@@ -177,7 +177,7 @@ const vwap = trustedTrades.reduce((acc, t) =>
 |------|------------------------|----------------|
 | `claim` / `merchantCashout` | The recipient/merchant **chose to receive** | **Voluntary delivery** — the cleanest signal |
 | `refund` | The sender paid fiat and the BCH returned to them | The sender **bought BCH** (a fallback settlement) |
-| `abort` | Price moved past the buffer → BCH to the sender (+ H€ mint) | Fallback settlement |
+| `abort` | Price moved past the buffer → BCH to the sender (no H-token mint in Phase 0; abort protection deferred) | Fallback settlement |
 | `sellerRecoverBuffer` | The funder recovers its buffer | Buffer recovery (not a sale) |
 
 **Weight *voluntary delivery*, not "number of witnesses".** A `claim`/`cashout` is worth more because someone **chose the price** — not because more parties signed (they all sign the *same covenant terms*, so they cannot attest a different number). Treat `claim`/`merchantCashout` as first-class signals; `refund`/`abort` as second-class (real, but forced).
@@ -504,7 +504,7 @@ t=120.3: María broadcasts to covenant channel
          All 3 devices know: refund incoming
 
 t=120.5: María broadcasts REFUND_BROADCAST
-         Includes H€ minting transaction
+         Includes the refund transaction (no H-token mint in Phase 0; abort protection deferred)
          Other devices stop monitoring
 
 t=121.0: Elena detects confirmation
@@ -771,7 +771,7 @@ BCH underpriced:
       └─ Stabilizes market
 
 BCH overpriced:
-└─ Merchants swap to H€ immediately
+└─ Merchants swap to a stable token (HAu Phase 0+ pilot; H€ Phase 1+)
    └─ Increases sell pressure
       └─ Brings price down
 ```

@@ -55,11 +55,11 @@ Carlos runs a grocery store. VES loses 5 % per week. He needs stable value to pr
 
 **Passive mode (most of the month):** Posts as a BCH Buyer (cash at store, a small spread — ~0.5 % Phase-0 default). Recipients visit, get cash, and Carlos accumulates BCH automatically—no effort, just foot traffic and grocery sales.
 
-**Stability option:** When Carlos cashes out a remittance covenant, his wallet offers: *Keep BCH or stabilice with H€ (Euro), or HAu (Gold)?* We think he's going to pick **H€** (familiar unit, he's used to convert to VES) but we don't know that's why we want to offer a non fiat denominated option. The app mints H€ or HAu tokens backed by pooled AnyHedge contracts. Carlos now holds stable value, immune to BCH's ±20 % monthly swings.
+**Stability option (Phase 0+, conditional pilot — design only):** When Carlos cashes out a remittance covenant, his wallet would offer *Keep BCH or convert to HAu (gold-linked)?* HAu is the non-fiat option; **H€ (Euro-pegged) is Phase 1+** and **Phase 0 is BCH-only**. HAu tokens would be backed by pooled AnyHedge contracts, giving Carlos value that is not exposed to BCH's ±20 % monthly swings.
 
-**Active mode (end of month, rent due):** Opens the app, sells H€ to another merchant or customer for VES at current EUR/VES rate. Zero volatility exposure—what he earned is what he keeps.
+**Active mode (end of month, rent due):** Opens the app, sells HAu (or H€, Phase 1+) to another merchant or customer for VES at the current rate.
 
-**Result:** Carlos earns spreads and sales while passive; he preserves capital via the stability tokens. No BCH volatility, no hyperinflation erosion. Triple win.
+**Result:** Carlos earns spreads and sales while passive; he preserves capital via the stability layer (HAu in the conditional Phase 0+ pilot). No BCH volatility, no hyperinflation erosion. Triple win.
 
 ### 2. María (Sender) & Elena (Recipient) — Pure Active Users
 
@@ -112,7 +112,7 @@ Roberto mines BCH. He sets up the app to sell his mined coins directly to sender
 2. **Bulletin Board** - Discovering counterparties (signed Nostr listings; per-merchant identity anchor live on-chain)
 3. **Nostr** - Private coordination (payment instructions, notifications)
 4. **Covenants** - Trustless settlement (locked BCH, automated execution)
-5. **Stability Layer** - H€/HAu tokens (merchants preserve purchasing power)
+5. **Stability Layer** - HAu (conditional Phase 0+ pilot) / H€ (Phase 1+) tokens (merchants preserve purchasing power)
 
 **Active Mode:** Wallet → Bulletin Board (query) → Nostr (coordination) → Covenant (transaction) → Optional: Stability Layer. User experience is like a price comparison site plus a payment app.
 

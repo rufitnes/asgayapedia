@@ -74,7 +74,7 @@
 - Earns spread on conversion
 - Acts as local liquidity provider
 
-**Volatility protection for merchants:** Merchants who receive BCH can stabilize into H€/HAu (stability tokens) to protect against price volatility while holding. See [Stability Layer](../../the-mechanism/stability-layer/README.md) for details.
+**Volatility protection for merchants:** Merchants who receive BCH could stabilise into HAu (gold-linked; conditional Phase 0+ pilot; H€ Phase 1+) to protect against price volatility while holding. See [Stability Layer](../../the-mechanism/stability-layer/README.md) for details.
 
 **Win-win:** Merchants earn fees, travelers avoid expensive ATMs/exchanges
 

@@ -48,8 +48,8 @@ Human behavior that affects protocol operation:
 - [Cash Float Management](behavioral/cash-float-management.md) — How do merchants manage cash inventory?
 - [Seller Buy-the-Dip](behavioral/seller-buy-the-dip.md) — Do sellers accumulate BCH after covenant aborts?
 - [Merchant Asset Preference](behavioral/merchant-asset-preference.md) — Do merchants prefer BCH or stable assets?
-- [Sender H€ Opt-In](behavioral/sender-he-optin.md) — Will senders choose H€ protection?
-- [Token Holding Duration](behavioral/token-holding-duration.md) — How long do users hold H€/HAu?
+- [Sender H€ Opt-In](behavioral/sender-he-optin.md) — Will senders choose H-token protection on abort? (deferred; HAu Phase 0+ pilot / H€ Phase 1+)
+- [Token Holding Duration](behavioral/token-holding-duration.md) — How long do users hold HAu/H€ tokens? (Phase 0+ pilot / Phase 1+)
 
 ### ⚙️ Technical Unknowns
 Infrastructure assumptions that need validation:

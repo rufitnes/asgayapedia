@@ -42,19 +42,19 @@ Extra BCH that a seller locks into a covenant (a 7 % price-drop tolerance; the f
 A notification sent to both sender and recipient when the BCH price drops by 3 % from the covenant’s starting price. It warns the recipient to claim soon before a potential 7 % abort. This is a Phase 0 hypothesis, not a guaranteed protection.
 
 ### Stability Layer
-The set of mechanisms that allow merchants (and senders) to convert volatile BCH into value‑stable tokens (H€ or HAu). **Planned (Phase 1+) — designed but not built.** It uses pooled AnyHedge contracts and CashTokens to mint EUR‑pegged or gold‑pegged tokens.
+The set of mechanisms that allow merchants (and senders) to convert volatile BCH into value‑stable tokens. **Design only, not built.** Phased: **HAu** (gold‑linked) is a conditional **Phase 0+** pilot at merchant cash‑outs from remittance covenants; **H€** and other H‑tokens are **Phase 1+**; **Phase 0 is BCH-only**. It uses pooled AnyHedge contracts and CashTokens to mint gold‑pegged (or, later, EUR‑pegged) tokens.
 
 ### H€ (Hedged Euro)
-A BCH‑native CashToken pegged to the Euro via pooled AnyHedge contracts. 1 H€ is always worth approximately €1. It can be minted at covenant lifecycle endpoints (abort or merchant cash‑out). Bootstrap: founder‑provided long side; later: open long‑side market.
+A BCH‑native CashToken pegged to the Euro via pooled AnyHedge contracts. 1 H€ is always worth approximately €1. **Phase 1+** (design only, not built). Design: minted at covenant lifecycle endpoints (merchant cash‑out; abort protection is deferred in the Phase 0+ HAu pilot). Bootstrap: founder‑provided long side; later: open long‑side market.
 
 ### HAu (Hedged Gold)
-A BCH‑native CashToken pegged to the price of gold (XAU) via pooled AnyHedge contracts. It serves as a universal stable value alternative, especially attractive to merchants who want to escape both BCH volatility and local‑currency depreciation.
+A BCH‑native CashToken pegged to the price of gold (XAU) via pooled AnyHedge contracts. **Conditional Phase 0+ pilot — design only, not built:** minted only when a merchant cashes out a remittance covenant (not a general‑purpose stablecoin). It serves as a non‑fiat stable‑value alternative for merchants who want to escape both BCH volatility and local‑currency depreciation.
 
 ### Bull Pool
-The Phase 0 liquidity pool that takes the long (speculative) side of all AnyHedge contracts backing H€ and HAu tokens. Funded by the founder, it will be replaced in Phase 1+ by a crowdfunded, community‑operated long‑side pool.
+The liquidity pool (design) that takes the long (speculative) side of AnyHedge contracts backing H‑tokens. In the Phase 0+ HAu pilot it is a small, controlled pool funded by the founder; later (Phase 1+) it is replaced by a crowdfunded, community‑operated long‑side pool.
 
 ### Triple-Dip
-The three revenue streams a merchant earns from a single remittance: (1) a 0.5 % spread on the cash‑out, (2) product margin on groceries the recipient buys during the visit, and (3) the BCH position itself, which can be stabilised into H€/HAu or recycled as a seller.
+The three revenue streams a merchant earns from a single remittance: (1) a 0.5 % spread on the cash‑out, (2) product margin on groceries the recipient buys during the visit, and (3) the BCH position itself, which can be stabilised into a stable token (HAu in the conditional Phase 0+ pilot; H€ in Phase 1+) or recycled as a seller.
 
 ### Double-Dip
 When a participant operates simultaneously as a BCH seller and a BCH buyer, earning fees on both sides of the corridor. Common among dual‑citizens with bank accounts in both Spain and Venezuela.
@@ -81,7 +81,7 @@ A BCH buyer whose payment method is “cash at a physical shop.” Merchants pro
 Someone who lists on the bulletin board as a seller, accepts fiat payments (via Bizum, SEPA, or cash), and uses the notification bot to automatically lock BCH into covenants. They earn a fee per transaction (a Phase-0 bootstrap default of ~0.5 %).
 
 ### BCH Buyer (Passive)
-Someone who lists on the bulletin board as a buyer, provides fiat in exchange for BCH, and may stabilise received BCH into H€ or HAu. Merchants are the primary passive buyers.
+Someone who lists on the bulletin board as a buyer, provides fiat in exchange for BCH, and may stabilise received BCH into HAu (Phase 0+ pilot) or H€ (Phase 1+). Merchants are the primary passive buyers.
 
 ### Trader
 A professional liquidity provider who operates both as a passive seller and a passive buyer, often recycling the same BCH across multiple transactions. Traders earn fees on volume rather than capital size.
@@ -263,7 +263,7 @@ These terms have been deliberately replaced in the documentation to maintain reg
 
 ---
 
-*Last updated: 2026-11-11 – **covenant v2.7.1** (atomic single-input spends + abort escape); reflects the covenant architecture, five-gear model, stability layer (planned, Phase 1+), the single per-ad `fee`, and v0.2 hybrid implementation terms.*
+*Last updated: 2026-12-26 – stability-layer phasing (Phase 0 BCH-only; HAu conditional Phase 0+ pilot; H€ Phase 1+); reflects **covenant v2.7.1** and the five-gear model.*
 ---
 
 ## Navigation

@@ -5,6 +5,8 @@
 **Last Updated:** 2026-06-18  
 **Contributors Welcome:** Yes
 
+> **Phase note (2026-12-26):** Phase 0 is BCH-only. The stability layer is design-only: **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs from remittance covenants; **H€** and other H-tokens are **Phase 1+**. This brief's H€/HAu and "Phase 0" references are research hypotheses, not current scope.
+
 ---
 
 > **Note (2026-10-01):** this is the **stability-layer `H€`/`HAu` AnyHedge contract** renewal period — **not** the remittance covenant claim window (which is **8 h**). Keep the two distinct.

@@ -225,7 +225,7 @@ If Isabel's payment info matches blacklist hashes (name/phone/IBAN from previous
 
 **Case A: Covenant was funded (seller locked BCH)**
 - Covenant expires → BCH locked returns to **María's wallet** (not Isabel)
-- **No H€ minting** - María receives BCH back, accepts volatility exposure
+- **No H-token minting** — María receives BCH back, accepts volatility exposure (abort protection is deferred; H€ is Phase 1+)
 - **Isabel has zero liability** - she fulfilled her obligation (funded covenant after payment received)
 
 **Case B: Covenant was never funded (seller ghosted)**
@@ -238,10 +238,10 @@ If Isabel's payment info matches blacklist hashes (name/phone/IBAN from previous
 
 **Why no minting on expiry:**
 - **Attack vector prevention:** Users could deliberately let covenants expire to drain bull pool
-- **H€ minting only allowed in two cases:**
-  1. Covenant abort (>7% BCH drop) - protects sender from tail risk
-  2. Merchant cashout - recipient converts BCH → H€ for stability
-- **Phase 0 conservative approach:** Research funds limited, validate core hypothesis first
+- **H-token minting (design, not built) — two cases:**
+  1. Merchant cashout — the conditional Phase 0+ HAu pilot would mint **HAu** only here
+  2. Covenant abort — abort protection is **deferred** (not in the pilot); **H€ is Phase 1+**
+- **Phase 0 is BCH-only:** validate the core remittance hypothesis first
 
 ### What if BCH price crashes during transaction?
 
@@ -270,26 +270,26 @@ Isabel receives €100.50 fiat (locked - this is her revenue regardless of BCH p
 - **Who's NOT at risk:** Isabel has €100.50 fiat - can buy back the same 0.107 BCH for less than €100.50 (keeps profit even after >7% drop)
 - **What happens:**
   - BCH locked → María's wallet
-  - If María chooses to stabilize (Phase 0 manual): App offers "Mint H€ to preserve €100 value?" (if bull pool has capacity)
+  - If María chooses to stabilise (design; Phase 0+ HAu pilot, not built): App offers "Mint HAu to preserve €100 value?" (if the pool has capacity)
   - If pool exhausted or María declines: María holds BCH (accepts volatility)
-- María can still send H€ to Elena (merchants accept at cash-out)
+- María can still send HAu to Elena (Phase 0+ pilot; H€ Phase 1+)
 
 **-3% Early Warning System (Hypothesis):**
 When BCH drops 3%, both Elena and María get notifications with urgency based on bull pool status:
 - **Pool healthy:** "Price dropped 3% - claim soon to avoid >7% abort"
-- **Pool exhausted:** "⚠️ URGENT: No H€ available. Cash out before >7% drop or risk volatility"
+- **Pool exhausted:** "⚠️ URGENT: No HAu available. Cash out before ≥6.5% drop or risk volatility"
 
 **Hypothesis:** This warning prevents procrastination and reduces abort rate (untested in Phase 0).
 
-**Why H€ minting matters:**
+**Why H-token minting matters (design):**
 - María bought BCH to send remittance, not to hold BCH
-- H€ preserves €100 value + remittance completes
-- End-of-covenant-lifecycle minting (one of two H€ scenarios)
+- A stable token preserves €100 value + remittance completes
+- Abort-path minting is deferred; the Phase 0+ HAu pilot covers merchant cash-outs only
 
-**Who uses H€/HAu tokens:**
+**Who uses HAu/H€ tokens:**
 - Passive sellers (Isabel) typically don't - they have fiat income
 - Exception: If Isabel also has BCH buyer listing (e.g., VES income → wants BCH)
-- Merchants escaping hyperinflation use H€/HAu as stability
+- Merchants escaping hyperinflation use HAu (Phase 0+ pilot; H€ Phase 1+) as stability
 
 **Unknown to document:** Not all merchants attract remittance customers. **Hypothesis:** Small neighbourhood shops where recipients buy essentials regularly become main cash-out points. This is documented in [Merchant Asset Preference](../../../unknowns/behavioral/merchant-asset-preference.md).
 

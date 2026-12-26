@@ -32,7 +32,7 @@ This section provides the answers, organized into four categories:
 **Sub-requirements under each:**
 - Permissionless: No custody, no KYC, no central server, autonomous execution
 - Compliance: Legal to operate without MSB/CASP/PI licenses (achieved via: payment-first covenants, bank traceability, clear transaction separation, market-rate exchanges only)
-- Price Stability: 7% buffer prevents covenant abort (<7% drops). H€/HAu protect sender on abort (>7% drops) and merchant after cash-out
+- Price Stability: the ~7.5 % funding buffer absorbs normal swings; at ≥ 6.5 % drop the sender can abort. HAu (conditional Phase 0+ pilot) is for the merchant after cash-out; H-token protection on abort is deferred (H€ is Phase 1+)
 
 **Read this if:** You want to understand the problems we're solving
 

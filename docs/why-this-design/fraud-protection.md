@@ -275,7 +275,7 @@ Throughput unlimited (bot automation + no lock time)
 
 **Resolution (Phase 0 design):**
 - Covenant expires → BCH locked returns to **María's wallet** (she owns the covenant)
-- **No H€ minting** - María receives BCH back, accepts volatility exposure
+- **No H-token minting** — María receives BCH back, accepts volatility exposure (abort protection is deferred; H€ is Phase 1+)
 - María can try again with different seller OR send BCH to Elena directly
 - **Isabel has zero liability** - she fulfilled her obligation (funded covenant after receiving payment)
 
@@ -322,7 +322,7 @@ Throughput unlimited (bot automation + no lock time)
    - Elena gets cash → signs
    - Carlos receives signature → signs
    - BCH releases to Carlos
-   - **Benefit:** Limits when merchants can mint H€/HAu (only from covenants they cosigned)
+   - **Benefit:** Limits when merchants can mint HAu (Phase 0+ pilot) / H€ (Phase 1+) (only from covenants they cosigned)
 
 2. **Two-transaction approach**: BCH → Elena's wallet first, then she manually sends to Carlos
    - More steps, worse UX

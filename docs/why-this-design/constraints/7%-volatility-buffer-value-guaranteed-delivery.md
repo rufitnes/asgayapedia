@@ -223,7 +223,7 @@ By **deferring price discovery** — to the recipient's `claim()` (at some point
 - [RS074: Dynamic Volatility Buffer](../../research/RS074_dynamic_volatility_buffer.md) (Phase 1+ evolution: adaptive buffer based on downside volatility)
 - [RS062: Seller Profitability Simulation](../../research/summaries/RS062-seller-profitability-summary.md) (99.45% success rate, 4-hour windows)
 - [RS039: Temporal Market Impact](../../research/summaries/RS039-temporal-market-impact-summary.md) (payday concentration analysis)
-- [Stability Layer: H€/HAu Tokens](../../the-mechanism/stability-layer/README.md) (sender protection on abort)
+- [Stability Layer: HAu (conditional Phase 0+ pilot) / H€ (Phase 1+)](../../the-mechanism/stability-layer/README.md) (design; abort protection deferred)
 - [Requirements: Price Stability](../requirements/README.md#3-price-stability)
 
 ---

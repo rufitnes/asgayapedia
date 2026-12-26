@@ -16,7 +16,7 @@ Carlos is not just a BCH buyer — he's a **triple-dip profit machine**:
 
 1. **A small spread** on every BCH purchase from a recipient (a Phase-0 default of ~0.5 % over the reference rate)
 2. **15-30% margin** on grocery sales (the recipient spends cash at his store)
-3. **Stable value** held in **H€ / HAu** (a hedge against VES inflation, once the stability layer is available)
+3. **Stable value** held in **HAu** (gold-linked; conditional Phase 0+ pilot) — H€ is Phase 1+ (the stability layer is not built)
 
 **Mode:** Passive — posts a listing once, the app handles the rest.  
 **Economic insight:** recipients need cash, Carlos needs BCH. Perfect match.
@@ -31,7 +31,7 @@ Carlos is not just a BCH buyer — he's a **triple-dip profit machine**:
 |---------------|--------|--------------|
 | **1. Spread** | €0.50 (0.5%) | Carlos buys €100 of BCH for €99.50 |
 | **2. Product margin** | €15-42 (15-30%) | Elena spends cash on groceries — the reason she came |
-| **3. Stable value** | Variable | Carlos keeps the BCH, or stabilises as H€/HAu (vs ±40%/mo VES inflation) |
+| **3. Stable value** | Variable | Carlos keeps the BCH, or stabilises as HAu (Phase 0+ pilot; H€ Phase 1+) (vs ±40%/mo VES inflation) |
 
 **Illustrative total on a €100 transaction:** €15.50 - €42.50 — *while running his normal business.* Even 1-2 transactions a day is meaningful in a high-inflation economy.
 
@@ -53,7 +53,7 @@ Carlos is not just a BCH buyer — he's a **triple-dip profit machine**:
 **Payment-first is minimal capital deployment.** Because fiat moves before BCH does, your **operational wallet only needs enough BCH for one or two concurrent transactions** — then you replenish. That isn't a constraint; it's a **security feature**:
 
 - **A linkable hot wallet with big numbers is a target.** A bad actor can correlate on-chain amounts with your **bulletin-board listing** (and your shop's location/hours) and threaten you to hand over the funds or the keys. A wallet holding **€200** is not the same target as **€2,000 or €20,000**.
-- **Keep savings separate** — cold storage, or **H€/HAu** — *not* in the operational wallet that's linked to your board identity.
+- **Keep savings separate** — cold storage, or **HAu** (Phase 0+ pilot; H€ Phase 1+) — *not* in the operational wallet that's linked to your board identity.
 - **Be honest about what this does and doesn't change:** your **cash register** is still the bigger target of a robbery; the point is that **holding BCH adds little** on top of the risk a shop already carries. The mitigation is *minimise the balance at rest*, not "custody perfectly."
 - **If you're short at a request, decline gracefully** — tell the sender you can't cover it right now and they pick another seller. You don't stall; and you don't over-promise capacity you can't meet.
 
@@ -91,7 +91,7 @@ Carlos is not just a BCH buyer — he's a **triple-dip profit machine**:
 | Conservative | 5 × €100 | €2.50 | ~€105 (15%, half shop) | ~€107 |
 | Optimistic | 10 × €100 | €5 | ~€375 (25%, most shop) | ~€380 |
 
-**Reality check:** the value is **purchasing power preserved** — even one or two cash-outs a day is attractive where the local currency loses value fast. *(Held value is stabilised in H€/HAu when available; see below — the point is not to amass BCH in the hot wallet.)*
+**Reality check:** the value is **purchasing power preserved** — even one or two cash-outs a day is attractive where the local currency loses value fast. *(Held value could be stabilised in HAu in the Phase 0+ pilot — H€ is Phase 1+; the point is not to amass BCH in the hot wallet.)*
 
 ---
 
@@ -99,13 +99,12 @@ Carlos is not just a BCH buyer — he's a **triple-dip profit machine**:
 
 **Carlos's concern:** "I receive BCH today; rent is due in two weeks. What if BCH drops 20%?"
 
-**Solution (Phase 0+): the stability layer.** When Carlos takes BCH, his wallet offers:
+**Solution (Phase 0+ pilot): the stability layer.** When Carlos cashes out a remittance covenant, his wallet would offer:
 
 - **Keep BCH** — accept the volatility (long-term bet).
-- **Convert to H€** (Euro-pegged) — stable value, auto-renewing; falls back to BCH if the pool is at capacity.
-- **Convert to HAu** (gold-pegged) — hedges BCH *and* VES; the most robust anchor.
+- **Convert to HAu** (gold-linked) — the conditional Phase 0+ pilot; hedges BCH *and* VES; falls back to BCH if the pool is at capacity.
 
-**Phase 0 launches BCH-only;** stability tokens are added when merchants demonstrate the need. Without a stabiliser, one bad drop makes merchants quit — that's the retention risk the layer solves.
+**H€ (Euro-pegged) is Phase 1+.** **Phase 0 is BCH-only;** the HAu pilot starts only when a merchant publishes organically and the legal/technical/oracle/pool gates pass. Without a stabiliser, one bad drop makes merchants quit — that's the retention risk the layer addresses.
 
 ---
 
@@ -124,7 +123,7 @@ The board serves **two** demands: remittance **senders** *and* **sellers repleni
 
 - **Not enough VES cash?** Partial trade, defer, or bank transfer — keep a **VES float** (the flow is predictable).
 - **Not enough BCH?** **Replenish**, or **decline gracefully** and let the sender choose another seller.
-- **BCH crashes overnight?** Diversify into H€/HAu for near-term needs; remember the alternative (VES) inflates *faster*.
+- **BCH crashes overnight?** Diversify into HAu (Phase 0+ pilot; H€ Phase 1+) for near-term needs; remember the alternative (VES) inflates *faster*.
 - **Is the incoming BCH clean?** You buy BCH and provide goods/services (merchant exemption); small amounts are below AML thresholds. Track record + judgment are your filters, and legitimate remittance corridors drive Phase 0.
 
 ---
@@ -133,7 +132,7 @@ The board serves **two** demands: remittance **senders** *and* **sellers repleni
 
 **Why passive matters:** setup once (listing + float); then accept/reject each cash-out in ~30 seconds. Time invested after setup: minutes a day.
 
-**Why merchants stay:** the first BCH drop scares an unstabilised merchant into quitting; with **stability** (H€/HAu) and **modest, safe floats**, they turn from transient participants into **long-term merchants** — and the network effect compounds: recipients become customers, customers start paying in BCH, and the merchant becomes a **true BCH merchant**.
+**Why merchants stay:** the first BCH drop scares an unstabilised merchant into quitting; with **stability** (HAu Phase 0+ pilot; H€ Phase 1+) and **modest, safe floats**, they turn from transient participants into **long-term merchants** — and the network effect compounds: recipients become customers, customers start paying in BCH, and the merchant becomes a **true BCH merchant**.
 
 **The endgame:** merchant adoption → direct BCH payments → Asgaya becomes unnecessary. That is success.
 

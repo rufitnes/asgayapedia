@@ -5,6 +5,8 @@
 **Last Updated:** 2026-06-18  
 **Contributors Welcome:** Yes
 
+> **Phase note (2026-12-26):** Phase 0 is BCH-only. The stability layer is design-only: **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs from remittance covenants; **H€** and other H-tokens are **Phase 1+**. This brief's H€/HAu and "Phase 0" references are research hypotheses, not current scope.
+
 ---
 
 ## What We Don't Know
@@ -189,22 +191,16 @@ If senders receive H€ when covenant aborts:
 
 ## Impact on Architecture
 
-**If H€ heavily preferred (>70%):**
-- Launch Phase 0 with H€ only, add HAu later
-- Simpler UX (no asset choice confusion)
-- Single oracle feed (EUR/BCH)
+**If HAu is preferred (>70%):**
+- Launch the Phase 0+ pilot with HAu only; H€ stays Phase 1+
+- Single oracle feed (BCH/XAU)
 
-**If HAu significant minority (>30%):**
-- Must support both from Phase 0
-- Dual oracle infrastructure
-- Need clear UX to explain difference
-
-**If BCH preferred (>50%):**
-- H€/HAu optional feature, not core
+**If merchants prefer BCH (>50%):**
+- HAu optional, not core
 - Focus resources on core remittance UX
-- Revisit stability layer in Phase 1
+- Keep the stability layer deferred
 
-**This unknown determines scope of Phase 0 development.**
+**Phase 0 is BCH-only** (the pilot is conditional on the Phase 0+ gates), so this unknown informs the pilot scope, not Phase 0 development.**
 ---
 
 ## Navigation

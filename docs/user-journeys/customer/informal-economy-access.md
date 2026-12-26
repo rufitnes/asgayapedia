@@ -150,7 +150,7 @@ Total cost: 1% (€1.80)
 - Merchant sells digital goods (BCH) for cash - standard commerce
 - Worker creates covenant on their own device (self-custody, no intermediation)
 - Merchant never holds funds for transmission
-- Merchant may optionally provide volatility buffer as a service (stability tokens H€/HAu)
+- Merchant may optionally provide a volatility buffer as a service (stability tokens — HAu conditional Phase 0+ pilot; H€ Phase 1+)
 - Peer-to-peer transaction - merchant is not in the transmission path
 
 **Critical compliance requirement:** Covenant MUST be created in sender's device. If merchant creates covenant on behalf of worker, that triggers money transmission regulations and creates refund risk (worker can reclaim funds anytime).
@@ -168,14 +168,14 @@ Total cost: 1% (€1.80)
 **Safety:** 
 - Eliminates need for cash couriers or risky informal networks
 - Workers can convert cash to BCH and hold value
-- Can save in home currency (stability tokens) if desired
+- Can save in a stable token (HAu conditional Phase 0+ pilot; H€ Phase 1+) if desired
 - Full control - refund anytime if needed
 
 **Empowerment:** Workers control their money, verify transactions on blockchain, choose when/how to send
 
 **Community benefit:** Local merchants serve local needs (vs. extractive Western Union storefronts)
 
-**Currency sovereignty:** Workers choose to hold BCH, local fiat, or stability tokens (H€/HAu) based on their needs
+**Currency sovereignty:** Workers choose to hold BCH, local fiat, or stability tokens (HAu conditional Phase 0+ pilot; H€ Phase 1+) based on their needs
 
 ---
 

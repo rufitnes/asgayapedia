@@ -4,7 +4,7 @@
 **Feature:** Automatic refund protection without manual intervention  
 **Philosophy:** It's the user's money. Protection should be automatic, not manual.
 
-> **⚠️ Update (2026-10-03) — what actually ships.** This page describes the **proposed** sender-side auto-refund UX, which is **DEFERRED** to a later phase — Phase 0 keeps a **manual** `refund()` action and no automatic sender refund. What *is* **LIVE and automatic** at expiry is the **funder's `sellerRecoverBuffer`** (the seller recovers its buffer). And there is **no H€ minting on timeout** — minting is **planned (Phase 1+)** and only on `merchantCashout` and on `abort` (≥6.5 % drop, or when the covenant cannot cover the face). Read the mechanism below as **design intent**, not shipped behaviour.
+> **⚠️ Update (2026-10-03) — what actually ships.** This page describes the **proposed** sender-side auto-refund UX, which is **DEFERRED** to a later phase — Phase 0 keeps a **manual** `refund()` action and no automatic sender refund. What *is* **LIVE and automatic** at expiry is the **funder's `sellerRecoverBuffer`** (the seller recovers its buffer). And there is **no H€ minting on timeout** — nothing mints today: the conditional **Phase 0+ HAu pilot** would mint **HAu only** at `merchantCashout`; **abort protection is deferred** and **H€ is Phase 1+**. Read the mechanism below as **design intent**, not shipped behaviour.
 
 ---
 
@@ -110,9 +110,11 @@ When price drops 3% (early warning), María sees:
 
 ---
 
-### Abort + H€ Mint (Price Drop Consuming the Buffer)
+### Abort + H-token Mint (design — deferred; not built)
 
 If the price falls **far enough that the collateral can no longer cover the face value**, the sender can **`abort`** — a sender-signed covenant path that returns the BCH and **triggers the H€ mint** (stability-layer protection). The covenant would reject the recipient's `claim` anyway (price < floor), so the remittance value is preserved as H€.
+
+*Design note (2026-12-26): the examples use H€. In the current phasing, **Phase 0 is BCH-only**; the conditional **Phase 0+ HAu pilot** mints **HAu only** at merchant cash-out; **abort protection is deferred**; **H€ is Phase 1+**.*
 
 ```
 ┌─────────────────────────────────────┐
@@ -203,7 +205,7 @@ Refund anyway? This may be unfair to recipient.
 ## Settings: Auto-Refund Protection (Advanced Users)
 
 **Default behavior (90% of users):**
-- ✅ H€ minting on `abort` (≥6.5% drop) — *planned, Phase 1+*
+- ⏸ H€ minting on `abort` (≥6.5% drop) — *deferred design; not in the Phase 0+ HAu pilot (H€ is Phase 1+)*
 - ✅ Instant protection from volatility
 - ✅ Zero friction (never see this menu)
 
@@ -271,7 +273,7 @@ Result: €100 value preserved
 - Notification: "⚠️ No H€ liquidity - received BCH instead"
 - Can manually swap later (when H€ seller appears)
 
-**Phase 0 note:** Asgaya bootstraps both bull pool and H€ bulletin board liquidity. Edge cases unlikely but possible during high volatility.
+**Phase note (design, not built):** Asgaya would bootstrap both the pool and H€ bulletin-board liquidity. Phase 0 is BCH-only; the conditional Phase 0+ HAu pilot mints only at merchant cash-outs; H€ is Phase 1+.
 
 ---
 
@@ -435,7 +437,7 @@ The difference: **Volatility doesn't wait for user input.** In 30 seconds, price
 | User decides when to refund | **App decides (pre-agreed conditions)** |
 | User decides if/when to stabilize | **Auto-protect by default (configurable)** |
 | Funds stuck if user forgets to refund | **Manual `refund()`; the funder auto-recovers its buffer** |
-| Volatility exposure on refunds | **H€ mint on `abort` (≥6.5% drop)** |
+| Volatility exposure on refunds | **H€ mint on `abort` (≥6.5% drop) — deferred design; H€ Phase 1+** |
 | Complex UI with many options | **Simple - just status display** |
 | Decision fatigue ("Should I refund?") | **Zero decisions - just notifications** |
 | Emergency escape requires manual refund | **Same (advanced users can broadcast)** |

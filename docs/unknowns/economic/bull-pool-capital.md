@@ -5,11 +5,13 @@
 **Last Updated:** 2026-06-18  
 **Contributors Welcome:** Yes
 
+> **Phase note (2026-12-26):** Phase 0 is BCH-only. The stability layer is design-only: **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs from remittance covenants; **H€** and other H-tokens are **Phase 1+**. This brief's H€/HAu and "Phase 0" references are research hypotheses, not current scope.
+
 ---
 
 ## What We Don't Know
 
-**Is €3,000 founder capital sufficient to bootstrap H€/HAu tokens for Phase 0?**
+**Is €3,000 founder capital sufficient to bootstrap HAu tokens for the Phase 0+ pilot?**
 
 Specifically:
 - How many merchants can €3K support simultaneously?

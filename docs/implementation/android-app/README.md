@@ -105,7 +105,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 |---------|--------|-------|
 | **Seed phrase backup** | Cheap UX win | BIP39 HD wallets, 12-word recovery |
 | **Seller device health** | Already built! | RS072/RS075 DeviceHealthMonitor.kt exists; needs integration + bulletin board ranking |
-| **Stability layer (H€/HAu)** | Retention incentive | *Planned (Phase 1+)* — design settled; build + legal review pending (`stability-layer.md`) |
+| **Stability layer** | Retention incentive | **HAu** conditional Phase 0+ pilot; **H€** Phase 1+ — design only, not built; legal review pending (`stability-layer.md`) |
 | **Kraken API** | Volume dependent | Manual/mining covers Phase 0; automate when needed |
 
 ### Phase 1+ (Post-MVP)
@@ -154,7 +154,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 
 9. **[bulletin-board.md](bulletin-board.md)** — listing discovery & seller/merchant matching *(on-chain query mechanism under review — see the doc's limitation note)*
 10. **[nostr.md](nostr.md)** — ✅ **Implemented (Phase 0):** relay management, NIP-17 gift-wrapped DMs, payment coordination
-11. **[stability-layer.md](stability-layer.md)** — H€/HAu token detection, AnyHedge integration, merchant retention hook
+11. **[stability-layer.md](stability-layer.md)** — HAu (Phase 0+ pilot) / H€ (Phase 1+) token detection, AnyHedge integration, merchant retention hook
 12. **[offline-first.md](offline-first.md)** — Offline queue, cache strategies, sync patterns
 
 **Legend:**

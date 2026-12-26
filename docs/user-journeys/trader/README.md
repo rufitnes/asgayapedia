@@ -330,7 +330,7 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 - Scale capital as demand grows (€500 → €1,500 → €5,000)
 - Expand to multiple corridors (if profitable)
 - Help onboard other passive sellers (earn referral bonus)
-- Provide liquidity for stability tokens (H€/HAu bull pool, advanced)
+- Provide liquidity for stability tokens (HAu conditional Phase 0+ pilot; H€ Phase 1+; bull pool, advanced)
 
 **Related journeys:**
 - [Sender Journey](../remittance/sender/README.md) - Isabel's customers (María buying BCH)

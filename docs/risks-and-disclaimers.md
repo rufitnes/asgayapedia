@@ -82,15 +82,15 @@ By participating in Asgaya (as a user, merchant, or BCH seller), **you are solel
 
 - **Total loss is possible:** Technical failures, smart contract bugs, counterparty default, lost keys, or user error can result in complete and permanent loss of all funds. This is not theoretical—it will happen to some users.
 
-- **Bitcoin Cash volatility:** BCH price can fluctuate 10-20% or more in a single day. The EUR amount a recipient receives in local currency may be significantly different from what the sender intended, even with volatility buffers and stability layer protection (H€/HAu tokens).
+- **Bitcoin Cash volatility:** BCH price can fluctuate 10-20% or more in a single day. The EUR amount a recipient receives in local currency may be significantly different from what the sender intended, even with the 7 % volatility buffer. The stability layer is not built: HAu (gold-linked) is a conditional Phase 0+ pilot and H€ is Phase 1+.
 
 - **No insurance:** Funds are not insured by any government deposit insurance scheme, private insurance company, or protocol guarantee fund. When funds are lost, they are gone forever.
 
 - **No refunds or chargebacks:** Blockchain transactions are irreversible. There is no customer service to call, no dispute resolution process, no way to reverse a mistaken transaction.
 
-- **Counterparty default:** Merchants may take cash and refuse to co-sign. BCH sellers may disappear after receiving fiat. Recipients may lose access to funds if covenants abort due to price drops exceeding 7%. Smart contracts enforce rules, but cannot force humans to behave honestly.
+- **Counterparty default:** Merchants may take cash and refuse to co-sign. BCH sellers may disappear after receiving fiat. Recipients may lose access to funds if covenants abort (a ≥ 6.5 % price drop allows the sender to `abort()`). Smart contracts enforce rules, but cannot force humans to behave honestly.
 
-- **Smart contract risk:** Covenants are experimental technology. Bugs in CashScript code, unexpected edge cases in contract renewals, or failures in the H€/HAu stability layer could lock funds permanently or distribute them incorrectly.
+- **Smart contract risk:** Covenants are experimental technology. Bugs in CashScript code, unexpected edge cases in contract renewals, or failures in a future stability layer (HAu is a conditional Phase 0+ pilot; H€ is Phase 1+) could lock funds permanently or distribute them incorrectly.
 
 - **No one to sue:** As a permissionless protocol with no corporate entity, there is no one to hold liable for losses. Contributors have explicitly disclaimed all liability. Courts may have no jurisdiction even if you tried.
 
@@ -102,8 +102,8 @@ By participating in Asgaya (as a user, merchant, or BCH seller), **you are solel
 - **Software bugs:** The protocol is experimental and may contain errors
 - **Covenant vulnerabilities:** Smart contract code may have bugs despite review and testing
 - **CashScript limitations:** Covenant language is powerful but relatively new technology
-- **Contract renewal failures:** 30-day auto-renewing contracts may behave unexpectedly
-- **Stability layer risks:** H€/HAu token minting via AnyHedge contracts is experimental
+- **Contract renewal failures:** future 30-day auto-renewing stability contracts (not built) may behave unexpectedly
+- **Stability layer risks:** the stability layer is not built; HAu (conditional Phase 0+ pilot) and H€ (Phase 1+) minting via AnyHedge contracts is experimental
 - **Network failures:** Bitcoin Cash network or fiat payment systems may experience downtime
 - **User error:** Mistakes in addresses, amounts, or confirmations may be irreversible
 - **Notification system failures:** Payment notification parsing may fail to sync properly
@@ -112,7 +112,7 @@ By participating in Asgaya (as a user, merchant, or BCH seller), **you are solel
 ### Counterparty Risk
 - **Merchant default:** Merchants may fail to provide cash after co-signing covenant
 - **BCH seller default:** Sellers may fail to honor payment-first covenants after receiving fiat
-- **Covenant abort:** 7% price drop triggers automatic abort; BCH returns to seller as H€/HAu or raw BCH
+- **Covenant abort:** if BCH drops ≥ 6.5 % (or the covenant cannot cover the face), the sender can `abort()` and recover the remaining BCH — at its current value, not the original fiat amount. No H-tokens are minted in Phase 0 (abort protection is deferred)
 - **Covenant bugs:** Smart contract code may contain errors despite audit efforts
 - **Reputation systems:** Trust mechanisms are experimental and may fail
 

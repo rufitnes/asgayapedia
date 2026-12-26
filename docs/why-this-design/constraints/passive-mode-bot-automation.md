@@ -97,7 +97,7 @@ Asgaya's Nostr layer provides real-time presence. Active users see "5 passive se
 
 ### Example: Carlos the Merchant (Venezuela)
 
-**Passive (most of the month):** Carlos posts as a BCH Buyer ("cash at store, 0.5% spread"). Recipients visit, claim remittances. Carlos accumulates BCH passively, converts to H€ tokens to avoid volatility. No effort, just foot traffic.
+**Passive (most of the month):** Carlos posts as a BCH Buyer ("cash at store, 0.5% spread"). Recipients visit, claim remittances. Carlos accumulates BCH passively and could convert to HAu (conditional Phase 0+ pilot; H€ Phase 1+) to avoid volatility. No effort, just foot traffic.
 
 **Active (end of month, rent due):** Carlos opens the app, queries the bulletin board for the best VES buyer, and taps "Sell." His bot handles covenant creation and monitors his bank for the incoming payment. Rent paid. Couple of taps.
 

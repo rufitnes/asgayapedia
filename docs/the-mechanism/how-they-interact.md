@@ -59,23 +59,22 @@ Elena then buys groceries worth 300,000 VES from Carlos’s store.
 - ~60,000 VES product margin (20 % on 300k)
 - 0.2564 BCH position (hedge against VES depreciation)
 
-### Step 7 — Stabilize (Optional)
+### Step 7 — Stabilize (Optional — Phase 0+ pilot, design only)
 
-Carlos's wallet now asks: **"Stabilize this BCH?"**
+**Phase 0 is BCH-only.** In the conditional Phase 0+ pilot, when Carlos cashes out a remittance covenant his wallet would offer:
 
 - **Keep BCH:** Accept volatility, potential upside
-- **H€ (Heuro):** Lock in €99.50 value (familiar unit, easy to convert to VES)
-- **HAu (Gold):** Lock in ~0.05 oz gold value (hedge ALL fiat inflation)
+- **HAu (Gold-linked):** Lock in gold value (hedges BCH and VES)
 
-Carlos chooses **H€** (he knows EUR/VES rates, easier mental math). The app:
-1. Checks H€ pool availability (founder's long capital for phase 0)
-2. Creates 30‑day AnyHedge contract (Carlos shorts BCH/EUR, pool goes long)
-3. Mints 99.50 H€ tokens to Carlos's wallet
-4. Auto‑renews monthly unless Carlos burns tokens for BCH
+**H€ (Euro-pegged) is Phase 1+** (the examples below use H€ only to explain the mechanism). The app would:
+1. Check the pool's capacity (a small, controlled pool; gates pending)
+2. Create a 30‑day AnyHedge contract (Carlos shorts BCH vs gold, pool goes long)
+3. Mint HAu tokens to Carlos's wallet
+4. Auto‑renew monthly unless Carlos burns tokens for BCH
 
-**If pool exhausted:** Carlos keeps BCH (graceful degradation). Existing H€ holders unaffected.
+**If pool exhausted:** Carlos keeps BCH (graceful degradation).
 
-**Carlos now holds stable EUR value.** When he needs VES for rent next week, he sells H€ to another merchant or customer at current EUR/VES rate. Zero BCH volatility exposure.
+**Carlos now holds gold-linked value.** When he needs VES for rent next week, he sells HAu (H€ later, Phase 1+) to another merchant or customer.
 
 ---
 
@@ -113,7 +112,7 @@ Carlos chooses **H€** (he knows EUR/VES rates, easier mental math). The app:
 ## What Could Go Wrong (And Didn’t)
 
 - **Seller offline or unhealthy:** Nostr request times out after 2 min OR device health check shows critical issues (bank app disabled, battery dead). María sees warning, picks another seller. **No money at risk** (caught before payment).
-- **BCH drops >7 %:** Covenant aborts to protect Isabel. Instead of sending BCH to María (exposing her to 7% loss she didn't sign up for), the covenant mints H€ tokens (if pool has capacity) and sends €100 H€ to María. She can still send to Elena using H€. If pool exhausted, María receives BCH (fallback). Isabel keeps the fiat and fee.
+- **BCH drops ≥ 6.5 %:** the sender can `abort()` and recover the remaining BCH — at its current value, not the original fiat amount. No H-tokens are minted in Phase 0 (abort protection is deferred); Isabel keeps the fiat and fee.
 - **Elena never claims:** the covenant expires; the **funder recovers its buffer** and María can **refund the BCH (manual)**.
 
 ---

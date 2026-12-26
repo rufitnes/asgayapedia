@@ -57,7 +57,7 @@ A Bitcoin Cash wallet and a peer-to-peer network, with no company, no custodian 
 - **No KYC** — permissionless participation; the identity is a key, not an account.
 - **Under 1% total fees, as a target** — the seller's and the merchant's spreads, not a company margin.
 - **Self-custody** — the merchant keeps the key, the identity and the reputation.
-- **Volatility protection** *(planned, Phase 1+)* — H€ and HAu stability tokens.
+- **Volatility protection** *(not built)* — **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs; **H€** and other H-tokens are **Phase 1+**.
 
 ## Mercar Asgaya — the discovery layer
 

@@ -57,7 +57,7 @@ Cheap wins to add *while* the beta runs, as they become convenient — not gatin
 What Phase 0 shows us it needs next:
 
 - **A merchant/seller-focused client** — auto-fund and auto-claim → closes the refund window and makes the passive side truly passive.
-- **Stability layer (H€/HAu) activation** — offered once merchants demonstrate the need (the beta launches **BCH-only**).
+- **Stability layer** — **HAu** (gold-linked) is a conditional **Phase 0+** pilot (once a merchant publishes organically and the gates pass); **H€** is **Phase 1+**. The beta launches **BCH-only**.
 - **Reputation + seller ranking** (derived from settlement history) — trust for sellers the user doesn't know.
 - **Passive-mode bot automation** — 24/7 liquidity without manual action.
 - **0-conf acceptance hardening**, multi-covenant batching, moving the remaining covenant work out of the WebView, and our **own Nostr relay** if the public ones prove unreliable.
@@ -76,7 +76,7 @@ What Phase 0 shows us it needs next:
 
 ## The plan's logic
 
-The milestones are **gated, not parallel**: **Cash Accounts** (the payment reference) unblock the **banking rails**; the rails unblock **Bizum auto-funding**; auto-funding plus the **merchant claim** unblock the **merchant client**. Quiet dependencies matter elsewhere too — the **stability tokens** wait for a demonstrated merchant need, and everything larger waits on **adoption**. That is why the phases are ordered this way.
+The milestones are **gated, not parallel**: **Cash Accounts** (the payment reference) unblock the **banking rails**; the rails unblock **Bizum auto-funding**; auto-funding plus the **merchant claim** unblock the **merchant client**. Quiet dependencies matter elsewhere too — the **stability layer** waits for the Phase 0+ gates and demand, and everything larger waits on **adoption**. That is why the phases are ordered this way.
 
 ---
 
