@@ -747,7 +747,7 @@ function abort(sig senderSig, datasig oracleSig, bytes oracleMessage) {
 - Seller can recover buffer (if sender offline after expiry)
 
 **On-chain detection:**
-- **1 output** → abort path taken (H€ minting trigger for Phase 0 compliance)
+- **1 output** → abort path taken (future H-token compatibility; not minted in the Phase 0+ HAu pilot)
 - **2 outputs** → normal path taken (claim/refund/merchantCashout/sellerRecoverBuffer)
 
 ### Critical Technical Detail: Oracle Signature Library
@@ -791,7 +791,7 @@ const signature = signatureObj.toDER();
 
 **Artifact:** `price-oracle-v2.6.json` (compiled August 15, 2026)
 
-**v2.6 (artifact `v2.6.1`) is the new production covenant.** It supersedes v2.5 by fixing the fund locking scenario while preserving all v2.5 functionality. The abort path enables Phase 0 H€ minting compliance (utility token, not money substitute).
+**v2.6 (artifact `v2.6.1`) is the new production covenant.** It supersedes v2.5 by fixing the fund locking scenario while preserving all v2.5 functionality. The abort path preserves a future H-token minting hook (HAu Phase 0+ pilot covers merchant cash-outs; H€ is Phase 1+; abort protection is deferred).
 
 ### v2.6.1 (Revision): Funder Semantics Rename
 
@@ -824,23 +824,20 @@ const signature = signatureObj.toDER();
 
 **Future work:** The overlap between abort() and the other paths can be tightened with math refinement (dynamic buffer makes this easier — see [variable-buffer-rate](../../unknowns/variable-buffer-rate.md)). Phase 0: current overlap is good enough.
 
-### H€ Minting Policy (Phase 0 Compliance)
+### H€/HAu Minting Policy (Design; HAu Phase 0+ Pilot, H€ Phase 1+)
 
-**Regulatory constraint:** H€ (Hedge Euro) must remain utility token, not money substitute.
+**Regulatory constraint:** H-tokens must remain utility tokens, not money substitutes.
 
-**Design implication:** Limit H€ minting to specific, justifiable use cases:
+**Phase 0+ HAu pilot:** mint only at `merchantCashout()` from a remittance covenant; `abort()` protection is deferred. **H€ is Phase 1+.**
 
-1. **merchantCashout()** - Legitimate hedge conversion (merchant has EUR fiat, converts to H€)
-2. **abort()** - Emergency price protection (sender loses BCH exposure, needs EUR hedge)
+**On-chain detection for future minting:**
+- abort() creates **1 output** → future abort-protection hook (not used in the Phase 0+ HAu pilot)
+- merchantCashout() creates **2 outputs** → future/HAu minting path for merchant; requires merchant signature
+- claim/refund create **2 outputs** → no minting (different signatures distinguish)
 
-**On-chain detection for minting:**
-- abort() creates **1 output** → triggers H€ minting for sender
-- merchantCashout() creates **2 outputs** → triggers H€ minting for merchant
-- claim/refund create **2 outputs** → no H€ minting (different signatures distinguish)
+**Compliance proof:** Minting is restricted to remittance cash-outs; if merchants prefer fiat or goods and demand does not exist, HAu stays unused (utility, not money).
 
-**Compliance proof:** If BCH price stabilizes, H€ becomes obsolete - proves it's just volatility protection, not money.
-
-**Reference:** [Stability Layer](../../the-mechanism/stability-layer/README.md) - H€ architecture and compliance
+**Reference:** [Stability Layer](../../the-mechanism/stability-layer/README.md) - HAu/H€ architecture and compliance
 
 ### Test Matrix Summary
 

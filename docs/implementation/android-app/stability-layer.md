@@ -4,22 +4,20 @@
 
 **Complexity:** Medium - CashTokens integration + AnyHedge oracle interaction
 
-> **Phase 0+ - Launch First, Add Based on Observed Need**
-> 
+> **Phase 0+ — HAu pilot only; H€ and other H-tokens Phase 1+**
+>
 > **Phasing strategy:**
-> 1. **Phase 0 launch** - BCH only, no stability layer
-> 2. **Observe merchant behavior** - Do they cash out immediately? Hold BCH? Ask for stability?
-> 3. **Phase 0+ implementation** - Add H€/HAu if merchants demonstrate need
-> 
+> 1. **Phase 0 launch** — BCH only, no stability layer.
+> 2. **Observe merchant behavior** — merchants sell BCH immediately and are sceptical of crypto.
+> 3. **Phase 0+ (conditional)** — pilot **HAu** (gold-linked) at merchant cash-outs from remittance covenants, only after legal/technical/oracle/pool gates pass.
+> 4. **Phase 1+** — H€ and other H-tokens after the HAu pilot and demand validation.
+>
 > **Why this approach:**
-> - **Learn from reality** - Watch actual merchant behavior, not assumptions
-> - **Avoid premature optimization** - Don't build features that may not be needed
-> - **Resource allocation** - Focus Phase 0 on core flows (remittances working)
-> - **Data-driven decision** - Real usage patterns inform feature priority
-> 
-> **Hypothesis to test:** "Venezuelan merchants want stable value vs BCH volatility speculation"
-> 
-> **Status:** Design complete, implementation deferred until merchant behavior observed.
+> - **Focus** — Phase 0 proves the BCH remittance loop first.
+> - **Narrow pilot** — HAu answers the non-fiat alternative without opening the fiat-stablecoin surface.
+> - **Gates first** — legal review, AnyHedge/CashTokens compatibility, BCH/XAU oracle, small controlled pool and verifiable mint restriction.
+>
+> **Status:** Design only, not built. HAu is Phase 0+ conditional; H€ is Phase 1+.
 
 ---
 
@@ -30,24 +28,24 @@ The Stability Layer enables users to hold EUR/Gold-pegged tokens instead of vola
 - **HAu (Hedged Gold):** 1 HAu = 1 gram gold (always)
 - **Mechanism:** AnyHedge contracts (on-chain, non-custodial)
 
-**Phase 0+:** Optional enhancement after launch (add if merchant behavior demonstrates need)
+**Phase 0+:** Conditional HAu pilot after Phase 0 proves the BCH remittance loop. **H€ is Phase 1+.**
 
 **Hypothesis:** Venezuelan merchants want stable value, not BCH volatility speculation.
 
 ---
 
-## Phase 0 H€ Minting Policy (Compliance)
+## Phase 0+ HAu Minting Policy (Pilot, Compliance)
 
-**Regulatory constraint:** H€ must remain a **utility token**, not a money substitute.
+**Regulatory constraint:** HAu must remain a **utility token**, not a money substitute. The examples below use H€ as the generic H-token; the Phase 0+ pilot is HAu, H€ is Phase 1+.
 
-**Design implication:** Limit H€ minting to specific, justifiable use cases where hedging is legitimate:
+**Design implication:** Limit HAu minting to specific, justifiable use cases where hedging is legitimate:
 
-### Minting Triggers (Phase 0)
+### Minting Triggers (Phase 0+ HAu pilot; H€ Phase 1+)
 
 | Covenant Path | Minting? | Justification |
 |---------------|----------|---------------|
-| **merchantCashout()** | ✅ Yes | Merchant has EUR fiat, needs BCH hedge |
-| **abort()** | ✅ Yes | Sender loses BCH exposure, needs EUR hedge |
+| **merchantCashout()** | ✅ Yes (HAu pilot) | Merchant cashes out a remittance covenant and wants gold-linked value |
+| **abort()** | ⏸ Deferred | Sender loses BCH exposure; abort protection is not in the initial HAu pilot |
 | **claim()** | ❌ No | Recipient gets BCH (no hedge needed) |
 | **refund()** | ❌ No | Sender gets BCH back (no hedge needed) |
 | **sellerRecoverBuffer()** | ❌ No | Seller gets BCH back (no hedge needed) |
@@ -57,15 +55,14 @@ The Stability Layer enables users to hold EUR/Gold-pegged tokens instead of vola
 **How to distinguish minting-eligible paths:**
 
 ```javascript
-function shouldMintH€(transaction) {
+function shouldMintHAu(transaction) {
     const outputCount = transaction.outputs.length;
     
     if (outputCount === 1) {
-        // abort() path - single output to sender
+        // abort() path - single output to sender; not minting in the Phase 0+ HAu pilot
         return {
-            mint: true,
-            recipient: transaction.outputs[0].address,
-            reason: 'abort - emergency price protection'
+            mint: false,
+            reason: 'abort - deferred in Phase 0+ HAu pilot'
         };
     }
     
@@ -76,7 +73,7 @@ function shouldMintH€(transaction) {
             return {
                 mint: true,
                 recipient: getMerchantAddress(transaction),
-                reason: 'merchantCashout - fiat hedge conversion'
+                reason: 'merchantCashout - HAu gold hedge'
             };
         }
         // claim/refund/sellerRecoverBuffer - no minting
@@ -87,7 +84,7 @@ function shouldMintH€(transaction) {
 
 **Critical insight:** Output count (1 vs 2) + signature analysis provides on-chain proof for minting eligibility.
 
-**Compliance proof:** If BCH price stabilizes, H€ minting stops (proves utility nature, not money substitute).
+**Compliance proof:** Minting is restricted to remittance cash-outs; if merchants prefer fiat or goods and demand does not exist, HAu stays unused (utility, not money substitute).
 
 **Reference:** [Covenant v2.6 - abort() design](../covenants/version-history.md#v26-emergency-abort--overlap-zone-fund-locking-fix)
 
@@ -198,11 +195,11 @@ Wallet Balance:
 
 ### Minting Process
 
-**Phase 0: Asgaya Bull Pool (Simplified)**
+**Phase 0+ (HAu pilot): Asgaya Bull Pool (Simplified)**
 
 **What:** Single liquidity pool provides speculator side of AnyHedge contracts
 
-**Capacity:** €3,000 (unified stability pool)
+**Capacity:** small, controlled pool (reference: €3,000) — not scaled until demand is measured
 
 **Pseudocode:**
 ```
@@ -240,7 +237,7 @@ if multiple_users_want_to_mint and pool_capacity_insufficient:
 - Pool now has €0 capacity
 - When pool refilled, second user's request processed
 
-**Phase 0 allocation (reference implementation):**
+**Phase 0+ allocation (reference implementation):**
 - **€3,000 unified stability pool** (single pool)
 - *(An earlier draft split this into seller/buyer/reserve/bull sub-allocations — that split is superseded.)*
 
@@ -271,7 +268,7 @@ function findAnyHedgeSpeculator(amount_eur, duration_hours):
 - Bull pool: Simple UX, requires capital, limited by pool size
 - Marketplace: Complex UX, no capital needed, unlimited capacity
 
-**Phase 0 choice:** Bull pool (simplicity over scale)
+**Phase 0+ choice (HAu pilot):** Bull pool (simplicity over scale)
 
 **Step 2: Create AnyHedge contract**
 ```
@@ -357,10 +354,10 @@ function mintH€FromContract(contract_id, amount_eur):
 - Elena gets EUR instantly, María gets H€ instantly
 - No burn needed, tokens circulate
 
-**Burn economics (Phase 0):**
+**Burn economics (Phase 0+ pilot):**
 
 **Auto-renewing contracts:**
-- Phase 0 uses 30-day contracts that auto-renew unless user exits
+- The Phase 0+ pilot would use 30-day contracts that auto-renew unless user exits
 - Contract renews automatically → Elena keeps stable H€ indefinitely
 - Exit anytime: free at expiry, small fee if early
 
@@ -588,7 +585,7 @@ function getOraclePrice(pair):
 }
 ```
 
-**Why General Protocols for Phase 0:**
+**Why General Protocols for Phase 0+:**
 - Established BCH oracle (used by AnyHedge)
 - Cryptographic signatures (tamper-proof)
 - Reliable uptime
@@ -764,12 +761,12 @@ catch SettlementError:
 
 ---
 
-## Phase 0 Scope
+## Phase 0+ Scope (HAu pilot — design only, not built)
 
 **Included:**
 - Detect H€/HAu balance
 - Display stable token value in UI
-- Basic minting via Asgaya bull pool
+- Basic HAu minting via Asgaya bull pool
 - Basic burning (with early exit fee)
 
 **Deferred to Phase 1+:**
@@ -804,11 +801,11 @@ catch SettlementError:
 
 ---
 
-**Status:** Phase 0+ - Design complete, implementation deferred (add based on observed merchant behavior)  
-**Updated:** 2026-08-04  
+**Status:** Phase 0+ conditional HAu pilot — design only, not built (gates: legal, AnyHedge/CashTokens, BCH/XAU oracle, small pool, mint restriction, demand)  
+**Updated:** 2026-12-26  
 **Complexity:** Medium (CashTokens + AnyHedge integration)  
-**Strategy:** Launch without this, watch merchant behavior, add if they demonstrate need for stability  
-**Hypothesis to test:** Do Venezuelan merchants want stable tokens vs immediate cashout?
+**Strategy:** Phase 0 is BCH-only; launch the HAu pilot in Phase 0+ only after the gates pass; H€ is Phase 1+  
+**Hypothesis to test:** Do Venezuelan merchants want a gold-linked token vs immediate cashout?
 ---
 
 ## Navigation

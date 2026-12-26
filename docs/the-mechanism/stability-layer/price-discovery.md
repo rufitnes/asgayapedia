@@ -1,7 +1,7 @@
 # Price Discovery: Oracle Strategy for H€/HAu Tokens
 
 **Status:** Research Needed  
-**Priority:** Medium (needed before Phase 0 launch)  
+**Priority:** Phase 0+ research for HAu; Phase 1+ for H€ (not needed before Phase 0 launch)  
 **Owner:** TBD
 
 ---
@@ -79,22 +79,20 @@ Document the oracle strategy for H€ and HAu token price discovery, including:
 
 ---
 
-## Phase 0 Minimal Viable Strategy
+## Phase 0+ / Phase 1+ Minimal Strategy
 
-**For launch, we need:**
+**Phase 0+ (HAu pilot) — research target:**
 
-**H€:**
-- Primary: BCH/EUR (CoinGecko API)
-- Fallback: BCH/USD (CoinGecko) + USD/EUR (ECB reference rate)
-- Update frequency: 1 minute (CoinGecko API limit)
+- **HAu:** BCH/USD (CoinGecko) + USD/XAU (LBMA/CME/COMEX) as the likely chain; EUR/XAU if reliable EUR-denominated gold data exists.
+- Update frequency: BCH/USD ~1 min; XAU feed must be intraday-compatible with the pilot contract duration.
+- **Note:** Twice-daily XAU updates are likely insufficient for short-duration contracts; intraday gold feeds (CME futures or equivalent) need validation.
 
-**HAu:**
-- Primary: BCH/USD (CoinGecko) + USD/XAU (LBMA AM/PM Fix)
-- Fallback: Same sources, different timing windows
-- Update frequency: BCH/USD (1 min), USD/XAU (twice daily)
-- **Note:** Twice-daily XAU updates may be insufficient for short-duration contracts (1-3 days)
+**Phase 1+ (H€ and other H-tokens):**
 
-**Research needed:** Can we find intraday gold price feeds (CME futures?) for better HAu granularity?
+- **H€:** BCH/EUR primary (CoinGecko, Kraken, or equivalent) with BCH/USD + USD/EUR fallback.
+- Update frequency: 1 minute minimum.
+
+**Research needed:** BCH/XAU reliability and fallback; AnyHedge oracle integration; failure handling for minting
 
 ---
 
@@ -120,7 +118,7 @@ Document the oracle strategy for H€ and HAu token price discovery, including:
 
 ---
 
-**This is a placeholder.** Research needed before Phase 0 launch to validate oracle strategy and fallback mechanisms.
+**This is a placeholder.** Research needed before the Phase 0+ HAu pilot and Phase 1+ H-tokens to validate oracle strategy and fallback mechanisms.
 ---
 
 ## Navigation

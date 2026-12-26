@@ -66,7 +66,7 @@
 - Payment-first covenants (Isabel receives fiat BEFORE funding covenant)
 - Two-transaction model (María → Elena remittance, Elena → Carlos commerce)
 - Bank traceability (Bizum includes full identity, legal recourse via courts)
-- H€/HAu restricted minting (utility tokens at covenant endpoints, not money substitutes)
+- H€/HAu restricted minting (utility tokens at covenant endpoints, not money substitutes; HAu Phase 0+ pilot, H€ Phase 1+)
 - ⚠️ **NO P2PKH proxy patterns** (custody + intermediation = licensing required)
 
 **Compliance is a constraint we wish didn't exist, but can't ignore.** May 9, 2026 was the day we discovered our elegant, simple escrow-based architecture was **illegal** under MiCA. The payment-first covenant design is harder to build, harder to explain, and requires more coordination—but it's the only path to permissionless operation within EU law. This requirement doesn't make the design better; it makes it **legally possible**.
@@ -78,8 +78,8 @@
 **Merchants need certainty, not ±20% swings**
 
 **What this means:**
-- Merchants can stabilize received BCH (H€/HAu tokens)
-- Senders protected from covenant abort tail risk (H€ minting option)
+- Merchants can stabilize received BCH (HAu Phase 0+ pilot; H€ Phase 1+)
+- Senders understand the Phase-0 abort risk (H-token abort protection deferred)
 - Recipients can cash out quickly (merchant network for liquidity)
 - BCH as fallback (system works even if stability layer exhausted)
 
@@ -89,10 +89,10 @@
 - Network effects (stable value increases circulation velocity)
 
 **Design choices driven by this:**
-- H€/HAu stability tokens (AnyHedge-backed, auto-renewing)
+- H€/HAu stability tokens (AnyHedge-backed, auto-renewing; HAu Phase 0+ pilot, H€ Phase 1+)
 - 7% volatility buffer in covenants (absorbs typical price swings)
-- Bull pool structure (Suso provides long positions Phase 0)
-- Merchant auto-stabilization (convert BCH → H€/HAu on receipt)
+- Bull pool structure (small controlled pool in Phase 0+ pilot; scale in Phase 1+)
+- Merchant stabilization option (convert BCH → HAu on cash-out in Phase 0+ pilot; H€ later)
 
 ---
 

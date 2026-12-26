@@ -13,7 +13,7 @@ Traditional escrow held client fiat → triggered custody regulation (MiCA/PSD2)
 3. **Covenant requires TWO signatures to claim:** recipient + merchant (in-person verification)
 4. **If unclaimed after 8 hours** → BCH goes to the sender wallet
 
-**Note on 8-hour window:** Phase 0 hypothesis based on RS062 data (99.45% success at 4-hour windows) + stability layer protecting senders on abort. Allows gathering complete claim-timing data without excessive covenant failures.
+**Note on 8-hour window:** Phase 0 hypothesis based on RS062 data (99.45% success at 4-hour windows). Phase 0 must clearly disclose the abort risk to senders: if BCH drops enough to trigger abort, BCH returns at the lower value. H-token abort protection is deferred (HAu covers merchant cash-outs in the Phase 0+ pilot; H€ is Phase 1+).
 
 ---
 
