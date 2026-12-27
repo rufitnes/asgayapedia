@@ -1580,7 +1580,7 @@ async function main() {
   refreshIdentities();
   fetchListings()
     .then((ads) => { exchangeAds = ads; populateFilters(); renderExchange(); renderFeatured(); applyLocationHash(); })
-    .catch((e) => { $('exchange-note').textContent = `Could not load ads (${e.message}). LAN relay: ${NOSTR_RELAY}`; });
+    .catch((e) => { $('exchange-note').textContent = `Could not load ads (${e.message}). Relay: ${NOSTR_RELAY}`; });
   window.addEventListener('hashchange', applyLocationHash);
 }
 

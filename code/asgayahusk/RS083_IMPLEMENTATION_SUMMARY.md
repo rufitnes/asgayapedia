@@ -194,7 +194,7 @@ Added pending transaction saves to all three covenant operations:
 ### 1. Rebuild the App
 
 ```bash
-cd /home/suso/Documents/asgaya/knowledge/research_code/AsgayaHusk
+cd code/asgayahusk
 ./gradlew clean
 ./gradlew assembleDebug
 ```
@@ -344,8 +344,8 @@ launch { confirmInBackground(txid) }  // Fire-and-forget
 
 ## 📚 References
 
-- **RS083:** `/home/suso/Documents/asgaya/knowledge/research/RS083_transaction_broadcast_ui_patterns.md`
-- **Selene wallet:** `/home/suso/Documents/selene-wallet/src/kernel/bch/TransactionManagerService.ts`
+- **RS083:** `docs/research/RS083_transaction_broadcast_ui_patterns.md`
+- **Selene wallet:** `src/kernel/bch/TransactionManagerService.ts` (external repository)
 - **Blog entry (superseded):** `2026-08-17_stuck-sending-ui-bug-resolved-with-timeouts.md`
 - **TightDS feedback:** Lines 260-300 of yesterday's blog entry
 

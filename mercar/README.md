@@ -105,9 +105,9 @@ npm run build    # static build in dist/
 npm test         # identity index unit tests
 ```
 
-The board reads NIP-99 ads from a Nostr relay. Set `VITE_NOSTR_RELAY` (the public
-build reads `.env.production`, which points at `wss://relay.asgaya.org`; the dev
-server falls back to the LAN relay).
+The board reads NIP-99 ads from a Nostr relay. Set `VITE_NOSTR_RELAY` to your relay (the public
+build reads `.env.production`, which points at `wss://relay.asgaya.org`; the fallback is the
+public relay too).
 The identity badge uses public Electrum WebSockets: chipnet
 `wss://chipnet.imaginary.cash:50004`, testnet3 `wss://testnet.imaginary.cash:50004`,
 mainnet `wss://bch.imaginary.cash:50004`.
