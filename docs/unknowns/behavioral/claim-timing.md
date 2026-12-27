@@ -41,7 +41,7 @@ We have no empirical data on:
 
 Sender volatility risk scales with claim time:
 - 2h median claim time → Low volatility exposure (BCH rarely moves >3% in 2h)
-- 18h median claim time → High volatility exposure (BCH often moves >7% in 18h)
+- 18h median claim time → High volatility exposure (BCH often moves ≥ 6.5 % in 18h)
 
 **If recipients naturally claim fast, volatility is less of a problem than we think.**  
 **If they claim slow, we need stronger incentives or shorter expiry windows.**

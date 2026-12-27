@@ -24,7 +24,7 @@ When a sender pays, the bot automatically funds the covenant, signs it, and broa
 
 ### 1. Nostr Message Handler
 
-Listens on 3–5 Nostr relays for messages addressed to the seller's public key. Decrypts with the seller's private key. Validates the covenant exists on‑chain and the amount is within the seller's limits. Uses the recipient's bank-reference label (`Name#NNNN`) as the payment reference. Replies with encrypted bank details in under one second.
+Listens on a Nostr relay (the current app: `wss://relay.asgaya.org`; the protocol allows any relay) for messages addressed to the seller's public key. Decrypts with the seller's private key. Validates the covenant exists on‑chain and the amount is within the seller's limits. Uses the recipient's bank-reference label (`Name#NNNN`) as the payment reference. Replies with encrypted bank details in under one second.
 
 ### 2. Bank Notification Listener
 

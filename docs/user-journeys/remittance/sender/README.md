@@ -17,6 +17,8 @@ A sender is someone who wants to send money to another Asgaya user. In Asgaya's 
 
 **Typical use case:** Cross-border remittances (Spain → Venezuela), but also works domestically
 
+> **Current app flow (December 2026, testnet3).** The sender-first flow shipped in AsgayaHusk: one **Send** card → pick a contact (payment alias, e.g. `Elena gold canyon`) → choose a seller and **accept the offer inline** (the seller confirms explicitly) → pay with the **bank-reference label** shown on a plain pay card. Contacts are identity cards (share / QR); a contact card in a message notification opens Add prefilled. The step-by-step below covers the fuller design; where it differs — e.g. **device-health checks are planned, not part of the shipped flow** — the current flow wins.
+
 ---
 
 ## Payment Method Availability
@@ -58,29 +60,25 @@ A sender is someone who wants to send money to another Asgaya user. In Asgaya's 
 - Shows list of available sellers with rates
 
 ### 4. Select Seller & Get Payment Instructions
-- María selects Isabel (0.5% fee, 98% reputation)
-- Via Nostr: Isabel sends encrypted payment instructions **with device health status**:
+- María selects Isabel (0.5% fee, 98% reputation); the seller **confirms the offer explicitly** (inline accept in the current app)
+- Via Nostr: Isabel sends encrypted payment instructions:
   - **Name:** Isabel Rodríguez (prevents false accusations, enables self-dealing detection)
   - **Phone:** 654321098
   - **Concepto:** the bank-reference label (Name + last 4 of the public key; Bizum strips the #, e.g. `Elenaa1b2`)
   - **Amount:** €100.50
-  - **Device health:** ✅ Bank app installed, enabled, battery 67% charging (seller ready)
-
-**Health check passed:** María sees "✅ Seller ready" - safe to proceed.
-
-If Isabel's device health shows issues (bank app disabled, battery dead), María sees warning and can pick a different seller before sending money. See [Device Health Checks](../../../the-mechanism/nostr-coordination/device-health.md) for details.
+  - *(Device health: planned — not part of the shipped flow yet.)*
 
 If Isabel's payment info matches blacklist hashes (name/phone/IBAN from previous fraud), María's wallet shows warning before payment.
 
 ### 5. Pay via Bizum
 - María opens banking app
 - Sends Bizum to Isabel's phone: 654321098
-- **Concepto field:** Elena142 (Isabel's bot will match this to Elena's covenant)
+- **Concepto field:** Elenaa1b2 (Isabel's bot will match this to Elena's covenant)
 - **Amount:** €100.50
 
 ### 6. Seller's App Detects Payment & Locks BCH
 - Isabel's app monitors bank notifications (built-in automation)
-- Detects payment with reference `Elena142`
+- Detects payment with reference `Elenaa1b2`
 - Matches the bank reference to the pending covenant
 - **Locks €107 of Isabel's own BCH** from her inventory into covenant (€100 face value + €7 volatility buffer)
 - *(The full request → funding → resolution flow — Isabel's pre-funding checks, the pay-by window, and how the covenant ends — is in [The Fund-Request Lifecycle](../../../the-mechanism/fund-request-lifecycle.md).)*
@@ -367,7 +365,7 @@ When BCH drops 3%, both Elena and María get notifications:
 ---
 
 **Status:** Phase 0 (Pre-Launch) - Spain → Venezuela corridor  
-**Updated:** 2026-06-16
+**Updated:** 2026-12-27
 
 ---
 

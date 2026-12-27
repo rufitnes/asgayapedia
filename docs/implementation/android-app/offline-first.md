@@ -6,6 +6,8 @@
 
 > **⚠️ Foundational Design Principle (Phase 1+ — not Phase 0)**
 > 
+> **Note (2026-12-27):** identity is the **payment alias** + same-key Nostr `npub` (no on-chain Cash Account registration); the "Cash Account" references below are historical design.
+> 
 > Offline-first architecture is **essential** for Venezuelan users and must inform ALL design decisions:
 > 
 > **Why it matters (Phase 1+):**

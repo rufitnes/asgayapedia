@@ -42,7 +42,7 @@ Specifically:
 
 ### Scenario 1: Covenant Abort (María Gets H€)
 ```
-Covenant aborts (BCH drops >7%)
+Covenant aborts (BCH drops ≥ 6.5 %)
 ↓
 Covenant needs to mint H€ and send to María
 ↓

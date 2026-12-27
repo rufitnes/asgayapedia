@@ -4,6 +4,8 @@
 **Role:** BCH Seller (Active → Can become Passive)  
 **Example:** Elena in Caracas (Venezuela) receiving €100 from María in Madrid (Spain)
 
+> **Current app (December 2026, testnet3).** Elena gets a notification and claims from a **contact** (payment alias) or **cashes out at a merchant**: the merchant accepts explicitly and the app shows a plain pay card. Contacts are identity cards (share / QR); identity is the payment alias + same-key `npub` (no on-chain registration).
+
 ---
 
 ## Overview
@@ -388,7 +390,7 @@ If María sends money every month, Elena can optimize:
 ---
 
 **Status:** Phase 0 (Pre-Launch) - Spain → Venezuela corridor  
-**Updated:** 2026-07-18 - Added currency denomination compliance section
+**Updated:** 2026-12-27
 
 ---
 

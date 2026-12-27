@@ -41,9 +41,11 @@ The board and the direct sale run on **mainnet**; the covenant remittance and th
 
 ---
 
-## Phase 0+ — opportunistic (during Phase 0)
+## Phase 0+ — opportunistic wins and the conditional HAu pilot
 
-Cheap wins to add *while* the beta runs, as they become convenient — not gating anything:
+**Conditional HAu pilot** (gold-linked; only at merchant cash-outs from remittance covenants): starts when a merchant publishes their ad **organically** *and* all gates pass — legal review, AnyHedge/CashTokens, BCH/XAU oracle, small controlled pool, verifiable mint restriction, merchant demand. **Design only, not built.**
+
+Cheap wins to add *while* Phase 0 runs — not gating anything:
 
 - **Seller device-health monitoring**
 - **Covenant state tracking** in the client
@@ -59,7 +61,7 @@ Cheap wins to add *while* the beta runs, as they become convenient — not gatin
 What Phase 0 shows us it needs next:
 
 - **A merchant/seller-focused client** — auto-fund and auto-claim → closes the refund window and makes the passive side truly passive.
-- **Stability layer** — **HAu** (gold-linked) is a conditional **Phase 0+** pilot (once a merchant publishes organically and the gates pass); **H€** is **Phase 1+**. The beta launches **BCH-only**.
+- **H€ and other H-tokens** (Phase 1+) — after the Phase 0+ HAu pilot and demand validation; the beta launches **BCH-only**.
 - **Reputation + seller ranking** (derived from settlement history) — trust for sellers the user doesn't know.
 - **Passive-mode bot automation** — 24/7 liquidity without manual action.
 - **0-conf acceptance hardening**, multi-covenant batching, moving the remaining covenant work out of the WebView, and our **own Nostr relay** if the public ones prove unreliable.

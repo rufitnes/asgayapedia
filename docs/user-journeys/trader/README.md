@@ -4,6 +4,8 @@
 **Role:** Both BCH Buyer AND BCH Seller (Passive Mode)  
 **Example:** Isabel in Madrid (Spain) providing liquidity on EUR/BCH corridor
 
+> **Current app (December 2026, testnet3).** Payments carry the short `Name#NNNN` bank-reference label (Bizum strips the `#`) and the app matches bank notifications to the pending covenant; identity is the payment alias + same-key `npub` (no on-chain registration).
+
 ---
 
 ## Overview
@@ -344,7 +346,7 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 ---
 
 **Status:** Phase 0 (Pre-Launch) - Spain → Venezuela corridor  
-**Updated:** 2026-06-24  
+**Updated:** 2026-12-27  
 **Key Insight:** Set-and-forget on phone in pocket. Automation enables small capital to compete. Profit = Fee × Volume.
 
 ---

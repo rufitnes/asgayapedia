@@ -61,7 +61,7 @@ No company controls it. No telecom can block it. No government can seize it.
 
 Nostr messages are sent to **relays**—simple servers that receive and forward messages. Think of them like post offices, but:
 
-- **No single relay is required:** Messages are sent to multiple relays simultaneously
+- **No single relay is required:** the protocol allows any relay; the current Phase 0 app connects to one public relay (`wss://relay.asgaya.org`)
 - **Relays can't read your messages:** End-to-end encryption (only sender and recipient have keys)
 - **Anyone can run a relay:** No permission needed, no company required
 - **Relays are cheap:** A VPS costs €5/month, handles thousands of users
@@ -477,7 +477,7 @@ The seller doesn't manually respond to messages. **The bot automates everything:
 - ⚠️ Run malicious relays that don't forward messages (sender switches to different relay)
 
 **Phase 0 mitigation:**
-- Use multiple relays (redundancy)
+- The current app uses one public relay we operate; multiple relays later (redundancy)
 - Rotate Nostr keys periodically (reduces long-term metadata correlation)
 - No real names in Nostr identity (pseudonymous by default)
 

@@ -113,7 +113,7 @@ Average capital locked: €1000 (100% utilization)
 **Additional H€ demand (deferred design):** on abort (BCH drops ≥ 6.5 %) an H-token mint for the sender would be a future option; in the current phasing H€ is Phase 1+ and the Phase 0+ HAu pilot mints only at merchant cash-outs.
 
 **Questions:**
-- How often does BCH drop >7% in short timeframes?
+- How often does BCH drop ≥ 6.5 % in short timeframes?
 - What % of remittances would trigger abort?
 - How much capital must reserve for abort scenarios?
 
@@ -135,7 +135,7 @@ Total: €2000 pool utilization
 **Black swan scenario:** BCH crashes 20% overnight
 
 ```
-All active covenants abort (>7% drop)
+All active covenants abort (≥ 6.5 % drop)
 All merchants want to stabilize immediately
 Simultaneous demand spike
 
@@ -220,7 +220,7 @@ Research other BCH/crypto stability mechanisms:
 
 **How to start:**
 1. Get BCH/EUR price data (last 12 months)
-2. Calculate: How often does BCH drop >7% in 24 hours, 7 days, 30 days?
+2. Calculate: How often does BCH drop ≥ 6.5 % in 24 hours, 7 days, 30 days?
 3. Model capital lock = (monthly volume) × (holding period in days) / 30
 4. Create spreadsheet with scenarios (vary velocity, contract period, # merchants)
 5. Document findings in GitHub issue or email rufitnes@proton.me

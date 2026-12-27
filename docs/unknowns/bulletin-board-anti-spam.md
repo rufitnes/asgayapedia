@@ -6,6 +6,8 @@
 **Contributors Welcome:** Yes  
 **Related:** [Bulletin Board](../the-mechanism/bulletin-board/README.md), [Notification Listener Bot](../the-mechanism/notification-bot/README.md)
 
+> **Note (2026-12-27):** identity is the **payment alias** + same-key Nostr `npub` (no on-chain Cash Account registration); the Cash Account references below are historical. The anti-spam question (anchor + reputation) still applies.
+
 ---
 
 ## What We Don't Know

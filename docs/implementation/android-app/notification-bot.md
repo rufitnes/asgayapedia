@@ -282,7 +282,9 @@ function parsePagoMovilNotification(text):
 
 ---
 
-## Cash Account Extraction
+## Cash Account Extraction (historical design)
+
+> **Historical design (superseded 2026-12-27).** The shipped identity is the payment alias + bank-reference label (`Name#NNNN`); there is no on-chain Cash Account lookup. The pseudocode below is kept for reference.
 
 ### What to Extract
 

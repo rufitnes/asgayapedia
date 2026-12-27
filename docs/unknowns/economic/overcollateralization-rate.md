@@ -15,7 +15,7 @@
 
 We have no empirical validation of:
 - Whether 7% buffer (107% collateral) covers typical BCH volatility in chosen claim windows
-- Tail event frequency (how often does BCH move >7% in 2h/6h/12h/24h?)
+- Tail event frequency (how often does BCH move ≥ 6.5 % in 2h/6h/12h/24h?)
 - Whether dynamic collateralization (103%-110% based on window) matches actual risk
 - Seller willingness to post different collateral levels
 - Trade-off between protection and capital efficiency
@@ -31,7 +31,7 @@ We have no empirical validation of:
 ### 1. **Merchant/Sender Protection**
 
 If collateral is insufficient:
-- Covenant expires early when BCH drops >7%
+- Covenant expires early when BCH drops ≥ 6.5 %
 - Sender receives refund (bears loss beyond buffer)
 - **Bad UX:** Sender loses money unpredictably
 - **Trust erosion:** Repeated losses → Senders stop using system

@@ -143,8 +143,8 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 6. **[wallet.md](wallet.md)** 🔨  
    Multi-wallet ✅, BIP39 import/restore ✅ (12–24 words), payment alias + same-key identity ✅ (no on-chain registration)
 
-7. **[notification-bot.md](notification-bot.md)** 🔨  
-   Telegram parsing ✅, bank notification parsing (Phase 0+), market price subscription (Phase 0+)
+7. **[notification-bot.md](notification-bot.md)** ✅  
+   Nostr NIP-17 coordination blocks (`[FUND_COVENANT]`, `[COVENANT_V25]`, `[COVENANT_RESOLVED]`, `[ASGAYA_CONTACT_V1]`), bank/Bizum notification parsing, contact prefill; Telegram = test/fallback (Phase 1+ design in the doc)
 
 8. **[state-management.md](state-management.md)** 🔨  
    Wallet storage ✅ (Room + WalletEntity), covenant tracking (Phase 0+), bulletin board cache (Phase 0+)
@@ -186,11 +186,12 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 ## External Dependencies
 
 **Phase 0 (in use):**
-- **Electrum/Fulcrum server** - Pi-chan `<fulcrum-host>` (60001 TCP, 60003 WS), **testnet3**; Phase 0+ adds redundancy (3-5 servers). *The reference implementation points at a local node; production clients use public/redundant servers.*
+- **Electrum/Fulcrum servers** — public **testnet3** servers (a local node is used first during development; never ship a LAN address). The app is **testnet3-only** for now (v0: mainnet default + testnet flavour). Phase 0+ adds redundancy (3-5 servers).
+- **Oracle** — `https://oracle.asgaya.org/oracle/price` (signed 16-byte price + time); the app ships the oracle pubkey. *Development feed — the price may be stale.*
+- **Nostr relays** — NIP-17 DMs are **live**; public relays (the current app: `wss://relay.asgaya.org`); the protocol allows any relay
 - **Telegram app** - Testing tool + fallback for parameter coordination
 
 **Phase 0+ (planned):**
-- **Nostr relays** - NIP-17 DMs are **live**; public relays sufficient, dedicated relay later if needed
 - **Bank apps** - NotificationListener for seller auto-funding (Bizum, PagoMóvil)
 - **Kraken API** - Optional BCH replenishment when manual/mining insufficient
 
@@ -226,7 +227,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 **Phase 0 success (August 10, 2026):** ✅ Achieved
 - Core flow working (covenant creation → funding → claiming)
 - Production evidence (inter-device claim, all paths validated)
-- Architecture decisions proven (WebView, connection patterns, Telegram coordination)
+- Architecture decisions proven (WebView, connection patterns, Nostr coordination)
 
 **Full MVP success (Phase 0 ongoing):** 🔨 In Progress
 - Seller auto-funding + refund (funder≠sender) E2E-proven ✅ (Sep 7-8)

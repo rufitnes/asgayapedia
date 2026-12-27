@@ -8,6 +8,8 @@
 
 > **The merchant's edge.** A merchant is a **physical establishment** anyone can walk into. Part of reputation comes from that: a merchant with a **bad reputation has more to lose** — customers, the shop, the badge. That makes a merchant's reliability a **stronger anchor** than an anonymous online counterparty, and it is why Asgaya funnels **customers and fees toward merchants**.
 
+> **Current app (December 2026, testnet3).** The merchant publishes a NIP-99 ad (Advanced mode → Market/Trade), receives a request and **accepts it inline**; the app shows the plain pay card with the **bank-reference label** and parses bank notifications locally. Identity is the payment alias + same-key `npub` (no on-chain registration). The steps below describe the fuller journey.
+
 ---
 
 ## Overview
@@ -157,7 +159,7 @@ The board serves **two** demands: remittance **senders** *and* **sellers repleni
 ---
 
 **Status:** Phase 0 (Pre-Launch) — Spain → Venezuela corridor  
-**Updated:** 2026-10-04  
+**Updated:** 2026-12-27  
 **Key insight:** Merchants are the retention layer — and the goal. Triple-dip + stability + **small, safe floats** = merchant evangelism.
 
 ---

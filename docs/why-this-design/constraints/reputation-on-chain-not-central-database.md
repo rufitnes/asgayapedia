@@ -10,7 +10,7 @@
 > - A trade is **completed** when the seller was able to **fund** the covenant; **refunds/aborts are not the seller's fault**.
 > - The only per-seller on-chain object is a small **identity anchor NFT** (live on mainnet) for the *declared* fields (asset, payment methods, fee). The fraud/ranking signals stay **derived**.
 >
-> The trade-off framing and the fraud discussion below still apply — read them with this note.
+> The trade-off framing and the fraud discussion below still apply — read them with this note. **Identity is the payment alias + same-key Nostr `npub`** (superseded Cash Accounts; `Cash Account` below = the identity, historical term); the covenant face field in the ABI is `fiatCents`.
 
 ---
 

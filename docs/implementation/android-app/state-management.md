@@ -12,6 +12,8 @@
 
 **What Phase 0 implemented:** Wallet storage + pending transaction persistence (see [Pending Transactions (Phase 0)](#pending-transactions-phase-0-rs083) below)
 
+> **Note (2026-12-27):** identity is the **payment alias** + same-key Nostr `npub` (no on-chain Cash Account registration); the "Cash Account" references below are historical design.
+
 ---
 
 > **⚠️ Originally Planned for Phase 0 - Implemented Partially**

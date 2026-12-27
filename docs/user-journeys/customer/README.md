@@ -4,6 +4,8 @@
 **Role:** Active BCH Buyer  
 **Example:** Ana (customer) pays Carlos (merchant) for groceries
 
+> **Current app (December 2026, testnet3).** The customer picks the merchant's **contact** (payment alias) and pays the shown address; on mainnet the board (Mercar Asgaya) + direct settlement is the live product.
+
 ---
 
 ## Overview
@@ -179,7 +181,7 @@ More use cases will emerge as merchant network density increases. Each scenario 
 ---
 
 **Status:** Phase 1+ (customer flow designed, 0-conf validated, deferred pending remittance validation)  
-**Updated:** 2026-08-03
+**Updated:** 2026-12-27
 
 ---
 

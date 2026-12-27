@@ -85,8 +85,8 @@ And: Should tokens auto-renew until user burns, or require manual renewal?
 ### Step 2: Analyze BCH Volatility Patterns
 - Get BCH/EUR price data (last 12 months)
 - Calculate:
-  - % of 7-day periods with >7% drop
-  - % of 30-day periods with >7% drop
+  - % of 7-day periods with ≥ 6.5 % drop
+  - % of 30-day periods with ≥ 6.5 % drop
   - Median volatility per 7 days vs 30 days
 - Hypothesis: If 7-day volatility is low, shorter periods are safer for bulls
 
