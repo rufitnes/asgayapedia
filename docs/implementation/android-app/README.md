@@ -103,7 +103,6 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 
 | Feature | Why 0+ | Notes |
 |---------|--------|-------|
-| **Seed phrase backup** | Cheap UX win | BIP39 HD wallets, 12-word recovery |
 | **Seller device health** | Already built! | RS072/RS075 DeviceHealthMonitor.kt exists; needs integration + bulletin board ranking |
 | **Stability layer** | Retention incentive | **HAu** conditional Phase 0+ pilot; **H€** Phase 1+ — design only, not built; legal review pending (`stability-layer.md`) |
 | **Kraken API** | Volume dependent | Manual/mining covers Phase 0; automate when needed |
@@ -178,7 +177,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 - **Notification bot reliability:** Must not miss payments (seller loses money); RS072 DeviceHealthMonitor addresses this
 - **Payment-alias collisions:** same full alias on another address is rejected by the signed identity event ✅ (implemented)
 - **Offline queue management:** Queue size limits, stale item expiry (Phase 1+ when offline-first implemented)
-- **Key recovery UX:** Manual WIF import works; BIP39 seed phrase is Phase 0+ UX win
+- **Key recovery UX:** BIP39 recovery phrase (12–24 words) + manual WIF import (legacy/rescue) ✅
 
 **See component docs for detailed solutions.**
 

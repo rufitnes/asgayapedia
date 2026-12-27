@@ -26,7 +26,7 @@
 The Wallet component is the foundation of Asgaya's 3-tab architecture (Wallet, Remittances, Marketplace). It provides:
 
 - **Multi-wallet management:** ✅ Switch between multiple wallets on-demand. Role labels (SENDER/RECIPIENT/MERCHANT) are testing convenience only - production users can label wallets however they want ("Merchant hot wallet", "BCH seller funding wallet", "Personal savings", etc.)
-- **Key management:** ✅ WIF import (done) | ⏳ HD wallets with seed phrase backup (Phase 0) | 📋 RFID tags for private key storage (Phase 1+)
+- **Key management:** ✅ BIP39 recovery-phrase import/restore (12–24 words, BIP44 `m/44'/145'/0'/0/0`) + WIF import (legacy/rescue) | 📋 RFID tags for private key storage (Phase 1+)
 - **Balance tracking:** ✅ Per-wallet balance queries via Electrum scripthash protocol
 - **Transaction building:** ✅ Send flow | ✅ Receive screen
 - **Covenant integration:** ✅ WebView bridge for covenant claim/refund operations
@@ -77,7 +77,7 @@ enum class WalletRole {
 }
 
 sealed class WalletSource {
-    data class HDDerived(val accountIndex: Int)  // From BIP39 seed (Phase 1+)
+    data class HDDerived(val accountIndex: Int)  // From BIP39 seed (shipped Dec 2026)
     data class ImportedKey(val wif: String)      // From covenant-params (Phase 0)
 }
 ```
@@ -100,7 +100,7 @@ CREATE INDEX idx_wallets_role ON wallets(role);
 ```
 
 **Why this design:**
-- **Single seed backup** for HD wallets (Phase 1+)
+- **Single seed backup** for HD wallets (shipped)
 - **Imported keys** for test wallets (Phase 0)
 - **Hybrid approach** - Best of both worlds during development
 
@@ -391,7 +391,7 @@ suspend fun queryBalance(address: String): Double {
 
 ### HD Wallet (BIP39/BIP44)
 
-> **Status:** ⏳ Phase 0 (needed for production) - Currently using imported WIF keys for testing
+> **Status:** ✅ Shipped (Dec 2026) — BIP39 recovery-phrase import/restore (12–24 words, with word autocomplete); derivation `m/44'/145'/0'/0/0`. WIF import remains as legacy/rescue.
 
 **What:** Hierarchical Deterministic wallet - one seed phrase generates infinite addresses
 
