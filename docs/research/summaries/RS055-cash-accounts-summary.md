@@ -1,5 +1,6 @@
 # RS055: Cash Accounts (Summary)
 
+> **Historical (2026):** Cash Accounts was evaluated as the identity layer and **not adopted** — Asgaya uses a **payment alias** + same-key Nostr identity (no on-chain registration). See `the-mechanism/wallet/README.md` and `glossary.md`. The technical analysis below is kept as research.
 
 **Date:** May 2026  
 **Type:** Protocol analysis  

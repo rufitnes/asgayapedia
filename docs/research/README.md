@@ -3,7 +3,7 @@
 
 Research documents supporting Asgaya's design decisions.
 
-> **Historical research.** These documents are **exploratory and may be outdated** — they record what we investigated and learned at the time, not necessarily current product behaviour. For the current model, see the rest of `docs.asgaya.org`.
+> **Historical research.** These documents are **exploratory and may be outdated** — they record what we investigated and learned at the time, not necessarily current product behaviour. **Identity:** Cash Accounts were evaluated and **not adopted** — the current identity is a **payment alias** (name + two payment words) + same-key Nostr `npub` + signed kind-`30078` identity event (`the-mechanism/wallet/`). **Stability:** Phase 0 is BCH-only; HAu is a conditional Phase 0+ pilot at merchant cash-outs; H€ is Phase 1+. For the current model, see the rest of `docs.asgaya.org`.
 
 ---
 

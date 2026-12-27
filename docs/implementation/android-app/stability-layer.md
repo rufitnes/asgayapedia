@@ -1,5 +1,7 @@
 # Stability Layer Component
 
+> **Design reference only (not built).** Phase 0 is **BCH-only**; **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs from remittance covenants; **H€** is **Phase 1+**. Canonical summary: [the-mechanism/stability-layer/README.md](../../the-mechanism/stability-layer/README.md).
+
 **Purpose:** Detect H€/HAu tokens, create AnyHedge contracts, mint/burn stable tokens, check pool capacity
 
 **Complexity:** Medium - CashTokens integration + AnyHedge oracle interaction

@@ -525,7 +525,7 @@ Optimization: llm.txt, structured data, original content
 - Headers (# ## ###)
 - Lists (bulleted, numbered)
 - Code blocks (```python, ```bash)
-- Links ([text](url))
+- Links ([text](https://example.com))
 - Emphasis (**bold**, *italic*)
 
 **Content completeness:** ✅
