@@ -43,9 +43,10 @@ merchant app ── genesis CashToken NFT (anchor) ──▶ chain
                               └── [PAY_INSTRUCTIONS] ──▶ buyer
 ```
 
-## What works (11 Dec 2026)
+## What works (27 Dec 2026)
 
 - **The board** (Vite): the three categories (exchange, goods, services), product cards, the ad detail, the on-chain identity badge, the reference price and the quote in the chat.
+- **Payment aliases (identity index)**: signed Nostr identity events (`kind:30078`, `d=asgaya-identity`) are verified in the browser (signature, same-key binding, payment words derived from the address). The ad detail shows the merchant's payment alias, the board search matches aliases/payment words, and the **Identities** directory lists verified aliases with collision warnings; cached locally.
 - **The direct sale on mainnet**: a real Bizum → BCH to the buyer's wallet, with the receipt in the chat.
 - **The primary receive**: the connected address matches the wallet's home (the first receive with no history).
 - **Publish from the web**: connect with WizardConnect, mint or reuse the anchor,
@@ -61,7 +62,7 @@ merchant app ── genesis CashToken NFT (anchor) ──▶ chain
 ## What it does
 
 - **Publish**: connect a WizardConnect wallet, mint or reuse the identity anchor, sign the NIP-99 listing.
-- **Find and verify**: the badge fetches the anchor's genesis and checks the signer against the ad's key.
+- **Find and verify**: the badge fetches the anchor's genesis and checks the signer against the ad's key. The **Identities** directory verifies signed payment-alias events offline and flags collisions.
 - **Ask and settle**: the merchant's own device answers the payment chat; the buyer pays fiat (e.g. a Bizum) and receives BCH directly.
 
 ## Proof on mainnet
@@ -101,6 +102,7 @@ cd mercar
 npm install
 npm run dev      # http://localhost:5173/
 npm run build    # static build in dist/
+npm test         # identity index unit tests
 ```
 
 The board reads NIP-99 ads from a Nostr relay. Set `VITE_NOSTR_RELAY` (the public
@@ -120,8 +122,8 @@ shows the WizardConnect + anchor path.
 ## The repo
 
 - `mercar/` — this web app: `app.js` (views, publish, badge, chat), `nostr.js`
-  (NIP-99 + DMs), `electrum.js` (verification), `anchor.js` (the genesis commitment),
-  `wizardconnect.js` (the wallet), `public/catalogue/` (the restaurant example).
+  (NIP-99 + DMs), `identity.js` (payment-alias identity index), `electrum.js` (verification),
+  `anchor.js` (the genesis commitment), `wizardconnect.js` (the wallet), `public/catalogue/` (the restaurant example).
 - `code/anchor-mint-spike/` — the WizardConnect + anchor proof.
 - `docs/` — the public documentation.
 

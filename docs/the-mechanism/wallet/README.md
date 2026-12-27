@@ -21,7 +21,7 @@ When María sends money to Elena, she picks Elena's contact (**name + two paymen
 
 - **Payment alias** — a display name of your choice plus **two payment words** derived from your BCH address (the same words on testnet and mainnet). Nothing is registered on-chain, it costs nothing, and it works offline.
 - **Same-key Nostr identity** — your Nostr public key (`npub`) is the x-coordinate of your BCH public key (BIP-340 x-only). Anyone can verify the link offline; there is no second key to manage.
-- **Signed identity event** — a Nostr event (kind `30078`, `d=asgaya-identity`) publishes `{version, name, address}` signed by that same key. Clients verify the signature and the key binding; a **collision** is the same full alias claimed for a different address (re-using the same address is an update).
+- **Signed identity event** — a Nostr event (kind `30078`, `d=asgaya-identity`) publishes `{version, name, address}` signed by that same key. Clients verify the signature and the key binding; a **collision** is the same full alias claimed for a different address (re-using the same address is an update). Mercar's **Identities** directory lists the verified aliases and warns about collisions.
 
 ---
 

@@ -4,6 +4,7 @@ import { WizardConnectSigner } from './wizardconnect.js';
 import { encodeAnchorCommitment, buildGenesisAnchor, buildSelfSend } from './anchor.js';
 import { electrumListUnspent, electrumGetHistory, electrumGetRawTx, scripthashFromLockingBytecode, broadcastTransaction } from './electrum.js';
 import { fetchListings, NOSTR_RELAY, makeEvent, publishEvent, nip04Encrypt, nip04Decrypt, subscribeDMs } from './nostr.js';
+import { fetchIdentityIndex, indexRecords, findIdentityForPubkey } from './identity.js';
 
 const CATALOGUE_URL = 'catalogue/menu.json';
 const ELECTRUM_WS = 'wss://chipnet.imaginary.cash:50004';
@@ -33,7 +34,7 @@ async function fetchLiveRate() {
   return liveRate;
 }
 
-const state = { catalogue: null, cart: new Map(), adType: null, view: null, selectedAd: null, category: 'exchange', subcategory: null, payAddress: null, payAmount: null };
+const state = { catalogue: null, cart: new Map(), adType: null, view: null, selectedAd: null, category: 'exchange', subcategory: null, payAddress: null, payAmount: null, identities: null };
 let wc = null;
 let wcPubHex = null;
 let wcReceiveAddress = null;
@@ -398,6 +399,113 @@ function renderFeatured() {
   section.hidden = false;
 }
 
+const IDENTITY_CACHE_KEY = 'mercar-identity-index-v1';
+
+function emptyIdentityIndex() { return indexRecords([]); }
+function loadCachedIdentities() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(IDENTITY_CACHE_KEY) || 'null');
+    if (!raw || !Array.isArray(raw.records)) return null;
+    return indexRecords(raw.records);
+  } catch { return null; }
+}
+function saveCachedIdentities(index) {
+  try { localStorage.setItem(IDENTITY_CACHE_KEY, JSON.stringify({ at: Date.now(), records: index.records })); } catch { /* ignore */ }
+}
+let identityRefresh = null;
+function refreshIdentities() {
+  if (identityRefresh) return identityRefresh;
+  identityRefresh = fetchIdentityIndex(NOSTR_RELAY)
+    .then((index) => { state.identities = index; saveCachedIdentities(index); onIdentitiesUpdated(); return index; })
+    .catch(() => { if (!state.identities) { state.identities = emptyIdentityIndex(); onIdentitiesUpdated(); } return state.identities; })
+    .finally(() => { identityRefresh = null; });
+  return identityRefresh;
+}
+function onIdentitiesUpdated() {
+  if (state.view === 'exchange') renderExchange();
+  if (state.view === 'ad' && state.selectedAd) applyIdentityAlias(state.selectedAd);
+  if ($('identity-dialog')?.open) renderIdentityDialog();
+}
+function identityForAd(ad) {
+  return state.identities && ad ? findIdentityForPubkey(state.identities, ad.publicKey) : null;
+}
+function applyIdentityAlias(ad) {
+  const el = $('identity-alias');
+  if (!el) return;
+  const rec = identityForAd(ad);
+  el.textContent = rec ? `Payment alias: ${rec.alias} · payment words derived from the BCH address` : '';
+  el.hidden = !rec;
+}
+function renderIdentityDialog() {
+  const list = $('identity-list');
+  if (!list) return;
+  const idx = state.identities || emptyIdentityIndex();
+  const q = ($('identity-search')?.value || '').trim().toLowerCase();
+  const records = idx.records.filter((r) => !q || [r.alias, r.paymentWords, ...(r.words || []), r.name, r.address, r.npub].filter(Boolean).join(' ').toLowerCase().includes(q));
+  const collisions = idx.collisions || 0;
+  $('identity-count').textContent = `${records.length} verified ${records.length === 1 ? 'identity' : 'identities'}${q ? ' matching' : ''}${collisions ? ` · ${collisions} alias ${collisions === 1 ? 'collision' : 'collisions'}` : ''}`;
+  list.innerHTML = '';
+  if (!records.length) {
+    const p = document.createElement('p');
+    p.className = 'identity-empty';
+    p.textContent = q ? 'No payment alias matches that search.' : 'No payment alias has been published on this relay yet.';
+    list.appendChild(p);
+    return;
+  }
+  for (const r of records) {
+    const card = document.createElement('article');
+    card.className = 'identity-card';
+    const title = document.createElement('strong');
+    title.textContent = r.alias;
+    card.appendChild(title);
+    const words = document.createElement('p');
+    words.className = 'muted';
+    words.textContent = `Payment words: ${r.paymentWords} (derived from the address)`;
+    card.appendChild(words);
+    const addr = document.createElement('p');
+    addr.className = 'mono';
+    addr.textContent = r.address;
+    card.appendChild(addr);
+    const npub = document.createElement('p');
+    npub.className = 'mono';
+    npub.textContent = `npub: ${r.npub}`;
+    card.appendChild(npub);
+    const meta = document.createElement('p');
+    meta.className = 'muted';
+    meta.textContent = `Published ${new Date(r.createdAt * 1000).toISOString().slice(0, 10)} · event ${r.eventId.slice(0, 12)}…`;
+    card.appendChild(meta);
+    if (r.collision) {
+      const warn = document.createElement('p');
+      warn.className = 'identity-warning';
+      warn.textContent = 'Duplicate alias on another address. Verify the address before paying.';
+      card.appendChild(warn);
+    }
+    const adCount = exchangeAds.filter((a) => identityForAd(a)?.npub === r.npub).length;
+    if (adCount) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ghost identity-find';
+      btn.textContent = `Find ads (${adCount})`;
+      btn.addEventListener('click', () => {
+        $('identity-dialog').close();
+        $('search').value = r.alias;
+        showView('exchange');
+        renderExchange();
+      });
+      card.appendChild(btn);
+    }
+    list.appendChild(card);
+  }
+}
+function openIdentityDialog() {
+  const dlg = $('identity-dialog');
+  if (!dlg) return;
+  $('identity-search').value = '';
+  renderIdentityDialog();
+  dlg.showModal();
+  refreshIdentities();
+}
+
 function renderExchange() {
   const list = $('exchange-list');
   list.innerHTML = '';
@@ -408,9 +516,11 @@ function renderExchange() {
   const cat = state.category || 'exchange';
   let ads = exchangeAds.filter((a) => ((a.category || 'exchange') === cat) && (!state.subcategory || String(a.subcategory || '').toLowerCase() === state.subcategory.toLowerCase()) && (!state.adType || a.adType === state.adType) && (!fa || a.assets.includes(fa)) && (!fm || a.methods.includes(fm)));
   if (q) {
-    ads = ads.filter((a) =>
-      [a.name, a.cashAccount, a.title, a.description, a.location, a.npub, ...a.assets, ...a.methods]
-        .filter(Boolean).join(' ').toLowerCase().includes(q));
+    ads = ads.filter((a) => {
+      const idn = identityForAd(a);
+      return [a.name, a.cashAccount, a.title, a.description, a.location, a.npub, ...a.assets, ...a.methods, idn?.alias, ...(idn?.words || [])]
+        .filter(Boolean).join(' ').toLowerCase().includes(q);
+    });
   }
   ads = sort === 'fee' ? [...ads].sort((a, b) => a.fee - b.fee) : [...ads].sort((a, b) => b.createdAt - a.createdAt);
   $('exchange-note').textContent = ads.length ? '' : `No ads in ${cat} yet. Publish the first one.`;
@@ -475,6 +585,7 @@ function openAd(ad) {
   $('identity-pub').textContent = ad.publicKey ? `BCH pubkey: ${ad.publicKey}` : '';
   $('identity-npub').textContent = ad.npub ? `npub (hex): ${ad.npub}` : '';
   $('identity-anchor').textContent = ad.anchor ? `Anchor: ${ad.anchor}` : '';
+  applyIdentityAlias(ad);
   verifyAnchor(ad);
   updateOwnAd();
   const dest = document.getElementById('buy-destination');
@@ -1412,6 +1523,10 @@ async function main() {
     $('wc-dialog').close();
   });
   $('search').addEventListener('input', () => { if ($('search').value.trim()) showView('exchange'); renderExchange(); });
+  $('identities-btn')?.addEventListener('click', openIdentityDialog);
+  $('identity-close')?.addEventListener('click', () => $('identity-dialog').close());
+  $('identity-search')?.addEventListener('input', renderIdentityDialog);
+  state.identities = loadCachedIdentities() || emptyIdentityIndex();
   $('browse-board').addEventListener('click', () => showView(null));
   $('brand-home').addEventListener('click', () => { if (location.hash) history.pushState(null, '', location.pathname); showView(null); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('merchant-btn').addEventListener('click', openAnchor);
@@ -1462,6 +1577,7 @@ async function main() {
   $('filter-asset').addEventListener('change', renderExchange);
   $('filter-method').addEventListener('change', renderExchange);
   $('sort-by').addEventListener('change', renderExchange);
+  refreshIdentities();
   fetchListings()
     .then((ads) => { exchangeAds = ads; populateFilters(); renderExchange(); renderFeatured(); applyLocationHash(); })
     .catch((e) => { $('exchange-note').textContent = `Could not load ads (${e.message}). LAN relay: ${NOSTR_RELAY}`; });

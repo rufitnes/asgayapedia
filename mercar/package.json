@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "cp styles.css public/styles.css && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test identity.test.mjs"
   },
   "dependencies": {
     "@bitauth/libauth": "^3.0.0",
@@ -14,7 +15,8 @@
     "qrcode": "^1.5.4",
     "@noble/curves": "^1.8.0",
     "@wizardconnect/core": "^0.1.10",
-    "@wizardconnect/dapp": "^0.1.7"
+    "@wizardconnect/dapp": "^0.1.7",
+    "@scure/bip39": "^1.6.0"
   },
   "devDependencies": {
     "vite": "^5.4.14"

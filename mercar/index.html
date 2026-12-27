@@ -26,6 +26,7 @@
     </button>
     <div class="topbar-right">
       <span class="badge" id="network-badge">mainnet</span>
+      <button class="ghost" id="identities-btn" type="button" title="Payment aliases published on Nostr">Identities</button>
       <button class="ghost" id="merchant-btn" type="button">Publish an ad</button>
       <button class="ghost" id="connect-btn" type="button">Connect wallet</button>
     </div>
@@ -100,6 +101,7 @@
       <section class="identity" aria-live="polite">
         <div class="identity-top"><strong id="identity-title">Identity</strong><span class="badge" id="identity-badge">Checking…</span></div>
         <p class="muted" id="identity-note">Verifying the on-chain anchor…</p>
+        <p class="muted" id="identity-alias" hidden></p>
         <p class="mono" id="identity-pub"></p>
         <p class="mono" id="identity-npub"></p>
         <p class="mono" id="identity-anchor"></p>
@@ -295,6 +297,17 @@
     <div class="checkout-actions">
       <button class="ghost" id="order-cancel" type="button">Cancel</button>
       <button class="primary" id="order-place" type="button">Send order to merchant</button>
+    </div>
+  </dialog>
+
+  <dialog id="identity-dialog" class="checkout identity-dialog">
+    <h2>Payment identities</h2>
+    <p class="muted">Payment aliases published on Nostr (kind 30078). Each alias is a display name plus two payment words derived from the BCH address; your browser verifies the signature and the same-key binding, and the relay only stores the event.</p>
+    <input id="identity-search" type="search" placeholder="Search a name, payment words, address or npub…" />
+    <p class="muted" id="identity-count"></p>
+    <div id="identity-list" class="identity-list"></div>
+    <div class="checkout-actions">
+      <button class="ghost" id="identity-close" type="button">Close</button>
     </div>
   </dialog>
 

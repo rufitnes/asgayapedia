@@ -425,3 +425,14 @@ body.viewing .featured { display: none; }
 }
 .brand-mark { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
 .brand:hover { opacity: 0.85; }
+
+
+.identity-dialog { width: min(680px, 94vw); max-height: 84vh; overflow: auto; }
+.identity-dialog input[type="search"] { width: 100%; margin: 10px 0 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.identity-list { display: grid; gap: 10px; margin-top: 8px; }
+.identity-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--panel); display: grid; gap: 4px; }
+.identity-card strong { font-size: 16px; }
+.identity-card p { margin: 0; }
+.identity-card .identity-warning { margin-top: 4px; padding: 5px 8px; border-radius: 8px; font-size: 12px; background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); }
+.identity-empty { color: var(--muted); font-size: 13px; margin: 8px 0; }
+.identity-find { justify-self: start; margin-top: 6px; padding: 6px 10px; font-size: 13px; }
