@@ -51,7 +51,7 @@ Cheap wins to add *while* Phase 0 runs — not gating anything:
 - **Covenant state tracking** in the client
 - **Market-price subscription** in the UI
 - **Electrum redundancy** (multiple servers)
-- **Automatic abort** on a ≥ 6.5 % drop (a Phase 0 requirement, still pending)
+- **Automatic abort** (a Phase 0 requirement, still pending) — only when recovery is impossible (collateral can no longer cover the face); manual abort from ≥ 6.5 % stays available
 - **Formal on-chain matrix** (attack rejected) + recipient-builder verification
 
 ---

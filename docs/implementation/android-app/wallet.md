@@ -579,7 +579,7 @@ function resolveCashAccount(cash_account):
 **How it works:**
 - Lock €100 worth of BCH for Elena (recipient)
 - ~7.5 % buffer protects against price volatility (≈€7.5 extra on €100)
-- If BCH drops ≥ 6.5 %, the sender can `abort()` from the app (manual; needs the sender's device) — the remaining BCH returns at its current value, not the original fiat. Automatic abort is a Phase 0 requirement, still pending
+- If BCH drops ≥ 6.5 %, the sender can `abort()` from the app (manual; needs the sender's device) — the remaining BCH returns at its current value, not the original fiat. Automatic abort (only when recovery is impossible — the collateral can no longer cover the face) is a Phase 0 requirement, still pending
 - `claim`/`merchantCashout` work while the price is ≥ 93 % of the initial quote (a drop of up to 7 %)
 - If price stable/increases, recipient claims €100 worth
 - Expiry: 8 hours (Phase 0) - after that, sender can reclaim funds if unclaimed (manual refund)
@@ -672,7 +672,7 @@ Funded → Spent via claim (recipient/merchant claims with oracle signature)
 Funded → Spent via refund (sender refunds - permissionless, anytime)
 ```
 
-**Key architectural point:** The covenant's `refund()` is sender-signed and has **no time or price floor** — the sender can refund anytime. "Expired" and "price drop" are client-side triggers, not separate covenant states. **Phase 0 implements manual `refund()`/`abort()`**; auto-refund monitoring is **deferred** ([two-layer-architecture](./two-layer-architecture.md)), and automatic abort is a Phase 0 requirement still pending.
+**Key architectural point:** The covenant's `refund()` is sender-signed and has **no time or price floor** — the sender can refund anytime. "Expired" and "price drop" are client-side triggers, not separate covenant states. **Phase 0 implements manual `refund()`/`abort()`**; auto-refund monitoring is **deferred** ([two-layer-architecture](./two-layer-architecture.md)), and automatic abort (only when recovery is impossible) is a Phase 0 requirement still pending.
 
 **Client-side monitoring** (what the app tracks):
 ```kotlin
@@ -702,7 +702,7 @@ fun getCovenantClientState(covenant_id, created_at, expiry_time, initial_price):
   return "funded_active"  // Waiting for claim
 ```
 
-**Client enforces fairness (design):** the app monitors covenant state and prompts the sender when a refund or abort is available (expiry or ≥ 6.5 % drop); the transaction itself is a standard covenant spend — the blockchain does not enforce the conditions. Phase 0: sender actions are manual (automatic abort pending).
+**Client enforces fairness (design):** the app monitors covenant state and prompts the sender when a refund or abort is available (expiry or ≥ 6.5 % drop); the transaction itself is a standard covenant spend — the blockchain does not enforce the conditions. Phase 0: sender actions are manual (automatic abort pending, only when recovery is impossible).
 
 **See:** [Two-Layer Architecture](./two-layer-architecture.md) for detailed explanation of covenant vs client separation
 

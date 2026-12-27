@@ -4,7 +4,7 @@
 
 **The Question:** What belongs in the covenant (on-chain), and what belongs in the client (off-chain)?
 
-> **Update (2026-12-27):** the auto-refund scheduling described below is **deferred design** — Phase 0 implements **manual** `refund()`/`abort()`; automatic abort is a Phase 0 requirement still pending. The covenant itself has no price or time checks on `refund()`.
+> **Update (2026-12-27):** the auto-refund scheduling described below is **deferred design** — Phase 0 implements **manual** `refund()`/`abort()`; automatic abort is a Phase 0 requirement still pending and limited to when recovery is impossible (the collateral can no longer cover the face; manual abort from a ≥6.5 % drop stays available). The covenant itself has no price or time checks on `refund()`.
 
 ---
 

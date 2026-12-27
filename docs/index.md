@@ -153,7 +153,7 @@ Asgaya is at **Phase 0**: the discovery board and the direct sale are live on Bi
 
 **Next**
 - **A small pilot with real users** — the next focus. **HAu** is a conditional **Phase 0+** pilot (gates pending); **H€** is Phase 1+.
-- **Covenant v2.7.1** — atomic single-input spends with exact-output checks; `abort` also opens when the input cannot cover the face at the current price. Built and offline-tested (6/6) and exercised end-to-end on testnet3; the formal on-chain attack matrix is pending. **Automatic abort** (on a ≥6.5 % drop) is a Phase 0 requirement, still pending.
+- **Covenant v2.7.1** — atomic single-input spends with exact-output checks; `abort` also opens when the input cannot cover the face at the current price. Built and offline-tested (6/6) and exercised end-to-end on testnet3; the formal on-chain attack matrix is pending. **Automatic abort** (only when recovery is impossible, i.e. the collateral can no longer cover the face; manual abort stays available from a ≥6.5 % drop) is a Phase 0 requirement, still pending.
 
 *This page describes what has been built. Older design notes and research are kept for transparency; where they differ, this page reflects the current state.*
 
