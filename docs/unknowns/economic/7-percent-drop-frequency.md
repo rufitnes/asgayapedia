@@ -5,11 +5,13 @@
 **Last Updated:** 2026-06-18  
 **Contributors Welcome:** Yes
 
+> **Note (2026-12-27):** the shipped thresholds are **≥ 6.5 %** (abort opens) and **≤ 7 %** (claim floor); this brief explores the 7 % drop frequency historically.
+
 ---
 
 ## What We Don't Know
 
-**How often does BCH price drop >7% in remittance-relevant timeframes?**
+**How often does BCH price drop ≥ 6.5 % in remittance-relevant timeframes?**
 
 Specifically:
 - % of 24-hour periods with >7% drop

@@ -10,7 +10,7 @@
 
 Under the payment-first model the sender must not lock BCH *before* paying fiat. So the sender creates a covenant that is **unfunded (awaiting payment)**, and a **BCH seller funds it** once the fiat payment is confirmed. Until then the covenant carries no money — the request is an offer with agreed terms.
 
-The request's **reference** is the **recipient's Cash Account** (`Elena#142`, or the destination address if there is none). It is human-readable *and* it is the **payment concept** the seller's notification bot uses to match a bank notification to the right covenant (see the caveat under [Scale](#scale-a-known-refinement)).
+The request's **reference** is the **bank-reference label** (`Name#NNNN`: the wallet label + the last 4 characters of the public key; Bizum strips the `#`) — or the destination address if there is none. It is human-readable *and* it is the **payment concept** the seller's notification bot uses to match a bank notification to the right covenant (see the caveat under [Scale](#scale-a-known-refinement)).
 
 ## The lifecycle
 
@@ -23,7 +23,7 @@ The request's **reference** is the **recipient's Cash Account** (`Elena#142`, or
 
 Before funding, the seller's app checks:
 
-- **A unique request id** — the **reference** (the recipient's Cash Account; recipient address as fallback). The seller allows **one active fund request per reference**, so a second request cannot create ambiguity. *(No separate id field.)*
+- **A unique request id** — the **reference** (the recipient's bank-reference label; recipient address as fallback). The seller allows **one active fund request per reference**, so a second request cannot create ambiguity. *(No separate id field.)*
 - **The ad still matches** — the request's oracle pubkey, fee, buffer, currency/corridor and payment method must match the ad the seller quoted (guards ad drift).
 - **The price is still above the floor** — funding happens only if
 
@@ -46,7 +46,7 @@ One pending request **blocks the reference** for its window — a bounded wait, 
 
 ### Scale: a known refinement
 
-The reference (the recipient's Cash Account) is **unique per recipient, not per request**, so two senders paying the same recipient **serialize** and share the same concept. Making the reference unique **per request** (e.g. a short nonce in the concept) is a durability refinement for later phases.
+The reference (the bank-reference label) is **unique per recipient, not per request**, so two senders paying the same recipient **serialize** and share the same concept. Making the reference unique **per request** (e.g. a short nonce in the concept) is a durability refinement for later phases.
 
 ## Resolution: the chain is the truth
 

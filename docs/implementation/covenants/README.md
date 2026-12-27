@@ -20,7 +20,7 @@
 ## Five Spending Paths
 
 **1. claim()** - Recipient gets BCH (normal path, requires oracle price)  
-**2. merchantCashout()** - Merchant cash-out with co-signatures (planned H€/HAu minting trigger, Phase 1+)  
+**2. merchantCashout()** - Merchant cash-out with co-signatures (planned HAu minting trigger — conditional Phase 0+ pilot; H€ Phase 1+)  
 **3. refund()** - Sender recovery (anytime, permissionless)  
 **4. abort()** - Emergency exit when price drops ≥6.5% (v2.6 addition)  
 **5. sellerRecoverBuffer()** - Seller buffer recovery (post-expiry, sender offline)
@@ -103,7 +103,7 @@ console.log('Covenant address:', contract.address);
 **See also:**
 - [Recipient Journey](../../user-journeys/remittance/recipient/) - How recipients use the covenant
 - [Wallet Implementation](../android-app/wallet.md) - Creating and claiming covenants
-- [Stability Layer](../android-app/stability-layer.md) - H€/HAu minting from merchant cash-outs
+- [Stability Layer](../android-app/stability-layer.md) - HAu (conditional Phase 0+ pilot) / H€ (Phase 1+) minting from merchant cash-outs
 
 ---
 

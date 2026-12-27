@@ -24,7 +24,10 @@ The decentralised marketplace where BCH sellers and buyers discover each other. 
 A Bitcoin Cash smart contract that locks BCH and releases it only when specific conditions are met. In Asgaya, covenants are used to coordinate multi‑party remittances: a seller funds a covenant after receiving fiat, and the BCH is released when the recipient (and optionally a merchant) co‑signs. The current contract (**v2.7.1**) requires **single-input spends** with exact-output checks; the emergency `abort` also opens when the input cannot cover the face at the current price.
 
 ### Cash Account
-A human‑readable name permanently registered on the BCH blockchain (e.g., `Elena#142`). Cash Accounts serve four simultaneous roles in Asgaya: user identifier, covenant recipient field, payment reference on bank transfers, and bot lookup key. They eliminate the need for phone numbers, email addresses, or long cryptographic addresses.
+A human‑readable name permanently registered on the BCH blockchain (e.g., `Elena#142`). **Considered and not used for identity in Asgaya** — the design uses a **payment alias** instead (no on‑chain registration). A short `Name#NNNN` label (wallet label + last 4 characters of the public key; Bizum strips the `#`) remains as the legacy bank‑reference field.
+
+### Payment alias
+The user's public identity in Asgaya: a chosen display name plus **two payment words** derived deterministically from the BCH address (the same words on mainnet and testnet). It costs nothing, needs no on‑chain registration, works offline, and is not a secret or a recovery phrase. A signed Nostr identity event (kind `30078`, `d=asgaya-identity`) publishes `{name, address}`; the Nostr `npub` is the x‑coordinate of the same BCH key, so the binding is verifiable offline. A collision is the same full alias claimed for a different address.
 
 ### Payment-First Covenant
 The architectural principle that a BCH seller never locks their BCH into a covenant until **after** their bank confirms receipt of the sender’s fiat payment. This eliminates the seller’s capital risk and avoids creating a custodial or money‑transmission relationship.
@@ -39,13 +42,13 @@ The design choice that lets the recipient decide when to claim a remittance, rat
 Extra BCH that a seller locks into a covenant (a 7 % price-drop tolerance; the funding is grossed up ~7.5 % of the face) to protect the recipient and merchant from moderate price drops during the claim window. If BCH drops far enough that the collateral can no longer cover the face value, the covenant aborts and the BCH returns to the sender. The buffer is not a fee—it is the seller’s own capital that returns to them when the covenant settles normally.
 
 ### 3 % Early Warning
-A notification sent to both sender and recipient when the BCH price drops by 3 % from the covenant’s starting price. It warns the recipient to claim soon before a potential 7 % abort. This is a Phase 0 hypothesis, not a guaranteed protection.
+A notification sent to both sender and recipient when the BCH price drops by 3 % from the covenant’s starting price. It warns the recipient to claim soon before a potential abort (≥ 6.5 % drop). This is a Phase 0 hypothesis, not a guaranteed protection.
 
 ### Stability Layer
 The set of mechanisms that allow merchants (and senders) to convert volatile BCH into value‑stable tokens. **Design only, not built.** Phased: **HAu** (gold‑linked) is a conditional **Phase 0+** pilot at merchant cash‑outs from remittance covenants; **H€** and other H‑tokens are **Phase 1+**; **Phase 0 is BCH-only**. It uses pooled AnyHedge contracts and CashTokens to mint gold‑pegged (or, later, EUR‑pegged) tokens.
 
 ### H€ (Hedged Euro)
-A BCH‑native CashToken pegged to the Euro via pooled AnyHedge contracts. 1 H€ is always worth approximately €1. **Phase 1+** (design only, not built). Design: minted at covenant lifecycle endpoints (merchant cash‑out; abort protection is deferred in the Phase 0+ HAu pilot). Bootstrap: founder‑provided long side; later: open long‑side market.
+A BCH‑native CashToken pegged to the Euro via pooled AnyHedge contracts. Designed to be worth approximately €1 (target). **Phase 1+** (design only, not built). Design: minted at covenant lifecycle endpoints (merchant cash‑out; abort protection is deferred in the Phase 0+ HAu pilot). Bootstrap: founder‑provided long side; later: open long‑side market.
 
 ### HAu (Hedged Gold)
 A BCH‑native CashToken pegged to the price of gold (XAU) via pooled AnyHedge contracts. **Conditional Phase 0+ pilot — design only, not built:** minted only when a merchant cashes out a remittance covenant (not a general‑purpose stablecoin). It serves as a non‑fiat stable‑value alternative for merchants who want to escape both BCH volatility and local‑currency depreciation.
@@ -97,7 +100,7 @@ A BCH seller who issues proper invoices for business clients, typically for larg
 ## The Five Gears (Components)
 
 ### Wallet
-The non‑custodial BCH wallet where users hold BCH, register Cash Accounts, create covenants, and sign transactions. It also generates Nostr keys and serves as the identity foundation.
+The non‑custodial BCH wallet where users hold BCH, keep their payment alias and contacts, create covenants, and sign transactions. The same BCH key gives the Nostr identity (`npub` = x-coordinate of the BCH key) and serves as the identity foundation.
 
 ### Bulletin Board
 (see Core Concepts)
@@ -106,7 +109,7 @@ The non‑custodial BCH wallet where users hold BCH, register Cash Accounts, cre
 The encrypted peer‑to‑peer messaging layer used to coordinate between counterparties — payment details (sender ↔ seller), the recipient claim, and the cash‑out sale (recipient ↔ merchant). Messages are sent over public relays but are end‑to‑end encrypted using **NIP‑17 gift‑wrap** (NIP‑44 encryption); it also carries blacklist warnings and covenant‑funded notifications.
 
 ### Notification Bot
-The automation engine running on a passive seller’s device. It intercepts bank/payment notifications, extracts Cash Account references, matches them to unfunded covenants via Electrum, and automatically locks the seller’s BCH into the covenant.
+The automation engine running on a passive seller’s device. It intercepts bank/payment notifications, extracts the bank-reference label, matches it to unfunded covenants via Electrum, and automatically locks the seller’s BCH into the covenant.
 
 ### Stability Layer
 (see Core Concepts)
@@ -172,7 +175,7 @@ A lightweight Bitcoin Cash server that provides blockchain data (UTXOs, transact
 A Bitcoin Cash unspent transaction output that carries a non‑fungible token (CashTokens NFT). In Asgaya, the **on-chain identity anchor** (live on mainnet) is an NFT UTXO whose commitment holds the merchant's essential fields (identity, asset, payment methods, fee); covenants also use NFTs.
 
 ### OP_RETURN
-A Bitcoin Cash script opcode that allows embedding arbitrary data (up to 223 bytes) in a transaction. Used for Cash Account registrations, payment‑info exchange (encrypted), and on‑chain fallback for Nostr messages.
+A Bitcoin Cash script opcode that allows embedding arbitrary data (up to 223 bytes) in a transaction. Used for payment‑info exchange (encrypted), on‑chain fallback for Nostr messages, and the identity anchor (a CashToken NFT).
 
 ### CashTokens
 The native token standard on Bitcoin Cash, enabling both fungible tokens (like H€ and HAu) and non‑fungible tokens (like the Phase-0+ listing anchor and covenant credentials).
@@ -238,7 +241,7 @@ The CashScript SDK class that assembles a signed transaction from inputs (UTXOs)
 The Electrum server implementation Asgaya runs on Pi‑chan (testnet). Ports: 60001 TCP (balance/UTXO/broadcast), 60003 WebSocket (brief covenant UTXO fetch), 60004 WebSocket‑Secure (reserved).
 
 ### Oracle (Asgaya context)
-The price‑feed component that signs exchange‑rate messages (CHECKDATASIG‑verifiable). Asgaya fetches the oracle pubkey at runtime from the oracle API (`/oracle/info`). Oracle signatures are inputs to claim/refund/abort covenant spends.
+The price‑feed component that signs exchange‑rate messages (CHECKDATASIG‑verifiable). The public endpoint is `https://oracle.asgaya.org/oracle/price` (signed 16-byte price + time); the app ships the oracle pubkey and verifies the signature on‑chain. *Development feed — the price may be stale.* Oracle signatures are inputs to claim/refund/abort covenant spends.
 
 ### Testnet3 (testnet)
 A parallel Bitcoin Cash blockchain with worthless coins, used for safe development and validation. All Phase 0 covenant testing happens on testnet3 before mainnet. (Chipnet is a separate testnet used for covenant‑upgrade testing.)
@@ -254,7 +257,7 @@ These terms have been deliberately replaced in the documentation to maintain reg
 | Escrow | Covenant | Escrow implies a central custodian holding funds |
 | Liquidity Provider (LP) | BCH Seller or BCH Buyer | LP was a pre‑covenant role eliminated in May 2026 |
 | Platform | Protocol or Bulletin Board | Asgaya is not a company‑run platform |
-| Account | Cash Account or Wallet | There are no user accounts on a server |
+| Account | Wallet / payment alias | There are no user accounts on a server |
 | Order | Listing | No central order book exists |
 | Trade | Transaction or Exchange | Avoids securities‑law connotations |
 | Buy/Sell BCH | Trade BCH | Regulatory‑safe language for UI |

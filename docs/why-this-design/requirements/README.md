@@ -28,7 +28,7 @@
 - Payment-first covenants (no funds locked by intermediary)
 - Nostr for coordination (encrypted P2P messaging)
 - Signed Nostr listings as bulletin board (no central database; per-merchant identity anchor live on-chain)
-- Cash Accounts as universal identifier (no phone number registry)
+- Payment alias + same-key Nostr identity as universal identifier (no phone registry, no on-chain registration)
 
 ---
 

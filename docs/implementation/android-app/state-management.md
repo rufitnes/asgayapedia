@@ -315,7 +315,7 @@ function trackCovenantState(covenant_id):
     showNotification("Covenant expired, funds returned")
   
   else if blockchain_state.aborted:
-    // Price dropped >7%, covenant aborted
+    // Price dropped ≥6.5%, the sender can abort
     updateCovenantStatus(covenant_id, "aborted")
     showNotification("Covenant aborted (price drop)")
 ```

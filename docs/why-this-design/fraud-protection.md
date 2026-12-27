@@ -40,7 +40,7 @@ When María requests payment details from Isabel's bot, she doesn't just get a b
 {
   "payment_info_response": {
     "account_number": "+34-612-345-678",
-    "reference": "Elena#142",
+    "reference": "Elena#a1b2",
     "amount_exact": "€100.50",
     
     "device_health": {

@@ -204,7 +204,7 @@ if (settings.advancedMode) {
 
 **Nostr monitoring (social layer):**
 
-> **Kinds (2026-09-21):** illustrative pseudocode. Shipped: the **bulletin board** is NIP-99 `kind:30402`; coordination is **NIP-17 DMs** (`kind:1059`). `30078` is **NIP-78** (oracle/blacklist), not a general covenant event.
+> **Kinds (2026-12-27):** illustrative pseudocode. Shipped: the **bulletin board** is NIP-99 `kind:30402`; coordination is **NIP-17 DMs** (`kind:1059`); **payment-identity events** are signed `kind:30078` (`d=asgaya-identity`). Other `30078` uses (oracle/blacklist) are historical.
 
 ```kotlin
 // Publish all refunds to Nostr

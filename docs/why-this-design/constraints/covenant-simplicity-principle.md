@@ -4,6 +4,8 @@
 
 **The Question:** What belongs in the covenant (on-chain), and what belongs in the client (off-chain)?
 
+> **Update (2026-12-27):** the auto-refund scheduling described below is **deferred design** — Phase 0 implements **manual** `refund()`/`abort()`; automatic abort is a Phase 0 requirement still pending. The covenant itself has no price or time checks on `refund()`.
+
 ---
 
 ## What Constrains Us
@@ -61,7 +63,7 @@
 - ✅ Minimal attack surface (less code = easier to audit)
 
 **What the client provides:**
-- ✅ Business rules ("refund after expiry OR price drop >7%")
+- ✅ Business rules ("refund after expiry OR price drop ≥ 6.5 % (abort); claim floor 93 %")
 - ✅ User experience (automatic monitoring, notifications)
 - ✅ Flexibility (update rules without redeploying covenant)
 

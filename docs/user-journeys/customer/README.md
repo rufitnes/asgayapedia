@@ -26,7 +26,7 @@ A customer uses Asgaya to pay a merchant with BCH. **The mechanism depends on wh
 **Flow:**
 1. Merchant tells customer amount (e.g., "€20 for groceries")
 2. Customer opens Asgaya
-3. Customer enters merchant's Cash Account (e.g., `Carlos#187`) and amount
+3. Customer picks the merchant's contact (payment alias, e.g. `Carlos blue river`) and amount
 4. **Customer sends BCH directly to merchant** (standard BCH transaction)
 5. Merchant's wallet receives BCH instantly (0-conf)
 6. Done
@@ -45,7 +45,7 @@ A customer uses Asgaya to pay a merchant with BCH. **The mechanism depends on wh
 **Flow:**
 1. Merchant tells customer amount (e.g., "500,000 VES for groceries")
 2. Customer opens Asgaya: "Pay with Asgaya"
-3. Customer enters merchant's Cash Account and amount
+3. Customer picks the merchant's contact (payment alias) and amount
 4. **Customer creates covenant** (merchant as recipient)
 5. Customer selects passive BCH seller (or app auto-selects best rate)
 6. Customer pays seller (via Bizum, cash, or preferred payment method)

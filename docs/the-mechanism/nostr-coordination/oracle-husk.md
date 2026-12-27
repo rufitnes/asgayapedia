@@ -4,6 +4,8 @@
 
 **Status:** Phase 0 — running on the Raspberry Pi (Pi-chan), integrated with the app (Aug 16, 2026)
 
+> **Update (2026-12-27):** the public oracle endpoint is `https://oracle.asgaya.org/oracle/price` (signed 16-byte price + time); the app ships the oracle pubkey (`0387053e…`) and verifies the signature on-chain. `/oracle/info` is no longer called by the app. **Development feed — the price may be stale**; not for production.
+
 ---
 
 ## The Honest Framing

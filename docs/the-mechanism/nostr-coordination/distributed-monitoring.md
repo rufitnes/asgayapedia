@@ -647,7 +647,7 @@ setInterval(() => {
 4. **Covenant monitoring continues** using stale price (better than halting)
 5. **Resume normal operation** once VWAP or oracle reconnects
 
-**Rationale:** Price rarely moves >7% in one hour. Stale price is acceptable short-term fallback. User alert ensures transparency if degradation persists.
+**Rationale:** Price rarely moves ≥ 6.5 % in one hour. Stale price is acceptable short-term fallback. User alert ensures transparency if degradation persists.
 
 ---
 
@@ -728,7 +728,7 @@ Result:
 - **Avoid losses** → Reputation drops → Signals ignored (attack fails)
 
 **Additional defenses:**
-1. **Limited impact** - Only affects covenants near 7% threshold, most have headroom
+1. **Limited impact** - Only affects covenants near the 6.5 % threshold, most have headroom
 2. **Arbitrageurs profit** - Buy attacker's cheap BCH, sell at market, stabilize VWAP
 3. **Network recovers** - Attack stops when attacker runs out of capital
 4. **Outlier rejection** (optional) - Statistical filtering of extreme prices

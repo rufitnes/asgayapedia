@@ -92,9 +92,8 @@ When price drops 3% (early warning), María sees:
 │                                      │
 │  ⚠️ Price Drop Warning              │
 │                                      │
-│  BCH dropped 3%. Auto-refund will   │
-│  trigger if it drops below ≈€935     │
-│  (7% threshold).                    │
+│  BCH dropped 3%. You can abort if   │
+│  it drops to ≈€935 (a ≥6.5% drop).  │
 │                                      │
 │  No action needed - monitoring.     │
 │                                      │
@@ -298,7 +297,7 @@ Result: €100 value preserved
 - Hybrid weighting during bootstrap (user VWAP + Asgaya oracle)
 
 **Covenant Monitoring**
-- Compares market price against covenant threshold (7% drop)
+- Compares market price against covenant threshold (≥6.5% abort threshold)
 - Detects a crossing and prompts the sender to `abort`
 - Broadcasts alerts to per-covenant channels
 

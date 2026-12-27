@@ -67,9 +67,9 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 
 **v0.2 hybrid architecture (Aug 20-21):** All 4 covenant operations (CREATE/REFUND/CLAIM/ABORT) now build in the WebView and broadcast from Kotlin. WebView is compute-only. Multi-device reliability restored (the WebSocket connection-accumulation bug is eliminated at the root).
 
-**Evidence:** First inter-device claim August 10, 2026 ([TXID](https://github.com/bitcoin-cash-node/bitcoin-cash-node): 193c3c9e5287e13cc56e1401aed55de34db9a375312e052807aea060e58e3d96)
+**Evidence:** First inter-device claim August 10, 2026 ([TXID](https://tbch.loping.net/tx/193c3c9e5287e13cc56e1401aed55de34db9a375312e052807aea060e58e3d96))
 
-**Navigation (2026-10):** the app is organised as **Home · Market · Trade**. **Home** shows the balance plus the active remittance and **Activity/History**; **Market** is the **bulletin board** as a first-class tab — **Buy/Sell**, filter by **asset** and **payment method**, sort by **fee** — where a seller posts and re-prices an ad; **Trade** holds the seller/merchant surfaces. `Advanced` mode now gates the **Trade** tab only (one Home for everyone).
+**Navigation (2026-12):** standard mode shows only **Home** (balance, active remittance, activity/history) — the sender-first surface. `Advanced` mode adds **Market** (the bulletin board: Buy/Sell, filters by asset/payment method, fee sort), **Trade** (seller/merchant surfaces), publish and self-fund.
 
 **See complete flow:** [claim-flow-end-to-end.md](claim-flow-end-to-end.md)
 
@@ -93,7 +93,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 | **Refund (funder≠sender)** | ✅ **E2E-proven** | Sender refunds seller-funded covenant; buffer → seller automatically (Sep 8) |
 | **Nostr coordination (DM)** | ✅ Done | NIP-17 gift-wrapped DMs (NIP-44) via OkHttp; works on cell data. Telegram is now fallback only |
 | **Bulletin board** | ✅ Working (Phase 0) | Nostr (NIP-99) discovery — signed listings cached locally; the per-merchant identity anchor is live on mainnet (on-chain listing enumeration is not supported by Fulcrum) |
-| **Cash Accounts** | ✅ Registered (testnet) | Real `name#number` as the **payment reference** (the bank-notification match key); registered on testnet |
+| **Payment alias + same-key identity** | ✅ Shipped | Display name + two payment words derived from the address; same-key Nostr `npub`; signed identity event (kind `30078`, `d=asgaya-identity`) — no on-chain registration; the bank reference is a short `Name#NNNN` label |
 | **Merchant cash-out flow** | ✅ DONE on-chain | Merchant-first, TXID `05301369...` (Sep 1, 2026); merchant role needs no Telegram (QR/paste, tablet-tested) |
 | **Market tab** (the board) | ✅ Working | The bulletin board as a **first-class tab**: **Buy/Sell**, filter by **asset · payment method**, sort by **fee**; a seller posts and re-prices an ad (Oct 10) |
 | **Card in person** | ✅ Working | A **second physical rail** (alongside cash in person): a Settings toggle + a publish chip + method-specific instructions (Oct 11) |
@@ -142,7 +142,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
    Covenant (permissionless) vs Client (opinionated) separation principle
 
 6. **[wallet.md](wallet.md)** 🔨  
-   Multi-wallet ✅, **Cash Account registration ✅** (real, testnet), HD derivation (Phase 0+)
+   Multi-wallet ✅, BIP39 import/restore ✅ (12–24 words), payment alias + same-key identity ✅ (no on-chain registration)
 
 7. **[notification-bot.md](notification-bot.md)** 🔨  
    Telegram parsing ✅, bank notification parsing (Phase 0+), market price subscription (Phase 0+)
@@ -176,7 +176,7 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 
 **Phase 0+ challenges (deferred):**
 - **Notification bot reliability:** Must not miss payments (seller loses money); RS072 DeviceHealthMonitor addresses this
-- **Cash Account collisions:** `name#number` format disambiguates ✅ (implemented)
+- **Payment-alias collisions:** same full alias on another address is rejected by the signed identity event ✅ (implemented)
 - **Offline queue management:** Queue size limits, stale item expiry (Phase 1+ when offline-first implemented)
 - **Key recovery UX:** Manual WIF import works; BIP39 seed phrase is Phase 0+ UX win
 
@@ -252,6 +252,6 @@ Asgaya implements peer-to-peer Bitcoin Cash remittances with **no backend server
 
 ---
 
-**Last updated:** 2026-10-12 (Market tab, card rail, multi-currency)  
-**Status:** Phase 0 in progress (covenant flow proven, integration ongoing)  
+**Last updated:** 2026-12-27 (sender-first flow, contacts, BIP39, payment alias, same-key identity)  
+**Status:** Phase 0 — the board and the direct sale are live on mainnet; the covenant remittance and the sender-first app are on testnet3  
 **Evidence:** First inter-device claim TXID 193c3c9e5287e13cc56e1401aed55de34db9a375312e052807aea060e58e3d96

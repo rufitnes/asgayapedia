@@ -141,7 +141,7 @@ Result:
 **Covenant funded but expired/aborted:**
 ```
 Steps 1-4: María pays, seller locks BCH
-Step 5 doesn't happen: Recipient never claims OR BCH drops >7% (covenant aborts)
+Step 5 doesn't happen: Recipient never claims OR BCH drops ≥ 6.5 % (the sender can abort)
 
 Result:
 ✓ BCH returns to María automatically (covenant refund works)
@@ -291,7 +291,7 @@ Evidence required (select one):
 ```
 
 **Public data (visible to all):**
-- Target Cash Account (Elena#142)
+- Target (bank-reference label, e.g. `Elena#a1b2`)
 - Evidence hash (proves evidence exists without revealing details)
 - Basic transaction info (amount, currency, payment method)
 
@@ -558,7 +558,7 @@ María receives refund
 
 When a blacklist event is posted:
 
-- ✅ Target Cash Account (Elena#142)
+- ✅ Target (bank-reference label, e.g. `Elena#a1b2`)
 - ✅ Amount (€100)
 - ✅ Currency (EUR)
 - ✅ Payment method (Bizum)
@@ -613,7 +613,7 @@ When a blacklist event is posted:
 **Dispute Listener Bot (Active Buyer):**
 - Monitors covenant status continuously
 - If covenant expires AND payment was sent → posts blacklist event with evidence
-- Includes: payment notification, amount, timestamp, seller Cash Account
+- Includes: payment notification, amount, timestamp, bank-reference label
 - Updates local reputation cache to avoid transacting with blacklisted users
 - Fully automatic—buyer doesn't need to manually report
 

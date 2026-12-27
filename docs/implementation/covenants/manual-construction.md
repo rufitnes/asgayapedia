@@ -67,7 +67,7 @@ This bytecode is **static and shared** across all v2.7.1 covenants. It implement
 - Claim path (recipient + oracle signature)
 - Merchant cashout path (recipient + merchant + oracle)
 - Refund path (sender, anytime)
-- Abort path (sender, on ≥6.5% price drop → H€ mint)
+- Abort path (sender, on ≥6.5% price drop or underfunded input → BCH to sender; no H-token mint in Phase 0)
 - Seller recovery path (funder + oracle, after expiry)
 
 **Complete script:** 150 bytes (params) + 367 bytes (bytecode) = **517 bytes**
@@ -134,7 +134,7 @@ val params = CovenantBuilder.CovenantParams(
     senderPubkey = senderKey.publicKey,
     recipientPubkey = recipientKey.publicKey,
     sellerPubkey = sellerKey.publicKey,
-    oraclePubkey = fetchOraclePubkey(),  // Fetched at runtime from the oracle's /oracle/info
+    oraclePubkey = fetchOraclePubkey(),  // OracleEndpoint.PUBKEY (https://oracle.asgaya.org/oracle/price)
     fiatCents = 10000,                 // €100.00
     expiryOracleTime = currentTime + 8.hours,
     initialBchPriceInCents = 65000,    // €650/BCH
@@ -205,7 +205,7 @@ If script hashes match, construction is correct. Address format differences (And
 
 ⚠️ **Private key storage:** WIF keys stored in SharedPreferences (plaintext for testing)  
 ⚠️ **Parameter validation:** Malformed params produce invalid covenants  
-⚠️ **Oracle pubkey:** fetched dynamically from the oracle (`/oracle/info`).  
+⚠️ **Oracle pubkey:** the app ships the oracle pubkey (from the public endpoint `https://oracle.asgaya.org/oracle/price`; *development feed — price may be stale*).  
 ⚠️ **Network flag:** IS_TESTNET toggle—double-check before mainnet  
 
 **Production TODO:**

@@ -9,7 +9,7 @@
 
 ## What We Don't Know
 
-**When covenant aborts (>7% price drop), do sellers use the received fiat to buy BCH at the dip price?**
+**When the sender aborts (BCH drops ≥ 6.5 %), do sellers use the received fiat to buy BCH at the dip price?**
 
 We have no empirical data on:
 - What fraction of sellers buy the dip after aborts (0%? 50%? 100%?)

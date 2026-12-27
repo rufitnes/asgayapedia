@@ -63,7 +63,7 @@ Carlos runs a grocery store. VES loses 5 % per week. He needs stable value to pr
 
 ### 2. María (Sender) & Elena (Recipient) — Pure Active Users
 
-María sends €100 to Elena. She opens the app, enters `Elena#142`, selects the cheapest seller, and pays via Bizum. The app handles the rest. Elena gets a notification, decides to cash out, picks the nearest merchant from the bulletin board, walks over, gets cash, and buys groceries. Both are pure active users—no listings needed.
+María sends €100 to Elena. She opens the app, picks Elena's contact (payment alias), selects the cheapest seller, and pays via Bizum. The app handles the rest. Elena gets a notification, decides to cash out, picks the nearest merchant from the bulletin board, walks over, gets cash, and buys groceries. Both are pure active users—no listings needed.
 
 ### 3. Isabel (Passive Seller — Arbitrageur)
 

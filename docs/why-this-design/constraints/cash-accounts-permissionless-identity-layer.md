@@ -1,5 +1,7 @@
 # Cash Accounts: The Permissionless Identity Layer
 
+> **⚠️ Superseded (2026-12-27) — we chose a payment alias instead.** This page is the earlier design record (Cash Accounts as identity). The shipped identity is a **payment alias** (display name + two payment words derived from the BCH address) + **same-key Nostr** (`npub` = x-coordinate of the BCH key) + a signed kind-`30078` identity event (`d=asgaya-identity`) — **no on-chain registration**, no cost, works offline. A Cash Account holder can reuse the name part + the two payment words. The bank-reference field keeps a short legacy `Name#NNNN` label. See [The Wallet](../../the-mechanism/wallet/README.md) and the [glossary](../../glossary.md).
+
 **The Constraint:** Identity vs privacy, usability vs anonymity
 
 **The Question:** How do users identify each other without phone numbers, email addresses, or centralized registries?

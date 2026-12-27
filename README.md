@@ -79,16 +79,16 @@ Mercar is live on Bitcoin Cash **mainnet**: the **web board**, the **identity an
 
 ## Current status
 
-**Phase 0 — the board and the app, live on mainnet.** Last update: **December 11, 2026.**
+**Phase 0 — the board and the app, live on mainnet.** Last update: **December 27, 2026.**
 
 - ✅ **Mercar Asgaya (the board)** — a public index of signed NIP-99 ads, an on-chain identity anchor per merchant, a private payment chat and a direct settlement; live on mainnet.
 - ✅ **The first mainnet sale** — €5 by Bizum became 0.02759381 BCH in the buyer's wallet (21 Nov 2026); the flow is on [mercar.asgaya.org/flow.html](https://mercar.asgaya.org/flow.html).
 - ✅ **Wallets** — Cashonize, Paytaca and Selene over WizardConnect.
-- ✅ **Covenant v2.7.1** — five spending paths; testnet3 (the remittance research).
-- ✅ **Identity** — the same key for Nostr and BCH; the merchant keeps the key.
+- ✅ **Covenant v2.7.1** — five spending paths; testnet3 (the remittance research). `abort` opens at ≥6.5% drop or when the input cannot cover the face.
+- ✅ **Identity** — a **payment alias** (display name + two words derived from the address) and a **same-key Nostr** `npub`, with a signed identity event; no on-chain registration. The merchant's identity anchor is separate and live on mainnet.
+- ✅ **Sender experience (AsgayaHusk)** — the sender-first remittance flow, contacts (share/QR), BIP39 recovery phrase (12–24 words).
 - ✅ **Signed oracle / notification bot** — the price feed and the seller's bank app parsed locally.
-- 📋 **The sender experience (AsgayaHusk)** — the current focus: the lowest friction for the people who send money.
-- 📋 **Stability layer** — *planned*.
+- 📋 **Stability layer** — *not built.* **HAu** (gold-linked) is a conditional **Phase 0+** pilot at merchant cash-outs; **H€** is Phase 1+.
 
 The honest limits: the **covenant remittance** is testnet research; the board's direct sale is the mainnet product. The stability layer is not built; some research questions are open (36 structured unknowns).
 

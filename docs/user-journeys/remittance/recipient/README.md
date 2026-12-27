@@ -105,7 +105,7 @@ The covenant doesn't care. It's just BCH with programmable spending conditions.
 ### 5. Meet at Carlos's Store
 - Elena arrives at grocery store
 - Elena tells Carlos: "I want to cash out a remittance"
-- Carlos opens Asgaya app, types `Elena#123`
+- Carlos opens Asgaya app, picks Elena's contact (payment alias)
 - App shows Elena's pending covenant (€100 worth of BCH)
 - Carlos taps "Accept cash-out"
 
@@ -169,7 +169,7 @@ This creates a self-sustaining liquidity cycle where recipients graduate into tr
 
 ### Benefits
 - **95% cheaper** than Western Union (total fees)
-- **No KYC** - just uses Cash Account (BCH address + name)
+- **No KYC** - uses a payment alias (BCH address + name), with no on-chain registration
 - **Fast** - 35 minutes vs 1-2 days
 - **Flexible** - can keep BCH or cash out
 - **Local economy** - supports Carlos's business, not foreign bank
@@ -313,7 +313,7 @@ This creates a self-sustaining liquidity cycle where recipients graduate into tr
   ↓
 6. Travel to Carlos's store (2km, 15 min)
   ↓
-7. Tell Carlos "Cash out remittance" → Carlos types Elena#123
+7. Tell Carlos "Cash out remittance" → Carlos picks Elena's contact (payment alias)
   ↓
 8. Carlos taps "Accept cash-out" → Hands 45,000 VES
   ↓
@@ -364,7 +364,7 @@ If María sends money every month, Elena can optimize:
 
 **For rationale, see:**
 - [Why Covenants?](../../../why-this-design/constraints/asgaya-remittances-inefficient-by-design.md) - Constraint #1: Inefficient by Design
-- [Why Cash Accounts?](../../../why-this-design/constraints/cash-accounts-permissionless-identity-layer.md) - Constraint #3: Permissionless Identity
+- [Identity design: payment alias (Cash Accounts considered)](../../../why-this-design/constraints/cash-accounts-permissionless-identity-layer.md) - Constraint #3: Permissionless Identity
 - [Why Reputation On-Chain?](../../../why-this-design/constraints/reputation-on-chain-not-central-database.md) - Constraint #5: On-Chain Reputation
 
 ---

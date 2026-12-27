@@ -60,7 +60,7 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 **1. Capital Preparation**
 - Buy €500-€1,500 worth of BCH
 - Set up business bank account or use personal (Santander)
-- Install Asgaya wallet, create Cash Account: `Isabel#256`
+- Install Asgaya wallet, set up a payment alias (e.g. `Isabel green river`)
 
 **2. Post Passive Listing**
 - Amount: Up to €500/transaction (can scale later)
@@ -71,7 +71,7 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 
 **3. Enable Built-in Automation**
 - App monitors bank notifications for incoming payments
-- Auto-matches payments to covenants via Cash Account reference
+- Auto-matches payments to covenants via the bank-reference label
 - Auto-funds covenant when payment confirmed
 - Auto-replenishes BCH from exchange (Kraken integration)
 
@@ -92,19 +92,19 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 #### 10:01 AM: App Coordinates via Nostr
 - Isabel's app automatically sends Nostr message with payment details:
   - Phone number: +34 600 123 456 (for Bizum)
-  - Reference: `Elena#142` (critical for matching)
+  - Reference: `Elena#a1b2` (critical for matching)
   - Amount: €101 (€100 + €1 fee)
   - Expiry: 1 hour
 
 #### 10:05 AM: María Pays via Bizum
 - María opens banking app
 - Sends €101 to Isabel's phone number via Bizum
-- Reference: `Elena#142`
+- Reference: `Elena#a1b2`
 
 #### 10:05:30 AM: Isabel's App Detects Payment
 - App monitors bank notifications (SMS + API webhook)
-- Detects: €101 received with reference `Elena#142`
-- Matches to covenant using Cash Account lookup
+- Detects: €101 received with reference `Elena#a1b2`
+- Matches the bank reference to the pending covenant
 - Verifies: Amount correct, reference matches, within expiry
 
 #### 10:06 AM: App Funds Covenant
@@ -195,17 +195,17 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 
 ## What Happens When...
 
-### Covenant Aborts (BCH Drops >7%)
+### Covenant Aborts (BCH drops ≥ 6.5 %)
 
 **Timeline:**
 
 1. Isabel receives €101 fiat via Bizum
 2. Isabel locks €107 worth of BCH at €100k/BTC (e.g., 0.00107 BTC)
 3. BCH crashes to €92k/BTC (-8% drop)
-4. Covenant automatically aborts (>7% threshold)
+4. The sender can `abort()` (threshold: ≥ 6.5 % drop; sender-signed — manual in Phase 0)
 
 **Result:**
-- BCH returns to María's wallet (sender protected)
+- BCH returns to María's wallet — at its current value, not the original fiat amount
 - Isabel gets back the BCH she locked: 0.00107 BTC
 - Isabel's BCH now worth: €98.44 (vs €107 when locked)
 - **But:** Isabel already has €101 fiat (received at start)
@@ -320,7 +320,7 @@ A trader is someone who operates as BOTH buyer and seller, earning fees by provi
 **For rationale, see:**
 - [Why 7% Buffer?](../../why-this-design/constraints/7%-volatility-buffer-value-guaranteed-delivery.md) - Constraint #2: Value-Guaranteed Delivery
 - [Why Payment-First?](../../why-this-design/constraints/asgaya-remittances-inefficient-by-design.md) - Constraint #1: Inefficient by Design (seller gets fiat before locking BCH)
-- [Why Cash Accounts?](../../why-this-design/constraints/cash-accounts-permissionless-identity-layer.md) - Constraint #3: Permissionless Identity
+- [Identity design: payment alias (Cash Accounts considered)](../../why-this-design/constraints/cash-accounts-permissionless-identity-layer.md) - Constraint #3: Permissionless Identity
 
 ---
 

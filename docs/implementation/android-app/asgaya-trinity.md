@@ -102,7 +102,7 @@ covenantWebView.createCovenant(
     senderPubkey = myWallet.pubkey,
     recipientPubkey = recipientPubkey,
     sellerPubkey = seller.pubkey,
-    oraclePubkey = fetchOraclePubkey(),  // From Pi-chan oracle /oracle/info (no hardcoded keys)
+    oraclePubkey = fetchOraclePubkey(),  // OracleEndpoint.PUBKEY (public oracle: oracle.asgaya.org)
     eurCents = 10000,
     expiryTime = now + 8.hours,
     initialPrice = oracle.getCurrentPrice(),
@@ -224,7 +224,7 @@ class CovenantNotificationListener : NotificationListenerService() {
 
 ### Nostr Coordination (✅ implemented — NIP-17)
 
-> **Update (2026-09-16):** the implemented design uses **NIP-17 gift-wrapped DMs** (`kind-14 → kind-13 → kind-1059`) carrying **transport-agnostic tag blocks** (`[FUND_COVENANT]`, `[COVENANT_V25]`, `[BCH_FOR_SALE]`, `[BCH_PURCHASE_COSIGN]`, `[SIGNED_TX]`). The **NIP-78 event (kind 30078) below is historical** — it was considered and not shipped. See [nostr.md](./nostr.md).
+> **Update (2026-12-27):** the implemented coordination uses **NIP-17 gift-wrapped DMs** (`kind-14 → kind-13 → kind-1059`) carrying **transport-agnostic tag blocks** (`[FUND_COVENANT]`, `[COVENANT_V25]`, `[BCH_FOR_SALE]`, `[BCH_PURCHASE_COSIGN]`, `[SIGNED_TX]`). `kind:30078` is now used for **signed payment-identity events** (`d=asgaya-identity`); the NIP-78 event below (oracle/blacklist) is **historical** — superseded by NIP-17. See [nostr.md](./nostr.md).
 
 **Why Nostr next?**
 - Decentralized (no Telegram dependency)

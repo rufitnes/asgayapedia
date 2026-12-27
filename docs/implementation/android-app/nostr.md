@@ -75,27 +75,23 @@ Nostr enables María and Isabel to coordinate payment details privately:
 - **Private key (nsec):** Signs messages, proves identity
 - **Public key (npub):** Receives messages, shown to others
 
-**Derivation from wallet:**
+**Derivation from wallet (same-key):**
 ```
 function getNostrKeys():
-  // Derive from wallet seed (same entropy as BCH keys)
-  wallet_seed = getWalletSeed()
-  nostr_private_key = deriveNostrKey(wallet_seed, path="m/44'/1237'/0'/0/0")
-  nostr_public_key = getPublicKey(nostr_private_key)
-  
+  // Same-key identity: npub = x-coordinate of the BCH compressed public key
+  // (BIP-340 x-only). The BCH key (WIF) signs Nostr events directly;
+  // the private key is normalized to even-y (BIP-340).
   return {
-    private_key: nostr_private_key,  // Keep secret
-    public_key: nostr_public_key     // Share in listings
+    npub: bchPublicKeyHex[2:],   // 32-byte x-coordinate, hex (bech32 npub1...)
+    nsec: wifNormalized          // same key, bech32 nsec1...
   }
 ```
-
-**Why derive from wallet?** One seed phrase backs up everything (BCH + Nostr)
 
 **Encoding:**
 - Private key: `nsec1...` (bech32 format)
 - Public key: `npub1...` (bech32 format)
 
-> **Phase 0 note:** today the app generates one **Nostr key per wallet** (stored alongside it). Deriving it from the wallet seed (path `m/44'/1237'/0'/0/0`) is the planned direction so a single seed phrase backs up BCH + Nostr.
+> **Phase 0 note:** shipped (Dec 2026) — **same-key** (derivation tag `same-key-v1`): the npub is the x-coordinate of the BCH public key, so the binding is verifiable offline. Old random/test-key mappings migrate automatically. (A future `HD_DERIVED` path without a WIF would fall back to a random key until HD Nostr derivation exists.) The seed-derivation path `m/44'/1237'/0'/0/0` above is **not** the shipped method.
 
 ---
 

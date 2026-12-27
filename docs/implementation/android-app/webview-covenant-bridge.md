@@ -436,7 +436,7 @@ val covenantWebView = CovenantWebView(this)
 
 // Create covenant
 // NOTE: Since Aug 16, 2026 the oracle pubkey is fetched dynamically
-// (fetchOraclePubkey() → GET {ORACLE_URL}/oracle/info), never hardcoded.
+// (oracle pubkey from OracleEndpoint.PUBKEY; public oracle: https://oracle.asgaya.org/oracle/price)
 covenantWebView.createCovenant(
     senderPubkey = "02abc123...",
     recipientPubkey = "03def456...",

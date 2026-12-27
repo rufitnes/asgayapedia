@@ -85,7 +85,7 @@ not real reputation.
 | **WizardConnect** | the wallet connection for the anchor and the listing | [`wizardconnect.js`](./wizardconnect.js) |
 | **CashScript / the anchor** | the genesis CashToken NFT and its commitment | [`anchor.js`](./anchor.js) |
 | **Electrum (public WebSockets)** | the on-chain verification of the anchor | [`electrum.js`](./electrum.js) |
-| **AsgayaHusk (Android)** | the merchant's device: the on-device anchor and the payment chat | [the app](../asgaya/knowledge/research_code/AsgayaHusk-v0.2) |
+| **AsgayaHusk (Android)** | the merchant's device: the on-device anchor and the payment chat | [the app](../code/asgayahusk/) |
 
 ## Networks
 

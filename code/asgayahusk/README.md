@@ -1,5 +1,7 @@
 # Asgaya Husk - Phase 0 Wallet App
 
+> **📌 Snapshot (pre-BLAZE baseline, 2026-11-11).** This folder is the frozen research-code snapshot; the status notes below are from July–August 2026 and do **not** reflect the current app (BIP39 import, payment alias, same-key Nostr identity, sender-first flow, covenant v2.7.1). See [`code/README.md`](../README.md) and the public docs at <https://docs.asgaya.org>.
+
 **Status:** Active Development (Testnet3 Testing)  
 **Purpose:** Mobile wallet for claiming BCH covenants, Phase 0 proof-of-concept  
 **Based on:** BizumParser notification listener (proven coordination layer)

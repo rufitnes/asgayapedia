@@ -9,7 +9,7 @@ After identifying requirements, we faced design constraints - trade-offs where n
 
 1. **Economic:** Payment-first model is "inefficient" but enables compliance
 2. **Technical:** the buffer guarantees delivered value; payment-first provides money velocity
-3. **Social:** Cash Accounts provide identity without intermediaries
+3. **Social:** Payment alias + same-key Nostr identity provide identity without intermediaries or on-chain data
 4. **Scaling:** Automation vs control (passive mode)
 5. **Trust:** Reputation on-chain vs central database
 6. **Expansion:** Speed vs safety (progressive payment rollout)
@@ -30,10 +30,9 @@ After identifying requirements, we faced design constraints - trade-offs where n
 **Decision:** A 7% buffer (99.45% success, RS062) is funded with the covenant  
 **Why:** It enables **value-guaranteed delivery** by **deferring price discovery**: the price is not fixed at funding but later — at `claim()` (the recipient, at some future point), at `expiry()` (~8 hours), or at `refund()`. The funder has already been paid; when the UTXO is split, the funder gets back whatever is left of the buffer. *(Money velocity comes from payment-first — constraint 1; the two are intimately related.)*
 
-### 3. [Cash Accounts: Permissionless Identity Layer](./cash-accounts-permissionless-identity-layer.md)
+### 3. [Cash Accounts: Permissionless Identity Layer](./cash-accounts-permissionless-identity-layer.md) *(superseded — payment alias, 2026-12-27)*
 **Trade-off:** Identity vs privacy, usability vs anonymity  
-**Decision:** On-chain names (`Elena#142`) for bank concept-field compatibility  
-**Why:** Blends into bank statements, no central registry, human-readable — and a **compliance payoff**: with Cash Accounts there is **no backend to run** (the blockchain is the database), and the bank statement's concept field lines up acceptably with the app, which is what lets BCH sellers automate covenant funding.
+**Decision (superseded):** We evaluated on-chain names (`Elena#142`) for bank concept-field compatibility and **chose a payment alias instead** (name + two payment words derived from the address; same-key Nostr `npub`; signed kind-`30078` identity event). No on-chain registration, no cost, offline. Cash Accounts remain a compatible edge case (reuse the name + two payment words). The short legacy `Name#NNNN` bank-reference label stays for bank concept fields.
 
 ### 4. [Passive Mode: Bot Automation (Not Manual Trading)](./passive-mode-bot-automation.md)
 **Trade-off:** Control vs scaling  

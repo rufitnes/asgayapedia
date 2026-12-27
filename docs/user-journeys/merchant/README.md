@@ -39,7 +39,7 @@ Carlos is not just a BCH buyer — he's a **triple-dip profit machine**:
 
 ## One-Time Setup (5 minutes)
 
-1. **Install & create identity** — Asgaya wallet + a Cash Account (`Carlos#487` — the payment reference).
+1. **Install & create identity** — Asgaya wallet + a payment alias (display name + two payment words from the address; the bank reference is a short `Name#NNNN` label).
 2. **Post a listing** (bulletin board, over Nostr): asset, payment method (cash in person for Phase 0), fee, limits, location, hours.
 3. **Set your float** — you **don't need to hold much BCH** (see *Safety*). A small float plus on-demand replenishment is the design, not a limitation.
 4. **Set accept/reject preferences** — e.g. a daily cap; you can decline a request when your VES register is low.

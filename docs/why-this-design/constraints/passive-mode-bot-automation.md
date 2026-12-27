@@ -37,7 +37,7 @@ Two modes for marketplace participants:
 5. Seller earns fee without manual intervention
 
 **How active mode works:**
-1. Sender opens app: "Send €100 to Elena#142"
+1. Sender opens app: "Send €100 to Elena gold canyon"
 2. App queries bulletin board for available sellers
 3. Sender picks best option, pays via Bizum
 4. Done (no listing needed)

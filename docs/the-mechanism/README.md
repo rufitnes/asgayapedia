@@ -24,7 +24,7 @@ becomes unnecessary. **Success means we disappear.**
 
 | Gear | What it does |
 |------|--------------|
-| ⚙️ **Wallet** | Where users hold BCH and establish identity (Cash Accounts replace phone numbers) |
+| ⚙️ **Wallet** | Where users hold BCH and establish identity (payment alias + same-key Nostr identity replace phone numbers; no on-chain registration) |
 | ⚙️ **Bulletin Board** | Where buyers and sellers find each other (permissionless listings — anyone can read) |
 | ⚙️ **Nostr** | How they coordinate payment details (encrypted P2P messaging) |
 | ⚙️ **Notification Bot** | How it runs automatically (the killer feature — set and forget) |
@@ -34,7 +34,7 @@ becomes unnecessary. **Success means we disappear.**
 
 ## A Complete Transaction (€100 Spain → Venezuela)
 
-1. **Wallet:** María opens her wallet, enters Elena’s Cash Account (`Elena#142`).
+1. **Wallet:** María opens her wallet, picks Elena’s contact (payment alias, e.g. `Elena gold canyon`) — her address, alias and same-key `npub` are in the contact.
 2. **Covenant:** María creates a covenant (smart contract) specifying the terms.
 3. **Bulletin Board:** The app queries the bulletin board (Nostr listings) and finds a seller accepting Bizum.
 4. **Nostr:** María selects a seller and receives the payment instructions.
@@ -103,7 +103,7 @@ respect.
 ---
 
 **Authors:** Suso + Claude Sonnet 4.5 (Coordination) + TightDS (DeepSeek)  
-**Updated:** 2026-10-07
+**Updated:** 2026-12-27
 
 ---
 

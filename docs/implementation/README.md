@@ -10,8 +10,8 @@
 ## Current Status
 
 **Phase:** Phase 0 — the board and the direct sale on mainnet; the covenant on testnet3.  
-**Last Update:** December 11, 2026  
-**Current milestone:** the Mercar board, the on-chain identity and a direct €5 Bizum → BCH sale on mainnet (21 Nov). The covenant remittance is the research rail; the next focus is the sender experience.
+**Last Update:** December 27, 2026  
+**Current milestone:** the Mercar board, the on-chain identity and a direct €5 Bizum → BCH sale on mainnet (21 Nov); the sender-first app (BIP39, contacts, payment alias/same-key identity) on testnet3; the covenant remittance is the research rail.
 
 **Production-Proven Capabilities:**
 - ✅ **Covenant v2.7.1** - 5 paths; atomic single-input spends + abort escape (offline 6/6); validated on testnet3
@@ -36,7 +36,7 @@
   - CREATE ~100ms, covenant ops ~200ms, zero WebSocket connections on critical path
   - Multi-device bug (WebSocket connection accumulation) eliminated at the root
 - ✅ **WebView Integration** - Compute-only (CashScript build/sign); broadcast moved to Kotlin (Aug 20)
-- ✅ **Oracle Husk (Pi-chan)** - Running at `<oracle-host>:3001`, oracle pubkey fetched at runtime from `/oracle/info`
+- ✅ **Oracle** — public endpoint `https://oracle.asgaya.org/oracle/price` (signed 16-byte price + time); the app ships the oracle pubkey and verifies the signature on-chain. *Development feed — the price may be stale.*
 - ✅ **Timeout & Lifecycle Handling** - `withTimeout()` + ViewModel migration (RS083); stuck "Sending..." bug resolved (Aug 17-20)
 - ✅ **Merchant Cashout (Merchant-First)** - **Production-proven on-chain** (Sep 1, 2026)
   - Merchant pre-signs first (fresh oracle at counter → protects 0.5% margin)

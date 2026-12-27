@@ -40,7 +40,7 @@ A sender is someone who wants to send money to another Asgaya user. In Asgaya's 
 
 ### 1. Open Wallet & Enter Recipient
 - María opens her Asgaya wallet
-- Enters Elena's Cash Account: `Elena#142`
+- Picks Elena's contact (payment alias, e.g. `Elena gold canyon`)
 - Specifies amount: €100
 
 ### 2. Create Covenant
@@ -62,7 +62,7 @@ A sender is someone who wants to send money to another Asgaya user. In Asgaya's 
 - Via Nostr: Isabel sends encrypted payment instructions **with device health status**:
   - **Name:** Isabel Rodríguez (prevents false accusations, enables self-dealing detection)
   - **Phone:** 654321098
-  - **Concepto:** Elena142 (app uses fuzzy match to parse Cash Account - no # symbol allowed in Bizum)
+  - **Concepto:** the bank-reference label (Name + last 4 of the public key; Bizum strips the #, e.g. `Elenaa1b2`)
   - **Amount:** €100.50
   - **Device health:** ✅ Bank app installed, enabled, battery 67% charging (seller ready)
 
@@ -81,7 +81,7 @@ If Isabel's payment info matches blacklist hashes (name/phone/IBAN from previous
 ### 6. Seller's App Detects Payment & Locks BCH
 - Isabel's app monitors bank notifications (built-in automation)
 - Detects payment with reference `Elena142`
-- Matches to covenant using Cash Account lookup
+- Matches the bank reference to the pending covenant
 - **Locks €107 of Isabel's own BCH** from her inventory into covenant (€100 face value + €7 volatility buffer)
 - *(The full request → funding → resolution flow — Isabel's pre-funding checks, the pay-by window, and how the covenant ends — is in [The Fund-Request Lifecycle](../../../the-mechanism/fund-request-lifecycle.md).)*
 
@@ -104,7 +104,7 @@ If Isabel's payment info matches blacklist hashes (name/phone/IBAN from previous
 
 ### 1. Open Wallet & Enter Recipient
 - María opens her Asgaya wallet
-- Enters Elena's Cash Account: `Elena#142`
+- Picks Elena's contact (payment alias, e.g. `Elena gold canyon`)
 - Specifies amount: €100
 
 ### 2. Create Covenant
@@ -247,36 +247,36 @@ If Isabel's payment info matches blacklist hashes (name/phone/IBAN from previous
 
 **How the EUR-denominated covenant works:**
 
-Isabel receives €100.50 fiat (locked - this is her revenue regardless of BCH price). Isabel locks €107 worth of her own BCH into the covenant. The covenant promises **€100 worth of BCH** at claim time (not a fixed BCH amount).
+Isabel receives €100.50 fiat (locked - this is her revenue regardless of BCH price). Isabel locks ~€107 worth of her own BCH into the covenant (the face plus a ~7.5 % buffer). The covenant promises **€100 worth of BCH** at claim time (not a fixed BCH amount).
 
 - **If BCH rises:** Fewer BCH needed to satisfy €100, surplus returns to Isabel
-- **If BCH drops <7%:** Buffer absorbs loss, €100 still delivered to Elena
-- **If BCH drops >7%:** Covenant aborts (protects Elena from tail risk)
+- **If BCH drops up to 7 %:** Buffer absorbs the loss; `claim`/`merchantCashout` still pay €100 to Elena
+- **If BCH drops ≥ 6.5 %:** the sender can **abort** (see below)
 
-**Isabel's risk:** Limited to 7% buffer volatility. **Isabel's profit:** €0.50 fiat (locked).
+**Isabel's risk:** Limited to the buffer. **Isabel's profit:** €0.50 fiat (locked).
 
 **Scenario:** Price drops 10% before Elena claims (covenant funded, but Elena delays)
 
 **What happens:**
 
-**If drop <7%:** Buffer absorbs the volatility
-- Isabel locked 107% collateral (€107 worth of BCH)
-- 7% volatility buffer absorbs typical swings
+**If drop ≤ 7 %:** Buffer absorbs the volatility
+- Isabel locked ~107% collateral (€107 worth of BCH)
+- The buffer absorbs typical swings
 - Covenant delivers €100 worth to Elena
 - Unused buffer returns to Isabel
 
-**If drop >7%:** Covenant aborts to protect Elena and María
-- **Who's at risk:** Elena and María (volatility exposure they didn't choose)
-- **Who's NOT at risk:** Isabel has €100.50 fiat - can buy back the same 0.107 BCH for less than €100.50 (keeps profit even after >7% drop)
+**If drop ≥ 6.5 %:** the sender can `abort()` from the app
+- **Who's at risk:** the sender (María): the remaining BCH comes back **at its current value, not the original fiat amount**
+- **Who's NOT at risk:** Isabel has €100.50 fiat (keeps the fee)
 - **What happens:**
-  - BCH locked → María's wallet
-  - If María chooses to stabilise (design; Phase 0+ HAu pilot, not built): App offers "Mint HAu to preserve €100 value?" (if the pool has capacity)
-  - If pool exhausted or María declines: María holds BCH (accepts volatility)
-- María can still send HAu to Elena (Phase 0+ pilot; H€ Phase 1+)
+  - The sender calls `abort()` (sender-signed; needs the device). The remaining BCH returns to María's wallet
+  - If María's device is offline, the price may move further before she can act — the payout is whatever the covenant holds then
+  - In the conditional Phase 0+ pilot the merchant could hold HAu; the sender's abort protection is deferred (H€ is Phase 1+)
+- **Thresholds:** `claim`/`merchantCashout` work while the price is ≥ 93 % of the initial quote (a drop of up to 7 %); `abort()` opens at ≤ 93.5 % (a drop of ≥ 6.5 %) or when the covenant cannot cover the face. Between 6.5 % and 7 % both work. `refund` has no price floor.
 
 **-3% Early Warning System (Hypothesis):**
-When BCH drops 3%, both Elena and María get notifications with urgency based on bull pool status:
-- **Pool healthy:** "Price dropped 3% - claim soon to avoid >7% abort"
+When BCH drops 3%, both Elena and María get notifications:
+- **Pool healthy:** "Price dropped 3% - claim soon to avoid ≥6.5% abort"
 - **Pool exhausted:** "⚠️ URGENT: No HAu available. Cash out before ≥6.5% drop or risk volatility"
 
 **Hypothesis:** This warning prevents procrastination and reduces abort rate (untested in Phase 0).
@@ -298,7 +298,7 @@ When BCH drops 3%, both Elena and María get notifications with urgency based on
 **Scenario:** María can't receive payment instructions via Nostr.
 
 **Phase 0 Resolution:**
-- App tries multiple relays (decentralized)
+- The current app uses a public Nostr relay (`wss://relay.asgaya.org`); the protocol allows any relay
 - If all fail, María can cancel covenant and try another seller
 - Simple fail-safe: pick different seller
 
@@ -344,7 +344,7 @@ When BCH drops 3%, both Elena and María get notifications with urgency based on
 
 **For rationale, see:**
 - [Why Payment-First?](../../../why-this-design/constraints/asgaya-remittances-inefficient-by-design.md) - Constraint #1: Inefficient by Design
-- [Why Cash Accounts?](../../../why-this-design/constraints/cash-accounts-permissionless-identity-layer.md) - Constraint #3: Permissionless Identity
+- [Identity design: payment alias (Cash Accounts considered)](../../../why-this-design/constraints/cash-accounts-permissionless-identity-layer.md) - Constraint #3: Permissionless Identity
 - [Why 7% Buffer?](../../../why-this-design/constraints/7%-volatility-buffer-value-guaranteed-delivery.md) - Constraint #2: Value-Guaranteed Delivery
 - [Dispute Resolution](../../../the-mechanism/nostr-coordination/dispute-resolution.md) - Payment-first risk model explained
 

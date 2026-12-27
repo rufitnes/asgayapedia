@@ -226,7 +226,7 @@
 - App shows notification: "Refund request from María#456 - €100.50"
 
 ### Dispute Scenario
-- Covenant aborted (>7% BCH drop)
+- Covenant aborted (BCH drop ≥ 6.5 %, sender calls `abort()`)
 - Isabel is BCH-neutral (sold high, can buy back low)
 - Keeps €0.50 fee regardless
 - No action needed unless sender disputes
@@ -258,7 +258,7 @@
 - Isabel locks €214 (€200 + 7% buffer)
 - If BCH stays stable: Elena gets €200, Isabel gets €14 back + €1 fee
 - If BCH drops <7%: Elena still gets €200 (buffer absorbs), Isabel gets remainder + €1 fee
-- If BCH drops >7%: Covenant aborts, BCH returns to María, Isabel keeps €1 fee
+- If BCH drops ≥ 6.5 %: the sender can abort; BCH returns to María at its current value, Isabel keeps €1 fee
 
 ### Why Buffer Is NOT Profit
 
@@ -305,7 +305,7 @@
 
 ## Covenant Abort: Isabel Is BCH-Neutral
 
-### What Happens on >7% Drop
+### What Happens on a ≥ 6.5 % Drop
 
 **Timeline:**
 
@@ -315,10 +315,10 @@
 
 **Minute 5:** BCH crashes to €920/BCH (-8% drop)
 
-**Minute 6:** Covenant automatically aborts (>7% threshold)
+**Minute 6:** The sender can `abort()` (≥ 6.5 % threshold; sender-signed — manual in Phase 0)
 
 **Result:**
-- BCH returns to María's wallet (sender protected)
+- BCH returns to María's wallet — at its current value, not the original fiat amount
 - Isabel receives back the BCH she locked: 0.107 BCH
 - Isabel's BCH now worth: €98.44 (vs €107 when locked)
 - **But:** Isabel already has €100.50 fiat (received at start)
@@ -342,7 +342,7 @@
 
 Many assume "buffer returns to seller" means Isabel gets €7 extra profit. **This is not correct.**
 
-**What actually happens on abort (>7% price drop):**
+**What actually happens on abort (≥ 6.5 % price drop):**
 - Isabel locked €107 (€100 face + €7 buffer) at €1,000/BCH = 0.107 BCH
 - Price dropped to €920/BCH (-8%)
 - Covenant aborts automatically
@@ -391,7 +391,7 @@ Many assume "buffer returns to seller" means Isabel gets €7 extra profit. **Th
 - **Only the buffer is exposed to volatility**
 - Price rises → Buffer grows (more BCH returned than needed for €100)
 - Price drops <7% → Buffer shrinks but survives
-- Price drops >7% → Buffer consumed, seller keeps fiat only
+- Price drops ≥ 6.5 % → the sender can abort; the funder keeps the fiat only
 
 **Behavioral unknown:** Will sellers actually buy the dip after aborts? Phase 0 will reveal actual behavior. See `unknowns/behavioral/seller-buy-the-dip.md` for research question.
 

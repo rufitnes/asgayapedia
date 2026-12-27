@@ -24,13 +24,13 @@ When a sender pays, the bot automatically funds the covenant, signs it, and broa
 
 ### 1. Nostr Message Handler
 
-Listens on 3–5 Nostr relays for messages addressed to the seller's public key. Decrypts with the seller's private key. Validates the covenant exists on‑chain and the amount is within the seller's limits. Generates a unique payment reference using the recipient's Cash Account. Replies with encrypted bank details in under one second.
+Listens on 3–5 Nostr relays for messages addressed to the seller's public key. Decrypts with the seller's private key. Validates the covenant exists on‑chain and the amount is within the seller's limits. Uses the recipient's bank-reference label (`Name#NNNN`) as the payment reference. Replies with encrypted bank details in under one second.
 
 ### 2. Bank Notification Listener
 
 Uses the Android Notification Listener Service to intercept banking app notifications. Extracts payment amount, sender info, and the reference code. Matches the reference to a pending covenant. Verifies the amount (within a small tolerance). Triggers covenant funding.
 
-**Key insight:** The bank notification is the payment proof. No API scraping, no login credentials stored, no polling required. The bot only reads notification summaries, which contain non‑sensitive data like "You received €100 from María, ref: Elena#142."
+**Key insight:** The bank notification is the payment proof. No API scraping, no login credentials stored, no polling required. The bot only reads notification summaries, which contain non‑sensitive data like "You received €100 from María, ref: Elenaxyz9."
 
 **Compatibility:** Works with any online banking app that notifies the customer within minutes.
 
@@ -109,9 +109,9 @@ Steps 2–5 are fully automated. The seller only touches steps 1 and 6.
 
 **Nostr:** 3–5 public relays with exponential backoff reconnection. Messages use **NIP-17 gift-wrap** (NIP-44 encryption). A 30‑second keepalive detects dead connections.
 
-**Bank parsing:** Pattern matching on notification text (e.g., "Has recibido 100,00 € de María García. Concepto: Elena#142"). Extracts amount and reference. Multiple regex patterns per bank handle format variations. If all patterns fail, the bot alerts the seller for manual verification.
+**Bank parsing:** Pattern matching on notification text (e.g., "Has recibido 100,00 € de María García. Concepto: Elenaxyz9"). Extracts amount and reference. Multiple regex patterns per bank handle format variations. If all patterns fail, the bot alerts the seller for manual verification.
 
-**Covenant matching:** Resolves the Cash Account on‑chain, queries Electrum for unfunded covenants where recipient matches and amount is within tolerance, creates the funding transaction (107 % of face value), signs with the covenant‑specific key, and broadcasts.
+**Covenant matching:** Matches the bank reference to the pending covenant, queries Electrum for unfunded covenants where recipient matches and amount is within tolerance, creates the funding transaction (~107 % of face value), signs with the covenant‑specific key, and broadcasts.
 
 ---
 

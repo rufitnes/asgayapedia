@@ -1,6 +1,6 @@
 # Risks and Disclaimers
 
-**Last Updated:** October 7, 2026
+**Last Updated:** December 27, 2026
 
 ---
 

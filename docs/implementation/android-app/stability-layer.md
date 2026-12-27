@@ -24,8 +24,8 @@
 ## Overview
 
 The Stability Layer enables users to hold EUR/Gold-pegged tokens instead of volatile BCH:
-- **H€ (Hedged Euro):** 1 H€ = 1 EUR (always)
-- **HAu (Hedged Gold):** 1 HAu = 1 gram gold (always)
+- **H€ (Hedged Euro):** 1 H€ = 1 EUR (target; Phase 1+)
+- **HAu (Hedged Gold):** 1 HAu = 1 gram gold (target; Phase 0+ pilot)
 - **Mechanism:** AnyHedge contracts (on-chain, non-custodial)
 
 **Phase 0+:** Conditional HAu pilot after Phase 0 proves the BCH remittance loop. **H€ is Phase 1+.**

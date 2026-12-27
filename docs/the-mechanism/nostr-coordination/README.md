@@ -228,23 +228,21 @@ María completes the payment. The seller's bot detects it (bank notification), l
 
 ## Nostr Key Management in Asgaya
 
-**Your wallet already has BCH keys.** Nostr adds a separate key pair:
+**Same-key identity.** The wallet's BCH key *is* the Nostr key: the `npub` is the x-coordinate of the compressed BCH public key (BIP-340 x-only). There is no separate Nostr key pair to back up or manage.
 
 ```
 Your Asgaya wallet contains:
-├─ BCH private key (for signing transactions)
-├─ BCH public key (your address)
-├─ Cash Account (Elena#142)
-├─ Nostr private key (for decrypting messages)
-└─ Nostr public key (your messaging identity)
+├─ BCH private key (signs transactions; its BIP-340-normalized form signs Nostr events)
+├─ BCH public key (your address; its x-coordinate is your npub)
+├─ Payment alias (name + two payment words derived from the address)
+└─ Signed identity event (kind 30078, d=asgaya-identity) publishes {name, address}
 ```
 
-**Why separate keys?**
-- **Security:** If Nostr key is compromised, your BCH funds are safe
-- **Privacy:** Nostr messages don't link directly to BCH transactions
-- **Flexibility:** Can change Nostr key without affecting BCH wallet
+**Trade-off (same-key):**
+- **Simpler:** one key, one backup (BIP39 phrase); the npub ↔ BCH-key binding is verifiable offline by anyone
+- **Linked:** because the npub and the BCH key are the same key, an observer who has your npub can derive your BCH address. That is a deliberate Phase-0 trade-off for verifiable identity without a PKI.
 
-**Generated together:** When you create your Asgaya wallet, both keys are generated from the same 12-word recovery phrase. Restore your wallet, restore both.
+**Restore:** restore the wallet from the 12–24 word phrase and everything comes back — the BCH keys (BIP44 `m/44'/145'/0'/0/0`), the Nostr identity (same key) and the payment words (derived from the address); the display name can be re-entered or read from your signed identity event.
 
 ---
 
@@ -256,11 +254,12 @@ Your Asgaya wallet contains:
 - ✅ Timestamp
 - ✅ Encrypted message (unreadable blob)
 
-**Not visible to relays:**
+**Not visible in the message:**
 - ❌ Message content (encrypted)
 - ❌ Payment details (encrypted)
 - ❌ Your real identity (unless you dox yourself)
-- ❌ Your BCH address (separate key)
+
+**Linked by design (same-key):** your `npub` is the x-coordinate of your BCH public key, so an observer who has your npub can derive your BCH address. That is the Phase-0 trade-off for verifiable identity.
 
 **Visible to recipient (seller's bot):**
 - ✅ Message content (they decrypt it)
@@ -307,19 +306,19 @@ Your Asgaya wallet contains:
 **Nostr is coordination.** It tells you *how* to pay them (bank account, reference code).
 
 **Separation of concerns:**
-- Bulletin board: Public, permanent, on-chain (listings visible forever)
-- Nostr: Private, ephemeral, off-chain (payment details disappear after use)
+- Bulletin board: public listings on Nostr (signed NIP-99), anchored to the merchant's on-chain identity anchor (live on mainnet)
+- Nostr DMs: private, ephemeral, off-chain (payment details disappear after use)
 
 ---
 
 ### Wallet → Nostr
 
-**Your wallet generates Nostr keys.** When you create an Asgaya wallet, you get:
+**Your wallet's BCH key is your Nostr key.** When you create an Asgaya wallet, you get:
 - BCH keys (for transactions)
-- Cash Account (for identity)
-- Nostr keys (for messaging)
+- Payment alias (display name + two payment words derived from the address)
+- Same-key Nostr identity (`npub` = x-coordinate of the BCH key)
 
-**All linked, all restored from 12 words.**
+**All linked, all restored from the 12–24 word recovery phrase.**
 
 ---
 

@@ -1,5 +1,7 @@
 # @cashmint/sdk
 
+> **Note:** this is the upstream `@cashmint/sdk` README. The Asgaya anchor proof-of-concept (WizardConnect → genesis anchor NFT, verified on chipnet) lives in [`examples/`](./examples) and [`src/`](./src); see [`code/README.md`](../README.md).
+
 [![npm](https://img.shields.io/npm/v/@cashmint/sdk)](https://www.npmjs.com/package/@cashmint/sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 

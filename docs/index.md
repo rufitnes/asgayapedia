@@ -28,7 +28,7 @@ Asgaya is the **testbed** for that thesis: a **Bitcoin Cash wallet** and a peer-
 
 | Gear | What it does | Documentation |
 |------|--------------|---------------|
-| **⚙️ Wallet** | Hold BCH + establish identity via Cash Accounts | [the-mechanism/wallet](the-mechanism/wallet/README.md) |
+| **⚙️ Wallet** | Hold BCH + identity: a **payment alias** (name + two words from the address) and a **same-key Nostr** `npub` — no on-chain registration | [the-mechanism/wallet](the-mechanism/wallet/README.md) |
 | **⚙️ Mercar Asgaya** | The discovery board: buyers and sellers find each other (signed Nostr listings; on-chain anchor, live) | [the-mechanism/bulletin-board](the-mechanism/bulletin-board/README.md) |
 | **⚙️ Nostr** | Coordinate payment details privately + blacklist warnings | [the-mechanism/nostr-coordination](the-mechanism/nostr-coordination/README.md) |
 | **⚙️ Notification Bot** | Automate everything (passive income, 24/7 operation) | [the-mechanism/notification-bot](the-mechanism/notification-bot/README.md) |
@@ -130,7 +130,7 @@ On a €100 transfer (at the default):
 
 Asgaya builds on proven open standards and Bitcoin Cash innovations:
 
-- **[CashAccounts](https://gitlab.com/cash-accounts/specification)** — Human-readable addresses (`Elena#142`)
+- **Payment alias + same-key Nostr identity** — a display name plus two payment words derived from the BCH address, and a Nostr `npub` that is the x-coordinate of the BCH key; a signed kind-`30078` identity event (no on-chain registration)
 - **[CashScript](https://cashscript.org/)** — Covenant (smart-contract) language for automated settlement
 - **[CashTokens](https://cashtokens.org/)** — On-chain tokens (e.g. HAu — conditional Phase 0+ pilot; H€ — Phase 1+; *design only*)
 - **[AnyHedge](https://anyhedge.com/)** — Volatility protection via hedge contracts
@@ -141,18 +141,19 @@ Asgaya builds on proven open standards and Bitcoin Cash innovations:
 
 ## Status
 
-Asgaya is at **Phase 0**: the discovery board and the direct sale are live on Bitcoin Cash **mainnet**; the covenant remittance is validated on **testnet3** with real devices and remains research. The next focus is the sender experience in AsgayaHusk and a first pilot with real users.
+Asgaya is at **Phase 0**: the discovery board and the direct sale are live on Bitcoin Cash **mainnet**; the covenant remittance is validated on **testnet3** with real devices and remains research. The sender-first app is shipped (testnet3); the next focus is a small pilot with real users.
 
 **Working today**
 - **The board and the app on mainnet** — the web board (Mercar Asgaya), the per-merchant identity anchor, the private payment chat and a direct fiat → BCH settlement are live; the first sale (€5 by Bizum → 0.02759381 BCH) is recorded on the [flow page](https://mercar.asgaya.org/flow.html).
-- **Transfers between Android devices** *(testnet research)* — a sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
+- **Identity** — a **payment alias** (display name + two payment words derived from the address) and a **same-key Nostr** `npub` (x-coordinate of the BCH key), published with a signed identity event (kind 30078); no on-chain registration.
+- **Sender-first remittance app (AsgayaHusk, testnet3)** — single send flow, contacts (share/QR, notification prefill), BIP39 recovery phrase (12–24 words, BIP44 `m/44'/145'/0'/0/0`). A sender funds an on-chain covenant, the recipient claims it, and settlement is automatic. No company ever holds the funds.
 - **Merchant cash-out** *(testnet research)* — a recipient can sell BCH to a merchant and receive fiat (in person or via a payment method).
 - **Coordination over Nostr** — encrypted, serverless messages replace the earlier copy-paste/manual steps, with offline QR as a fallback.
 - **Bulletin board** — sellers and buyers publish signed listings (NIP-99) that clients cache and filter; the per-merchant identity anchor is verified on-chain. Listing discovery stays on Nostr (on-chain enumeration is not supported by our Fulcrum).
 
 **Next**
-- **The sender experience in AsgayaHusk** — the lowest friction for the people who send money; then a small pilot with real users.
-- **Covenant v2.7.1** — atomic single-input spends with exact-output checks; `abort` also opens when the input cannot cover the face at the current price. Built and offline-tested (6/6) and exercised end-to-end on testnet3; the formal on-chain attack matrix is pending.
+- **A small pilot with real users** — the next focus. **HAu** is a conditional **Phase 0+** pilot (gates pending); **H€** is Phase 1+.
+- **Covenant v2.7.1** — atomic single-input spends with exact-output checks; `abort` also opens when the input cannot cover the face at the current price. Built and offline-tested (6/6) and exercised end-to-end on testnet3; the formal on-chain attack matrix is pending. **Automatic abort** (on a ≥6.5 % drop) is a Phase 0 requirement, still pending.
 
 *This page describes what has been built. Older design notes and research are kept for transparency; where they differ, this page reflects the current state.*
 

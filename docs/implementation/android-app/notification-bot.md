@@ -1,27 +1,23 @@
 # Notification Bot Component
 
-**Purpose:** Detect bank payment notifications, extract Cash Account from reference, match to covenant, auto-fund with BCH
+**Purpose:** Parse bank/payment notifications and Nostr coordination blocks, match them to a covenant, and support funding
 
 **Complexity:** High - Android notification interception, regex parsing, payment matching, auto-funding
 
-**Status (September 8, 2026):**
+**Status (December 27, 2026):**
 
 **Phase 0 ✅ Implemented:**
-- Telegram parameter parsing (NotificationListenerService for Telegram app)
-- Parse [COVENANT_V25], [FUND_COVENANT], [CASH_IN_PERSON] blocks from Telegram notifications
-- Auto-populate ClaimActivity UI with covenant parameters
-- Cash-in-person seller auto-funding (manual "cash received" trigger in Trade tab) — **E2E-proven Sep 7-8**
-
-**Phase 0 🔨 In progress (Bizum auto-funding — see seller-auto-funding workspace):**
-- Bank app notification parsing (Bizum) → seller auto-funding (detect payment → match covenant → fund with BCH)
-- Cash-in-person on-ramp proven first (manual trigger shares the same construct+fund core); Bizum auto-fund is the Phase 0 second milestone
+- **Nostr (NIP-17 DMs) is the primary coordination**; the listener handles `[FUND_COVENANT]`, `[COVENANT_V25]`, `[COVENANT_RESOLVED]` and `[ASGAYA_CONTACT_V1]` blocks
+- Bank notification parsing (Bizum) and the seller funding flow (cash-in-person and Bizum)
+- Contact cards: detects `[ASGAYA_CONTACT_V1]` in a message notification and opens Add prefilled (the user confirms)
+- **Telegram is a test/fallback path** (not the primary coordination)
 
 **Phase 1+ 🔨 Future:**
 - PagoMóvil / SEPA / broader bank parsing
-- Market price subscription (Nostr oracle feeds, auto-refund monitoring)
+- Market price subscription (Nostr oracle feeds)
 - Exchange integration (auto-buy BCH when wallet low)
 
-**Important:** This document's comprehensive bank-notification parsing describes seller auto-funding. Per the seller-auto-funding decision (Sep 2026), the MVP on-ramp is **cash-in-person first** (same construct+fund core, manual trigger); Bizum auto-funding builds on it as the Phase 0 second milestone. Phase 0 currently implements Telegram parameter parsing (recipient-side).
+**Important:** This document's comprehensive bank-notification parsing describes seller auto-funding; the MVP on-ramp is **cash-in-person first** (same construct+fund core, manual trigger), with Bizum funding building on it. The **Cash Account resolution pseudocode** below is **historical design** — identity is now the payment alias + bank-reference label (no on-chain lookup).
 
 ---
 
@@ -69,7 +65,7 @@ The bot also maintains Nostr subscriptions to market price feeds for covenant mo
 - **Subscribe to Asgaya oracle:** `asgaya:oracle:asgaya` (Kraken API bootstrap)
 - **Calculate reputation-filtered VWAP:** Only trust high-rep sellers (>= 90)
 - **Hybrid weighting:** User VWAP + Asgaya oracle during bootstrap
-- **Monitor covenant thresholds:** Detect >7% price drops, trigger auto-refund if needed
+- **Monitor covenant thresholds:** Detect price drops (abort opens at ≥ 6.5 %) and alert the sender — abort is manual in Phase 0
 
 **See:** [Distributed Monitoring](../../the-mechanism/nostr-coordination/distributed-monitoring.md) for blockchain-as-oracle architecture.
 
@@ -945,14 +941,14 @@ function handlePaymentReceived(payment):
 
 ---
 
-**Status:** Phase 0 ✅ Telegram parsing implemented | Phase 1+ 🔨 Bank auto-funding (this doc's focus)  
-**Updated:** 2026-08-14 (status clarified - most of this doc is Phase 1+ design)  
+**Status:** Phase 0 ✅ Nostr (NIP-17) coordination + bank/Bizum notification parsing + contact cards | Phase 1+ 🔨 broader bank parsing, market price subscription  
+**Updated:** 2026-12-27 (Nostr primary; Telegram fallback; payment alias)  
 **Originally written:** 2026-06-25 (pre-production, focused on seller auto-funding vision)  
 **Complexity:** High (most complex component when fully implemented)  
 **Research:** See RS026 (Android notifications), smsbridge_loop.py (early SMS prototype)
 
-**Phase 0 implementation:** Telegram parameter parsing only (NotificationListenerService for Telegram app)  
-**Phase 1+ scope:** Bank notification parsing, seller auto-funding, market price subscription, exchange integration
+**Phase 0 implementation:** Nostr NIP-17 coordination blocks (`[FUND_COVENANT]`, `[COVENANT_V25]`, `[COVENANT_RESOLVED]`, `[ASGAYA_CONTACT_V1]`), bank/Bizum notification parsing, contact prefill. Telegram = test/fallback.  
+**Phase 1+ scope:** PagoMóvil/SEPA bank parsing, market price subscription, exchange integration
 ---
 
 ## Navigation

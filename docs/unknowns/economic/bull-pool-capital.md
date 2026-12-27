@@ -110,7 +110,7 @@ Average capital locked: €1000 (100% utilization)
 
 ### Step 2: Analyze Sender Covenant Abort Demand
 
-**Additional H€ demand:** When covenant aborts (BCH drops >7%), María gets H€.
+**Additional H€ demand (deferred design):** on abort (BCH drops ≥ 6.5 %) an H-token mint for the sender would be a future option; in the current phasing H€ is Phase 1+ and the Phase 0+ HAu pilot mints only at merchant cash-outs.
 
 **Questions:**
 - How often does BCH drop >7% in short timeframes?

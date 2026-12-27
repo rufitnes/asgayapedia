@@ -9,18 +9,20 @@
 
 | Phase | Focus | Gate to move on |
 |-------|-------|-----------------|
-| **Phase 0** — the **MVP** | The whole loop end to end, launched as a limited **mainnet beta** (real money, a small trusted user set) | **MVP confidence** — the loop is proven and reliable |
-| **Phase 0+** | Cheap, opportunistic wins added *while* the beta runs | — |
-| **Phase 1** | Post-MVP work, **driven by what we observe** in Phase 0 | Demonstrated user behaviour / demand |
+| **Phase 0** — the **MVP** | The board and the direct sale on mainnet; the covenant remittance on testnet3 (research); the sender-first app; a small trusted pilot | A merchant publishes organically (Phase-0 end trigger) |
+| **Phase 0+** | Conditional **HAu** pilot (gold-linked; merchant cash-outs from remittance covenants) | All gates pass: legal, AnyHedge/CashTokens, BCH/XAU oracle, small pool, verifiable mint restriction, demand |
+| **Phase 1** | Post-MVP work, **driven by what we observe** in Phase 0 (incl. **H€** and other H-tokens) | Demonstrated user behaviour / demand |
 | **Phase 1+** | Larger enhancements and geographic expansion | Adoption |
 
-Phase 0 is validated on **testnet3** first; the **mainnet beta** begins once the MVP is proven.
+The board and the direct sale run on **mainnet**; the covenant remittance and the sender-first app run on **testnet3**.
 
 ---
 
 ## Phase 0 — the MVP (current focus)
 
 **North star:** the full **sender → seller → covenant → recipient → merchant** loop, in person (cash) and over **Bizum**, with the **customer flow** (a merchant accepting BCH) treated as a first-class path.
+
+**Live on mainnet:** the board (Mercar Asgaya) and the direct sale. The covenant-remittance milestones below are **testnet3** research.
 
 **The plan — milestones, each unlocking the next:**
 
@@ -29,7 +31,7 @@ Phase 0 is validated on **testnet3** first; the **mainnet beta** begins once the
 | 1 | **In-person on-ramp** — the sender sets terms; the seller funds the covenant on "cash received" | ✅ Proven (4 devices) | The basic loop |
 | 2 | **Cash-out** — the merchant cashes the recipient out (merchant-first) | ✅ On-chain | The off-ramp |
 | 3 | **Discovery & coordination** — bulletin board (Nostr listings) + Nostr DMs (NIP-17) | ✅ Working | Finding a seller/merchant without a central server |
-| 4 | **Cash Accounts** — register and use a `name#number` as the **payment reference** | ✅ Registered — 🎯 *using it as the reference* next | The reference the **banking rails** match on → **Bizum auto-funding** |
+| 4 | **Payment alias + same-key identity** — display name + two payment words derived from the address; same-key Nostr `npub`; signed identity event (kind `30078`); a short `Name#NNNN` bank reference | ✅ Shipped (testnet3) | Identity without on-chain registration → the bank reference the **banking rails** match on → **Bizum auto-funding** |
 | 5 | **Bizum auto-funding** — the seller's app reads the bank notification and funds the covenant automatically | 📅 Planned | Removes the manual step → the **merchant/seller client** (Phase 1) |
 | 6 | **The customer flow** — a merchant accepts BCH directly (same covenant; merchant `claim()` before releasing goods) | 🎯 Target | A merchant that anyone can pay in BCH |
 
@@ -43,12 +45,12 @@ Phase 0 is validated on **testnet3** first; the **mainnet beta** begins once the
 
 Cheap wins to add *while* the beta runs, as they become convenient — not gating anything:
 
-- **Seed-phrase backup** (BIP39)
 - **Seller device-health monitoring**
-- **HD wallet derivation**
 - **Covenant state tracking** in the client
 - **Market-price subscription** in the UI
 - **Electrum redundancy** (multiple servers)
+- **Automatic abort** on a ≥ 6.5 % drop (a Phase 0 requirement, still pending)
+- **Formal on-chain matrix** (attack rejected) + recipient-builder verification
 
 ---
 
@@ -76,7 +78,7 @@ What Phase 0 shows us it needs next:
 
 ## The plan's logic
 
-The milestones are **gated, not parallel**: **Cash Accounts** (the payment reference) unblock the **banking rails**; the rails unblock **Bizum auto-funding**; auto-funding plus the **merchant claim** unblock the **merchant client**. Quiet dependencies matter elsewhere too — the **stability layer** waits for the Phase 0+ gates and demand, and everything larger waits on **adoption**. That is why the phases are ordered this way.
+The milestones are **gated, not parallel**: the **payment alias + bank reference** unblock the **banking rails**; the rails unblock **Bizum auto-funding**; auto-funding plus the **merchant claim** unblock the **merchant client**. Quiet dependencies matter elsewhere too — the **stability layer** waits for the Phase 0+ gates and demand, and everything larger waits on **adoption**. That is why the phases are ordered this way.
 
 ---
 
@@ -84,4 +86,4 @@ The milestones are **gated, not parallel**: **Cash Accounts** (the payment refer
 
 ✅ Done / proven · 🎯 Next target · 📅 Planned milestone · 🔵 Opportunistic (Phase 0+) · 🟢 Future (Phase 1+)
 
-**Last updated:** 2026-11-11
+**Last updated:** 2026-12-27

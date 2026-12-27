@@ -1,6 +1,6 @@
 # Wallet Component
 
-**Purpose:** Multi-wallet management, BCH key management, balance queries, transaction building, Cash Account integration (Phase 0 - MVP REQUIRED)
+**Purpose:** Multi-wallet management, BCH key management, balance queries, transaction building, payment alias/identity (Phase 0)
 
 **Complexity:** Medium - Multi-wallet architecture + standard BCH operations + covenant integration
 
@@ -11,13 +11,13 @@
 ✅ Role-based wallet labels (SENDER, RECIPIENT, MERCHANT - testing convenience only, not enforced)
 ✅ Balance queries per wallet (Electrum scripthash)  
 ✅ Test wallet seeding (development mode)  
-✅ WIF private key import (July 28)  
+✅ WIF private key import (July 28) — legacy/rescue path  
+✅ BIP39 recovery-phrase import, 12–24 words, BIP44 `m/44'/145'/0'/0/0` (Dec 2026)  
 ✅ Send flow (the remittance; shipped)  
-⏳ Receive screen (placeholder UI for now - QR code generation deferred to Phase 1+)
-⏳ Transaction history list  
-⏳ HD wallet / BIP39 seed phrases (Phase 0 - needed for production)  
-📋 RFID tag private key storage (Phase 1+)  
-📋 Cash Account registration (Phase 0 - MVP REQUIRED: match key for seller auto-funding Bizum concept field; interface to legacy payment system)
+✅ Receive screen: payment alias, contacts, QR (Dec 2026)  
+✅ Identity: payment alias (name + two payment words), same-key Nostr npub, signed identity event (kind 30078, `d=asgaya-identity`) — no on-chain registration (Dec 2026)  
+✅ Transaction history list  
+📋 RFID tag private key storage (Phase 1+)
 
 ---
 
@@ -30,7 +30,7 @@ The Wallet component is the foundation of Asgaya's 3-tab architecture (Wallet, R
 - **Balance tracking:** ✅ Per-wallet balance queries via Electrum scripthash protocol
 - **Transaction building:** ✅ Send flow | ✅ Receive screen
 - **Covenant integration:** ✅ WebView bridge for covenant claim/refund operations
-- **Cash Accounts:** 📋 Register `name#number` on-chain, resolve to BCH address (Phase 0 - MVP REQUIRED). Purpose: interface to the legacy payment system (Bizum concept field is the seller auto-funding match key). Human readability (`Elena#142` vs `bchtest:qq...`) is a bonus, not the reason.
+- **Identity:** ✅ payment alias (display name + two payment words derived from the address), same-key Nostr `npub` (x-coordinate of the BCH key), signed identity event (kind 30078, `d=asgaya-identity`). No on-chain registration. The bank-reference field uses a short legacy `Name#NNNN` label (wallet label + last 4 chars of the public key; Bizum strips the `#`).
 
 **Architecture principle:** User controls their own keys. No custody, no backend server holds funds.
 
@@ -427,7 +427,9 @@ function deriveAddress(master_key, index):
 
 ---
 
-## Cash Accounts
+## Cash Accounts (superseded — payment alias)
+
+> **⚠️ Superseded (2026-12-27).** On-chain Cash Account registration is **not shipped**; the identity is the **payment alias** + same-key Nostr `npub` + signed kind-`30078` identity event (see [The Wallet](../../the-mechanism/wallet/README.md)). The design below is kept as the historical record of what was evaluated; the bank-reference field still uses a short `Name#NNNN` label.
 
 ### Registration
 
@@ -576,10 +578,11 @@ function resolveCashAccount(cash_account):
 
 **How it works:**
 - Lock €100 worth of BCH for Elena (recipient)
-- 7% buffer (€7 extra BCH) protects against price volatility
-- If BCH price drops >7%, sender auto-refunds (recipient can't lose value)
+- ~7.5 % buffer protects against price volatility (≈€7.5 extra on €100)
+- If BCH drops ≥ 6.5 %, the sender can `abort()` from the app (manual; needs the sender's device) — the remaining BCH returns at its current value, not the original fiat. Automatic abort is a Phase 0 requirement, still pending
+- `claim`/`merchantCashout` work while the price is ≥ 93 % of the initial quote (a drop of up to 7 %)
 - If price stable/increases, recipient claims €100 worth
-- Expiry: 8 hours (Phase 0) - after that, sender can reclaim funds if unclaimed
+- Expiry: 8 hours (Phase 0) - after that, sender can reclaim funds if unclaimed (manual refund)
 
 **Three parties:**
 1. **María (sender):** Creates covenant, specifies Elena as recipient
@@ -669,7 +672,7 @@ Funded → Spent via claim (recipient/merchant claims with oracle signature)
 Funded → Spent via refund (sender refunds - permissionless, anytime)
 ```
 
-**Key architectural point:** The v2.5 covenant has a **permissionless refund function**. The sender can refund anytime - there are no time or price checks enforced on-chain. "Expired" and "price drop" are *reasons* the client auto-refunds, not separate covenant states.
+**Key architectural point:** The covenant's `refund()` is sender-signed and has **no time or price floor** — the sender can refund anytime. "Expired" and "price drop" are client-side triggers, not separate covenant states. **Phase 0 implements manual `refund()`/`abort()`**; auto-refund monitoring is **deferred** ([two-layer-architecture](./two-layer-architecture.md)), and automatic abort is a Phase 0 requirement still pending.
 
 **Client-side monitoring** (what the app tracks):
 ```kotlin
@@ -691,15 +694,15 @@ fun getCovenantClientState(covenant_id, created_at, expiry_time, initial_price):
   val current_price = getBCHPrice()
   
   if (current_time > expiry_time):
-    return "should_refund_expired"  // Client trigger: auto-refund
+    return "should_refund_expired"  // Prompt the sender (manual refund in Phase 0)
   
-  if (priceDropped(initial_price, current_price) > 7):
-    return "should_refund_price_drop"  // Client trigger: auto-refund
+  if (priceDropped(initial_price, current_price) >= 6.5):
+    return "should_abort"  // Prompt the sender to abort() (manual in Phase 0)
   
   return "funded_active"  // Waiting for claim
 ```
 
-**Client enforces fairness:** The app monitors covenant state and triggers auto-refund when appropriate (expiry or price drop), but the refund transaction itself is just a standard covenant spend - the blockchain doesn't enforce the conditions.
+**Client enforces fairness (design):** the app monitors covenant state and prompts the sender when a refund or abort is available (expiry or ≥ 6.5 % drop); the transaction itself is a standard covenant spend — the blockchain does not enforce the conditions. Phase 0: sender actions are manual (automatic abort pending).
 
 **See:** [Two-Layer Architecture](./two-layer-architecture.md) for detailed explanation of covenant vs client separation
 

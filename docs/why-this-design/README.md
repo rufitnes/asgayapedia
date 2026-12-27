@@ -9,7 +9,7 @@ After understanding [The Mechanism](../the-mechanism/README.md) (what it IS) and
 - **Why** payment-first covenants instead of escrow?
 - **Why** 7% volatility buffer instead of 5% or 10%?
 - **Why** Bitcoin Cash instead of Bitcoin or Ethereum?
-- **Why** Cash Accounts instead of phone numbers?
+- **Why** a payment alias instead of phone numbers (and why not Cash Accounts)?
 
 This section provides the answers, organized into four categories:
 
@@ -44,8 +44,8 @@ This section provides the answers, organized into four categories:
 The trade-offs and limitations we can't avoid:
 - Regulatory: No custody = no MSB license needed, but also no user support
 - Technical: BCH block time = 10 minutes (covenant settlement delay)
-- Economic: Volatility buffer must be >7% or sellers lose money
-- Social: Reputation systems only work with identity (Cash Accounts)
+- Economic: the volatility buffer (~7 % price-drop tolerance; ~7.5 % grossed-up funding) absorbs normal swings; at ≥ 6.5 % drop the sender can abort (the remaining BCH returns at current value, not the original fiat)
+- Social: Reputation systems only work with identity (payment alias + same-key Nostr identity)
 - Scaling: Passive mode required or liquidity providers quit
 
 **Read this if:** You want to understand why certain features exist
